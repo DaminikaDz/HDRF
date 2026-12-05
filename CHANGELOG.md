@@ -17,6 +17,11 @@ Wyniki bez zmian: migawki `thesis-e1` przechodzą bez modyfikacji.
   - `SamplingConfig()` oznacza teraz model końcowy (asymetryczny). Dawne znaczenie (HDRF klasyczny z pracy) daje `SamplingConfig.preset("classic")`. W klasyfikacji oba warianty są identyczne.
   - Nowe metody `SamplingConfig.preset`, `resolve(task)` i `is_resolved()`.
   - Atrybut `sampling_config_` (rozstrzygnięta konfiguracja) zastępuje `effective_config_`.
+- `fit(X, y, sample_weight=None)`, z semantyką `RandomForest` scikit-learn: waga w drzewie = liczba wylosowań w bootstrapie × `sample_weight`.
+  - Wagi działają też w pilotażu D_full i w regule sygnału.
+  - Wagi ujemne, zła długość i zerowa suma dają `ValueError`. Bootstrap drzewa z samymi zerowymi wagami daje czytelny błąd zamiast NaN.
+  - `check_sample_weight_equivalence_on_dense_data` jest oznaczone jako oczekiwana niezgodność, tak jak dla `RandomForest` w scikit-learn: waga k ≠ k kopii wiersza.
+- Nowa właściwość `feature_importances_`: ważność MDI liczona jak w `RandomForest` (średnia z drzew z co najmniej jednym podziałem, suma 1).
 
 ## 0.0.1 — 2026-12-05
 

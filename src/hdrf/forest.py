@@ -1,8 +1,8 @@
 """HDRF v2: kontrolowane losowanie, bootstrap o dowolnym dodatnim ratio.
 
 Bootstrap jak w scikit-learn: wagi obserwacji = liczba wylosowan (bez kopiowania
-wierszy). Drzewa uczone rownolegle (joblib, watki). Bez OOB score, sample_weight
-uzytkownika i macierzy sparse.
+wierszy). Drzewa uczone rownolegle (joblib, watki). sample_weight uzytkownika mnozy
+wagi bootstrapu, jak w RandomForest scikit-learn. Bez OOB score i macierzy sparse.
 """
 
 from numbers import Integral
@@ -12,7 +12,7 @@ from joblib import Parallel, delayed
 from sklearn.base import BaseEstimator, ClassifierMixin, RegressorMixin
 from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
 from sklearn.utils.multiclass import check_classification_targets
-from sklearn.utils.validation import check_is_fitted, validate_data
+from sklearn.utils.validation import _check_sample_weight, check_is_fitted, validate_data
 
 from .sampling import (
     HYPERPARAMETERS, SamplingConfig, apply_signal_rule, default_params, sample_params,
@@ -30,14 +30,23 @@ def bootstrap_weights(seed, size, n_samples):
     return np.bincount(indices, minlength=n_samples).astype(np.float64)
 
 
-def _fit_tree(tree_cls, X, y, params, info, seed):
+def _fit_tree(tree_cls, X, y, params, info, seed, sample_weight=None):
     weights = bootstrap_weights(info["seed"], info["size"], info["train_size"])
+    if sample_weight is not None:
+        # Jak w RandomForest scikit-learn: liczba wylosowan razy waga uzytkownika.
+        weights *= sample_weight
+        if not weights.sum() > 0:
+            # Drzewo bez danych dalaby NaN (regresja) albo puste prawdopodobienstwa.
+            raise ValueError(
+                "Bootstrap drzewa zawiera tylko obserwacje z sample_weight = 0; "
+                "za malo obserwacji z dodatnia waga albo za male max_samples"
+            )
     tree = tree_cls(**tree_kwargs(params), random_state=seed)
     # Obserwacje z waga 0 (spoza bootstrapu) sa pomijane przez splitter CART.
     return tree.fit(X, y, sample_weight=weights)
 
 
-def estimate_full_depth(tree_cls, X, y, task, n_trees, seed_seq, n_jobs=None):
+def estimate_full_depth(tree_cls, X, y, task, n_trees, seed_seq, n_jobs=None, sample_weight=None):
     """Mediana glebokosci pelnych drzew (hiperparametry domyslne RF) na bootstrapach."""
     n_samples, n_features = X.shape
     params = default_params(task, n_samples, n_features)
@@ -48,16 +57,18 @@ def estimate_full_depth(tree_cls, X, y, task, n_trees, seed_seq, n_jobs=None):
                 "train_size": n_samples}
         jobs.append((info, int(rng.integers(0, 2**31 - 1))))
     trees = Parallel(n_jobs=n_jobs, prefer="threads")(
-        delayed(_fit_tree)(tree_cls, X, y, params, info, seed) for info, seed in jobs
+        delayed(_fit_tree)(tree_cls, X, y, params, info, seed, sample_weight)
+        for info, seed in jobs
     )
     return int(np.median([tree.get_depth() for tree in trees]))
 
 
-def estimate_signal(tree_cls, X, y, task, n_trees, seed_seq, n_jobs=None):
+def estimate_signal(tree_cls, X, y, task, n_trees, seed_seq, n_jobs=None, sample_weight=None):
     """Sila sygnalu: wynik OOB lasu z domyslnymi hiperparametrami RF.
 
     Klasyfikacja: OOB accuracy (y zakodowane 0..C-1), regresja: OOB R^2. Liczone na
-    obserwacjach, ktore byly poza bootstrapem co najmniej jednego drzewa.
+    obserwacjach, ktore byly poza bootstrapem co najmniej jednego drzewa; z sample_weight
+    drzewa i wynik sa wazone.
     """
     n_samples, n_features = X.shape
     params = default_params(task, n_samples, n_features)
@@ -68,7 +79,8 @@ def estimate_signal(tree_cls, X, y, task, n_trees, seed_seq, n_jobs=None):
                 "train_size": n_samples}
         jobs.append((info, int(rng.integers(0, 2**31 - 1))))
     trees = Parallel(n_jobs=n_jobs, prefer="threads")(
-        delayed(_fit_tree)(tree_cls, X, y, params, info, seed) for info, seed in jobs
+        delayed(_fit_tree)(tree_cls, X, y, params, info, seed, sample_weight)
+        for info, seed in jobs
     )
     classification = task == "classification"
     n_classes = int(y.max()) + 1 if classification else 1
@@ -87,6 +99,16 @@ def estimate_signal(tree_cls, X, y, task, n_trees, seed_seq, n_jobs=None):
     seen = counts > 0
     if not seen.any():
         return float("nan")
+    if sample_weight is not None:
+        weights = sample_weight[seen]
+        if weights.sum() <= 0:
+            return float("nan")
+        if classification:
+            return float(np.average(total[seen].argmax(axis=1) == y[seen], weights=weights))
+        pred = total[seen, 0] / counts[seen]
+        resid = np.sum(weights * (y[seen] - pred) ** 2)
+        spread = np.sum(weights * (y[seen] - np.average(y[seen], weights=weights)) ** 2)
+        return float(1 - resid / spread) if spread > 0 else 0.0
     if classification:
         return float(np.mean(total[seen].argmax(axis=1) == y[seen]))
     pred = total[seen, 0] / counts[seen]
@@ -129,7 +151,15 @@ class _HDRFBase(BaseEstimator):
         tags.input_tags.allow_nan = True
         return tags
 
-    def fit(self, X, y):
+    def fit(self, X, y, sample_weight=None):
+        """Uczy las.
+
+        sample_weight: nieujemne wagi obserwacji (domyslnie rowne). Waga obserwacji w
+        drzewie to liczba jej wylosowan w bootstrapie razy sample_weight, jak w
+        RandomForest scikit-learn. Bootstrap losuje obserwacje z rownym
+        prawdopodobienstwem, wiec waga calkowita k nie jest rownowazna k kopiom wiersza.
+        Wagi dzialaja tez w pilotazu D_full i regule sygnalu.
+        """
         if (isinstance(self.n_estimators, bool)
                 or not isinstance(self.n_estimators, Integral)
                 or self.n_estimators < 1):
@@ -162,6 +192,12 @@ class _HDRFBase(BaseEstimator):
             y_numeric=(self._task == "regression"),
         )
         n_samples = X.shape[0]
+        if sample_weight is not None:
+            sample_weight = _check_sample_weight(
+                sample_weight, X, dtype=np.float64, ensure_non_negative=True, copy=True,
+            )
+            if not sample_weight.sum() > 0:
+                raise ValueError("Suma sample_weight musi byc dodatnia")
         if self._task == "classification":
             check_classification_targets(y)
             # Kodujemy etykiety raz (0..K-1); drzewa ucza sie na kodach, co omija
@@ -188,7 +224,7 @@ class _HDRFBase(BaseEstimator):
         if "complexity" in enabled:
             self.d_full_ = estimate_full_depth(
                 self._tree_cls, X, y, self._task, config.n_pilot_trees,
-                child_seeds[_STREAMS["d_full"]], self.n_jobs,
+                child_seeds[_STREAMS["d_full"]], self.n_jobs, sample_weight,
             )
 
         # Regula sygnalu (eksperymentalna): stale zlozonosci zalezne od wyniku OOB pilotazu.
@@ -196,7 +232,7 @@ class _HDRFBase(BaseEstimator):
         if "complexity" in enabled and config.signal_rule != "none":
             self.signal_ = estimate_signal(
                 self._tree_cls, X, y, self._task, config.n_signal_trees,
-                child_seeds[_STREAMS["signal"]], self.n_jobs,
+                child_seeds[_STREAMS["signal"]], self.n_jobs, sample_weight,
             )
             config = apply_signal_rule(config, self.signal_)
         # Konfiguracja faktycznie uzyta w fit (rozwiazana dla zadania, po regule sygnalu).
@@ -225,12 +261,29 @@ class _HDRFBase(BaseEstimator):
             self.tree_seeds_.append(tree_seed)
 
         self.estimators_ = Parallel(n_jobs=self.n_jobs, prefer="threads")(
-            delayed(_fit_tree)(self._tree_cls, X, y, params, info, seed)
+            delayed(_fit_tree)(self._tree_cls, X, y, params, info, seed, sample_weight)
             for params, info, seed in zip(
                 self.tree_params_, self.bootstrap_info_, self.tree_seeds_
             )
         )
         return self
+
+    @property
+    def feature_importances_(self):
+        """Waznosc cech MDI (sredni spadek nieczystosci), jak w RandomForest scikit-learn.
+
+        Srednia znormalizowanych waznosci drzew z co najmniej jednym podzialem, znormalizowana
+        do sumy 1 (same zera, gdy zadne drzewo nie ma podzialu). MDI liczone jest na danych
+        treningowych i faworyzuje cechy o wielu unikalnych wartosciach; do interpretacji
+        lepsza bywa sklearn.inspection.permutation_importance na danych testowych.
+        """
+        check_is_fitted(self, "estimators_")
+        importances = [tree.feature_importances_ for tree in self.estimators_
+                       if tree.tree_.node_count > 1]
+        if not importances:
+            return np.zeros(self.n_features_in_, dtype=np.float64)
+        mean = np.mean(importances, axis=0, dtype=np.float64)
+        return mean / mean.sum()
 
     def _validated_prediction_input(self, X, n_trees):
         check_is_fitted(self, "estimators_")

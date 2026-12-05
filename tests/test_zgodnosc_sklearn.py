@@ -1,6 +1,6 @@
 """Testy zgodnosci ze scikit-learn (check_estimator) i atrybutow walidacji wejscia.
 
-Od v0.1 wszystkie testy check_estimator przechodza bez wyjatkow.
+Od v0.1 testy check_estimator przechodza; jedyny wyjatek to rownowaznosc wag (ponizej).
 """
 
 import numpy as np
@@ -11,8 +11,16 @@ from sklearn.utils.estimator_checks import parametrize_with_checks
 from hdrf import HDRFClassifier, HDRFRegressor
 
 
+def _oczekiwane_niezgodnosci(estimator):
+    # Jak RandomForest w scikit-learn: bootstrap losuje wiersze z rownym prawdopodobienstwem,
+    # wiec waga calkowita k nie jest rownowazna k kopiom wiersza (inne n i inne losowania).
+    return {"check_sample_weight_equivalence_on_dense_data":
+            "sample_weight nie jest rownowazne powtarzaniu wierszy (bootstrap jak w RandomForest)"}
+
+
 @parametrize_with_checks(
     [HDRFClassifier(n_estimators=5, random_state=0), HDRFRegressor(n_estimators=5, random_state=0)],
+    expected_failed_checks=_oczekiwane_niezgodnosci,
 )
 def test_zgodnosc_ze_sklearn(estimator, check):
     check(estimator)
