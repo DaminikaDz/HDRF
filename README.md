@@ -17,6 +17,7 @@ HDRF (*Hyperparameter-Diverse Random Forest*) to własna implementacja lasu loso
 | `E0/` | Eksperymenty E0: uzasadnienie rozkładów krok po kroku (`E0/README.md`), LHS i archiwum pilotaży (`E0/archiwum/`). |
 | `e1.py`, `e1_data.py`, `wyniki.py` | Eksperyment E1 oraz jeden plik analizy wyników wszystkich eksperymentów. |
 | `tests/`, `test_data_loader.py` | Testy jednostkowe. |
+| `tests/snapshots/`, `tests/test_snapshots.py` | Migawki zachowania HDRF z tagu `thesis-e1` (konfiguracje drzew, bootstrapy, ziarna, D_full, predykcje); punkt odniesienia dla biblioteki. |
 
 ## Instalacja i uruchomienie
 
