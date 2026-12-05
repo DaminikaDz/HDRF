@@ -53,19 +53,38 @@ FIXED_KEYS = ("max_depth", "min_samples_leaf", "max_leaf_nodes", "criterion", "m
               "max_samples", "splitter")
 
 
+# Stale zalezne od zadania (model koncowy, HDRF asymetryczny; decyzja po E1, 30.11.2026).
+TASK_DEFAULTS = {
+    "classification": {"depth_mode_prob": 0.5, "leaf_max": 5},
+    "regression": {"depth_mode_prob": 0.7, "leaf_max": 3},
+}
+
+# Nazwane zestawy stalych. "final": model koncowy (pola zalezne od zadania rozwiazywane w fit).
+# "classic": HDRF klasyczny z pracy - te same stale w obu zadaniach (dawne SamplingConfig()).
+PRESETS = {
+    "final": {},
+    "classic": {"depth_mode_prob": 0.5, "leaf_max": 5},
+}
+
+
 @dataclass(frozen=True)
 class SamplingConfig:
-    """Stale rozkladow (wariant A_p); do kalibracji w E0.
+    """Stale rozkladow losowania hiperparametrow drzew.
 
-    Domyslne wartosci to HDRF klasyczny. Model koncowy (HDRF asymetryczny) bierze sie z
-    ``default_config(task)``; tego uzywaja HDRFClassifier / HDRFRegressor bez sampling_config.
+    Pola ``depth_mode_prob`` i ``leaf_max`` maja domyslnie wartosc ``None``, czyli "wartosc
+    modelu koncowego dla zadania": P(depth) = 0,5 i L_max = 5 w klasyfikacji, P(depth) = 0,7
+    i L_max = 3 w regresji. Wartosci rozwiazuje ``resolve(task)`` (wywolywane w ``fit``), wiec
+    czesciowa konfiguracja, np. ``SamplingConfig(features_down=3)``, zmienia tylko podane pola.
+
+    ``SamplingConfig.preset("classic")`` daje HDRF klasyczny z pracy (P(depth) = 0,5, L_max = 5
+    w obu zadaniach). Pozostale pola maja te same wartosci w obu zadaniach.
     """
 
-    # complexity
-    depth_mode_prob: float = 0.5
+    # complexity (None = wartosc zalezna od zadania, zob. TASK_DEFAULTS)
+    depth_mode_prob: float | None = None
     depth_low_coef: float = 1.0
     depth_distribution: Literal["uniform", "log_full", "narrow"] = "log_full"
-    leaf_max: int = 5
+    leaf_max: int | None = None
     leaf_distribution: Literal["log", "uniform", "narrow"] = "log"
     # rozklad waski: prawd. D_full, D_full - 1, D_full - 2 (glebokosc) albo L = 1, 2, 3 (lisc)
     narrow_probs: tuple[float, ...] = (0.8, 0.17, 0.03)
@@ -109,7 +128,10 @@ class SamplingConfig:
         if any(not 0 <= v <= 1 for v in self.signal_depth_prob):
             raise ValueError("signal_depth_prob musi byc w [0, 1]")
         for name in ("depth_mode_prob", "features_full_prob", "splitter_random_prob"):
-            if not 0 <= getattr(self, name) <= 1:
+            value = getattr(self, name)
+            if value is None and name in _TASK_FIELDS:
+                continue
+            if not 0 <= value <= 1:
                 raise ValueError(f"{name} musi byc w [0, 1]")
         if self.depth_low_coef < 0:
             raise ValueError("depth_low_coef musi byc >= 0 (0 daje d_min = 1)")
@@ -130,8 +152,8 @@ class SamplingConfig:
         if (not self.narrow_probs or any(v < 0 for v in self.narrow_probs)
                 or not np.isclose(sum(self.narrow_probs), 1.0)):
             raise ValueError("narrow_probs musza byc nieujemne i sumowac sie do 1")
-        if not isinstance(self.leaf_max, int) or self.leaf_max < 1:
-            raise ValueError("leaf_max musi byc calkowite >= 1")
+        if self.leaf_max is not None and (not isinstance(self.leaf_max, int) or self.leaf_max < 1):
+            raise ValueError("leaf_max musi byc calkowite >= 1 albo None (wartosc zadania)")
         if not isinstance(self.n_pilot_trees, int) or self.n_pilot_trees < 1:
             raise ValueError("n_pilot_trees musi byc calkowite >= 1")
         if self.features_down < 1:
@@ -142,17 +164,33 @@ class SamplingConfig:
         if not self.classification_criteria or not self.regression_criteria:
             raise ValueError("Listy criterion nie moga byc puste")
 
+    @classmethod
+    def preset(cls, name: str, **changes) -> "SamplingConfig":
+        """Nazwany zestaw stalych ("final" albo "classic") z opcjonalnymi zmianami pol."""
+        if name not in PRESETS:
+            raise ValueError(f"Nieznany preset {name!r}; dostepne: {sorted(PRESETS)}")
+        return cls(**{**PRESETS[name], **changes})
+
+    def resolve(self, task: str) -> "SamplingConfig":
+        """Kopia z polami None zastapionymi wartosciami dla zadania (obiekt nie jest zmieniany)."""
+        if task not in TASK_DEFAULTS:
+            raise ValueError("task musi byc 'classification' albo 'regression'")
+        missing = {k: v for k, v in TASK_DEFAULTS[task].items() if getattr(self, k) is None}
+        return replace(self, **missing) if missing else self
+
+    def is_resolved(self) -> bool:
+        return all(getattr(self, k) is not None for k in _TASK_FIELDS)
+
+
+_TASK_FIELDS = tuple(TASK_DEFAULTS["classification"])
+
 
 def default_config(task: str) -> SamplingConfig:
-    """Stale modelu koncowego (HDRF asymetryczny, decyzja po E1, 30.11.2026).
+    """Stale modelu koncowego dla zadania (HDRF asymetryczny, decyzja po E1, 30.11.2026).
 
     Klasyfikacja: jak HDRF klasyczny. Regresja: P(depth) = 0,7 i L_max = 3 (trendy z LHS, E0 krok 7).
     """
-    if task == "regression":
-        return replace(SamplingConfig(), depth_mode_prob=0.7, leaf_max=3)
-    if task == "classification":
-        return SamplingConfig()
-    raise ValueError("task musi byc 'classification' albo 'regression'")
+    return SamplingConfig().resolve(task)
 
 
 def apply_signal_rule(config: SamplingConfig, signal: float) -> SamplingConfig:
@@ -276,8 +314,9 @@ def sample_params(
     fixed: Mapping | None = None,
 ) -> dict:
     """Konfiguracja jednego drzewa. RNG per grupa (slownik) dla kontrolowanych ablacji."""
-    config = SamplingConfig() if config is None else config
     params = default_params(task, n_samples, n_features)
+    # Pola None -> wartosci zadania (bez zmian dla konfiguracji juz rozwiazanej w fit).
+    config = (SamplingConfig() if config is None else config).resolve(task)
     if fixed:
         unknown = set(fixed).difference(FIXED_KEYS)
         if unknown:

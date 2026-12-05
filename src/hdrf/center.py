@@ -57,7 +57,8 @@ def empirical_center(
     """
     # Bez config: stale modelu referencyjnego, a bez niego stale modelu koncowego.
     if config is None:
-        config = reference.effective_config_ if reference is not None else default_config(task)
+        config = reference.sampling_config_ if reference is not None else default_config(task)
+    config = config.resolve(task)
     if limit not in ("leaves", "leaf", "depth"):
         raise ValueError("limit musi byc 'leaves', 'leaf' albo 'depth'")
     model_cls = HDRFClassifier if task == "classification" else HDRFRegressor

@@ -12,6 +12,11 @@ Wyniki bez zmian: migawki `thesis-e1` przechodzą bez modyfikacji.
   - Klasyfikator odrzuca ciągły `y` (`Unknown label type`); wcześniej traktował każdą wartość jako osobną klasę.
   - Tag `allow_nan`: deklaracja istniejącej obsługi braków danych; `inf` nadal jest odrzucane.
 - Nowy atrybut `n_classes_` w `HDRFClassifier`.
+- **Niezgodne wstecz:** stałe zależne od zadania w `SamplingConfig`.
+  - `depth_mode_prob` i `leaf_max` mają domyślnie `None`, a `fit` uzupełnia je wartościami zadania: w klasyfikacji 0,5 i 5, w regresji 0,7 i 3. Naprawia błąd: częściowa konfiguracja w regresji, np. `SamplingConfig(features_down=3)`, po cichu przyjmowała stałe klasyfikacji (0,5 i 5).
+  - `SamplingConfig()` oznacza teraz model końcowy (asymetryczny). Dawne znaczenie (HDRF klasyczny z pracy) daje `SamplingConfig.preset("classic")`. W klasyfikacji oba warianty są identyczne.
+  - Nowe metody `SamplingConfig.preset`, `resolve(task)` i `is_resolved()`.
+  - Atrybut `sampling_config_` (rozstrzygnięta konfiguracja) zastępuje `effective_config_`.
 
 ## 0.0.1 — 2026-12-05
 

@@ -35,7 +35,7 @@ def test_log_uniform_int_endpoints_not_halved():
 
 def test_complexity_modes_never_limit_twice():
     rng = np.random.default_rng(1)
-    cfg = SamplingConfig()
+    cfg = SamplingConfig().resolve("classification")
     modes = Counter()
     for _ in range(5000):
         p = sample_params(rng, "classification", 10000, 20, ("complexity",), cfg, d_full=30)
@@ -181,19 +181,19 @@ def test_seed_streams_backward_compatible():
 def test_signal_rule_off_by_default_and_paired():
     X, y = _classification()
     base = HDRFClassifier(20, random_state=3).fit(X, y)
-    assert base.signal_ is None and base.effective_config_ == SamplingConfig()
+    assert base.signal_ is None and base.sampling_config_ == SamplingConfig.preset("classic")
     for rule, leaf, depth in [("leaf", 2, 0.5), ("leaf_depth", 2, 0.7)]:
         cfg = SamplingConfig(signal_rule=rule, signal_threshold=0.0)  # zawsze "silny sygnal"
         m = HDRFClassifier(20, random_state=3, sampling_config=cfg).fit(X, y)
         assert 0 <= m.signal_ <= 1
-        assert m.effective_config_.leaf_max == leaf
-        assert m.effective_config_.depth_mode_prob == depth
+        assert m.sampling_config_.leaf_max == leaf
+        assert m.sampling_config_.depth_mode_prob == depth
         # Pozostale strumienie bez zmian: te same K, bootstrapy, ziarna, D_full.
         assert [p["max_features"] for p in m.tree_params_] == [p["max_features"] for p in base.tree_params_]
         assert m.bootstrap_info_ == base.bootstrap_info_ and m.d_full_ == base.d_full_
     weak = HDRFClassifier(20, random_state=3,
                           sampling_config=SamplingConfig(signal_rule="leaf", signal_threshold=1.01)).fit(X, y)
-    assert weak.effective_config_.leaf_max == 12
+    assert weak.sampling_config_.leaf_max == 12
 
 
 def test_signal_estimate_tracks_noise():
@@ -296,8 +296,8 @@ def test_default_config_is_final_asym_model():
     # Model koncowy (30.11.2026): klasyfikacja jak klasyczny, regresja P(depth) = 0,7, L_max = 3.
     Xc, yc = make_classification(n_samples=120, n_features=5, random_state=0)
     Xr, yr = make_regression(n_samples=120, n_features=5, random_state=0)
-    c = HDRFClassifier(5, random_state=0).fit(Xc, yc).effective_config_
-    r = HDRFRegressor(5, random_state=0).fit(Xr, yr).effective_config_
-    assert c == SamplingConfig()
+    c = HDRFClassifier(5, random_state=0).fit(Xc, yc).sampling_config_
+    r = HDRFRegressor(5, random_state=0).fit(Xr, yr).sampling_config_
+    assert c == SamplingConfig.preset("classic")
     assert (r.depth_mode_prob, r.leaf_max) == (0.7, 3)
-    assert replace(r, depth_mode_prob=0.5, leaf_max=5) == SamplingConfig()
+    assert replace(r, depth_mode_prob=0.5, leaf_max=5) == SamplingConfig.preset("classic")

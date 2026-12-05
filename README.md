@@ -32,6 +32,8 @@ tylko_k = HDRFRegressor(500, randomize=("max_features",), random_state=42)
 
 Bez `sampling_config` modele używają stałych modelu końcowego (HDRF asymetryczny): w klasyfikacji P(depth) = 0,5 i L_max = 5, w regresji P(depth) = 0,7 i L_max = 3; poza tym π = 0,5, w = 0,65, a = 2, c = 1, BR = 1.
 
+Pola `depth_mode_prob` i `leaf_max` w `SamplingConfig` domyślnie mają wartość `None`. Dla nich `fit` przyjmuje stałe właściwe dla zadania. Dlatego częściowa konfiguracja, np. `SamplingConfig(features_down=3)`, zmienia tylko podane pola. Rozstrzygnięta konfiguracja jest po treningu w atrybucie `sampling_config_`. HDRF klasyczny z pracy (te same stałe w obu zadaniach) daje `SamplingConfig.preset("classic")`.
+
 ## Zgodność z wynikami pracy
 
 `tests/migawki/` zawiera migawki z tagu `thesis-e1`: dane, wylosowane konfiguracje drzew, bootstrapy, ziarna, D_full i predykcje dla 8 przypadków. `tests/test_migawki.py` uczy modele od nowa i wymaga identyczności (predykcje z tolerancją 1e-12). Zmiana, która świadomie zmienia wyniki, wymaga wpisu w `CHANGELOG.md` i nowych migawek. Migawki generuje się wyłącznie w repozytorium pracy: `HDRF/tests/snapshots/make_snapshots.py`.

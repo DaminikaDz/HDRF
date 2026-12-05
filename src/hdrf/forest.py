@@ -15,7 +15,7 @@ from sklearn.utils.multiclass import check_classification_targets
 from sklearn.utils.validation import check_is_fitted, validate_data
 
 from .sampling import (
-    HYPERPARAMETERS, SamplingConfig, apply_signal_rule, default_config, default_params, sample_params,
+    HYPERPARAMETERS, SamplingConfig, apply_signal_rule, default_params, sample_params,
     tree_kwargs,
 )
 
@@ -144,9 +144,11 @@ class _HDRFBase(BaseEstimator):
         if unknown:
             raise ValueError(f"Nieznane hiperparametry: {sorted(unknown)}")
 
-        config = default_config(self._task) if self.sampling_config is None else self.sampling_config
+        config = SamplingConfig() if self.sampling_config is None else self.sampling_config
         if not isinstance(config, SamplingConfig):
-            raise ValueError("sampling_config musi byc obiektem SamplingConfig")
+            raise ValueError("sampling_config musi byc obiektem SamplingConfig albo None")
+        # Pola None -> stale modelu koncowego dla zadania; self.sampling_config pozostaje bez zmian.
+        config = config.resolve(self._task)
         if (self.random_state is not None and
                 (isinstance(self.random_state, bool) or
                  not isinstance(self.random_state, Integral) or
@@ -197,7 +199,8 @@ class _HDRFBase(BaseEstimator):
                 child_seeds[_STREAMS["signal"]], self.n_jobs,
             )
             config = apply_signal_rule(config, self.signal_)
-        self.effective_config_ = config
+        # Konfiguracja faktycznie uzyta w fit (rozwiazana dla zadania, po regule sygnalu).
+        self.sampling_config_ = config
 
         # Najpierw (sekwencyjnie) losujemy konfiguracje i ziarna: wynik nie zalezy od n_jobs.
         self.tree_params_ = []

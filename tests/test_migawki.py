@@ -22,13 +22,17 @@ LICZBA_DRZEW = _DANE["meta"]["n_estimators"]
 
 
 def zbuduj(estymator, argumenty, n_jobs=None):
-    """Estymator z argumentow zapisanych w migawce (sampling_config jako slownik pol)."""
+    """Estymator z argumentow zapisanych w migawce (sampling_config jako slownik pol).
+
+    W pracy (thesis-e1) SamplingConfig(**pola) mial pozostale pola z HDRF klasycznego, wiec
+    od v0.1 odpowiada mu SamplingConfig.preset("classic", **pola). Brak klucza = model koncowy.
+    """
     argumenty = dict(argumenty)
     if "sampling_config" in argumenty:
         pola = dict(argumenty["sampling_config"])
         if "bootstrap_bounds" in pola:
             pola["bootstrap_bounds"] = tuple(pola["bootstrap_bounds"])
-        argumenty["sampling_config"] = SamplingConfig(**pola)
+        argumenty["sampling_config"] = SamplingConfig.preset("classic", **pola)
     if "randomize" in argumenty:
         argumenty["randomize"] = tuple(argumenty["randomize"])
     klasa = {"HDRFClassifier": HDRFClassifier, "HDRFRegressor": HDRFRegressor}[estymator]
