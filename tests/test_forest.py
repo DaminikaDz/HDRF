@@ -4,7 +4,7 @@ from sklearn.base import clone
 from sklearn.datasets import make_classification, make_regression
 from sklearn.model_selection import cross_val_score
 
-from hdrf import HDRFClassifier, HDRFRegressor, HYPERPARAMETERS
+from hdrf import HDRFClassifier, HDRFRegressor, HYPERPARAMETERS, SamplingConfig
 
 
 def test_classifier_probability_shapes_and_prefix():
@@ -35,7 +35,9 @@ def test_no_randomized_params_means_identical_tree_configs():
 
 def test_one_randomized_param_only():
     X, y = make_classification(n_samples=150, n_features=6, random_state=1)
-    model = HDRFClassifier(n_estimators=30, randomize=("max_samples",), random_state=8).fit(X, y)
+    # Domyslnie BR = 1 (stale), wiec dla testu losowania BR podajemy zakres jawnie.
+    model = HDRFClassifier(n_estimators=30, randomize=("max_samples",), random_state=8,
+                           sampling_config=SamplingConfig(bootstrap_bounds=(0.7, 1.0))).fit(X, y)
     for parameter in ("mode", "max_depth", "min_samples_leaf", "criterion", "max_features"):
         assert len({str(p[parameter]) for p in model.tree_params_}) == 1
     assert len({p["max_samples"] for p in model.tree_params_}) > 1

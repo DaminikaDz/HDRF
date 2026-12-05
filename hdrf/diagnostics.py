@@ -26,23 +26,39 @@ def tree_diagnostics(model, X_test, y_test, classification):
     """
     trees = model.estimators_
     X_test = X_test.astype(np.float32)
-    errors, scores = [], []
     if classification:
         codes = np.searchsorted(model.classes_, y_test)
+        outputs = []
         for t in trees:
             proba = np.zeros((len(y_test), len(model.classes_)))
             proba[:, t.classes_.astype(int)] = t.predict_proba(X_test)
-            errors.append(1.0 - proba[np.arange(len(y_test)), codes])
-            scores.append(np.mean(proba.argmax(axis=1) == codes))
+            outputs.append(proba)
+        return diagnostics_from_outputs(outputs, codes, True)
+    return diagnostics_from_outputs([t.predict(X_test) for t in trees], y_test, False)
+
+
+def diagnostics_from_outputs(outputs, target, classification):
+    """Jak tree_diagnostics, ale z gotowych wyjsc drzew na zbiorze testowym.
+
+    outputs: lista po drzewach; klasyfikacja: macierze prawdopodobienstw (n, C),
+    target: kody klas 0..C-1 w tych kolumnach; regresja: wektory predykcji, target: y.
+    """
+    errors, scores = [], []
+    if classification:
+        rows = np.arange(len(target))
+        for proba in outputs:
+            errors.append(1.0 - proba[rows, target])
+            scores.append(np.mean(proba.argmax(axis=1) == target))
     else:
-        for t in trees:
-            resid = y_test - t.predict(X_test)
+        for pred in outputs:
+            resid = target - pred
             errors.append(resid)
             scores.append(np.sqrt(np.mean(resid ** 2)))
     errors = np.vstack(errors)
-    corr = np.corrcoef(errors)
-    off_diag = corr[~np.eye(len(trees), dtype=bool)]
+    with np.errstate(invalid="ignore", divide="ignore"):
+        corr = np.corrcoef(errors)
+    off_diag = corr[~np.eye(len(errors), dtype=bool)]
     tree_mse = float(np.mean(errors ** 2))
     ambiguity = float(np.mean(errors.var(axis=0)))
     return {"tree_score": float(np.mean(scores)), "tree_corr": float(np.nanmean(off_diag)),
-            "ambiguity": ambiguity, "amb_share": ambiguity / tree_mse}
+            "ambiguity": ambiguity, "amb_share": ambiguity / tree_mse if tree_mse > 0 else 0.0}

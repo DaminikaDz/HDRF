@@ -8,6 +8,14 @@ Pytanie: czy losowanie pozostalych hiperparametrow cokolwiek daje poza mieszanka
     python splitter_tylko.py [--summary-only]
 """
 
+import os  # noqa: E402
+import sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+
+_ROOT = _Path(__file__).resolve().parents[2]  # katalog HDRF
+sys.path[:0] = [str(_ROOT), str(_ROOT / "E0"), str(_ROOT / "E0" / "archiwum")]
+os.chdir(_ROOT)  # sciezki results/... wzgledem katalogu HDRF
+
 import argparse
 import glob
 from pathlib import Path
@@ -20,7 +28,7 @@ from scipy.stats import wilcoxon
 from data_loader import load_e0_task
 from hdrf import HDRFClassifier, HDRFRegressor, SamplingConfig
 from hdrf.diagnostics import score, tree_diagnostics
-from kalibracja_przesiew import BASE_SEED, TASKS
+from lhs_pierwszy import BASE_SEED, TASKS
 from regula_sygnalu import METRICS, RF_FULL
 
 NAME = "tylko splitter"

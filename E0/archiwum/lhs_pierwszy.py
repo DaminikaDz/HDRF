@@ -1,4 +1,5 @@
-"""E0, kalibracja stalych: przesiew (ograniczony protokol).
+"""E0, krok 7: kalibracja stalych A_p hipersescianem lacinskim (LHS), czesc 1 (dawniej
+kalibracja_przesiew.py; pierwszy przebieg z log-jednostajnym K: results/kalibracja_przesiew).
 
 Kalibrujemy 4 stale: pi (splitter_random_prob), a (features_down), w (features_full_prob)
 i BR_low (bootstrap_bounds = (BR_low, 1.0)). Zlozonosc zamrozona (P(depth) = 0.5, c = 1,
@@ -10,8 +11,16 @@ jako punkt odniesienia (nie bierze udzialu w rankingu).
 Ograniczony protokol: 16 zbiorow dev, foldy 0-4, B = 150, wspolne ziarna dla wszystkich
 konfiguracji (rozne konfiguracje widza te same foldy i bootstrapy). Wybor: srednia ranga.
 
-    python kalibracja_przesiew.py [--configs 20] [--trees 150] [--folds 5] [--summary-only]
+    python E0/archiwum/lhs_pierwszy.py [--configs 20] [--trees 150] [--folds 5] [--summary-only]
 """
+
+import os  # noqa: E402
+import sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+
+_ROOT = _Path(__file__).resolve().parents[2]  # katalog HDRF
+sys.path[:0] = [str(_ROOT), str(_ROOT / "E0"), str(_ROOT / "E0" / "archiwum")]
+os.chdir(_ROOT)  # sciezki results/... wzgledem katalogu HDRF
 
 import argparse
 from dataclasses import replace
@@ -172,7 +181,7 @@ def summarize(out_dir, n_folds, ranges=RANGES):
     print("\n".join(lines), flush=True)
 
 
-def main(build_configs=make_configs, ranges=RANGES, default_out="results/kalibracja_przesiew"):
+def main(build_configs=make_configs, ranges=RANGES, default_out="results/E0/krok7_lhs"):
     parser = argparse.ArgumentParser()
     parser.add_argument("--configs", type=int, default=20)
     parser.add_argument("--trees", type=int, default=150)

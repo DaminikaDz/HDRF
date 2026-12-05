@@ -9,16 +9,28 @@ Losowane grupy (`randomize`), kazda z osobnego strumienia losowego:
     D_full + 1 - d ~ log-jedn.) albo 'uniform'. min_samples_leaf = 1.
   * tryb ``leaf``: min_samples_leaf log-jednostajne na {1, ..., leaf_max};
     leaf = 1 oznacza pelne drzewo. max_depth = None.
+  Warianty do eksperymentow E0 (domyslne wartosci daja A_p):
+  * ``depth_distribution='narrow'`` / ``leaf_distribution='narrow'``: rozklad waski
+    (promotora) - D = D_full, D_full - 1, D_full - 2 albo L = 1, 2, 3 z prawd. ``narrow_probs``
+    (0,8 / 0,17 / 0,03); wartosci spoza zakresu przycinamy do d_min / leaf_max.
+  * ``leaf_distribution='uniform'``: L jednostajnie na {1, ..., leaf_max}.
+  * ``complexity_scheme='joint'``: zamiast wyboru trybu kazde drzewo dostaje naraz
+    max_depth (rozklad trybu depth) i min_samples_leaf (rozklad trybu leaf).
   D_full to szacowana glebokosc pelnego drzewa (mediana z kilku drzew pilotazowych,
   liczona w forest.fit). min_samples_split jest stale rowne 2.
 - ``criterion``: jednostajnie z listy kryteriow.
 - ``splitter``: z prawd. ``splitter_random_prob`` 'random' (losowy prog dla kazdej
   z K cech, jak w Extra Trees), w przeciwnym razie 'best'.
 - ``max_features`` (K, liczba cech w wezle), w obu zadaniach K in [p/a, p]:
-  z prawd. w (``features_full_prob``) K = p, w przeciwnym razie
-  ln K ~ U[ln(p/a), ln p) (a = ``features_down``); K zaokraglone do [1, p].
+  z prawd. w (``features_full_prob``) K = p, w przeciwnym razie K jednostajnie
+  na {ceil(p/a), ..., p - 1} (a = ``features_down``). ``features_distribution='log'``
+  przywraca wczesniejszy wariant: ln K ~ U[ln(p/a), ln p), K zaokraglone do [1, p].
+  Warianty bez osobnej masy w p (do uzycia z w = 0), na {ceil(p/a), ..., p}:
+  'uniform_full' (jednostajnie) i 'reverse_log' (p + 1 - K log-jednostajne, masa przy p).
 - ``max_samples`` (BR, bootstrap ratio): jednostajne na ``bootstrap_bounds``;
   bootstrap ze zwracaniem o rozmiarze BR * n (BR moze byc > 1).
+  ``bootstrap_distribution='triangular_high'``: rozklad trojkatny z moda w gornej granicy
+  (gestosc rosnie liniowo do BR_high).
 
 Eksperymentalnie (``signal_rule``): leaf_max (i ewentualnie depth_mode_prob) zalezne
 od sygnalu w danych, mierzonego wynikiem OOB lasu pilotazowego (forest.estimate_signal).
@@ -43,13 +55,22 @@ FIXED_KEYS = ("max_depth", "min_samples_leaf", "max_leaf_nodes", "criterion", "m
 
 @dataclass(frozen=True)
 class SamplingConfig:
-    """Stale rozkladow (wariant A_p); do kalibracji w E0."""
+    """Stale rozkladow (wariant A_p); do kalibracji w E0.
+
+    Domyslne wartosci to HDRF klasyczny. Model koncowy (HDRF asymetryczny) bierze sie z
+    ``default_config(task)``; tego uzywaja HDRFClassifier / HDRFRegressor bez sampling_config.
+    """
 
     # complexity
     depth_mode_prob: float = 0.5
     depth_low_coef: float = 1.0
-    depth_distribution: Literal["uniform", "log_full"] = "log_full"
+    depth_distribution: Literal["uniform", "log_full", "narrow"] = "log_full"
     leaf_max: int = 5
+    leaf_distribution: Literal["log", "uniform", "narrow"] = "log"
+    # rozklad waski: prawd. D_full, D_full - 1, D_full - 2 (glebokosc) albo L = 1, 2, 3 (lisc)
+    narrow_probs: tuple[float, ...] = (0.8, 0.17, 0.03)
+    # 'mode': jedno ograniczenie na drzewo (tryb depth albo leaf); 'joint': oba naraz
+    complexity_scheme: Literal["mode", "joint"] = "mode"
     n_pilot_trees: int = 5
     # criterion
     classification_criteria: tuple[str, ...] = ("gini", "entropy")
@@ -59,8 +80,16 @@ class SamplingConfig:
     # max_features: K in [p/a, p], P(K = p) = w
     features_down: float = 2.0  # a
     features_full_prob: float = 0.65  # w
+    # rozklad K < p: 'uniform' (jednostajny calkowity) albo 'log' (wariant sprzed 25.11.2026)
+    features_distribution: Literal["uniform", "log", "uniform_full", "reverse_log",
+                                   "around_default"] = "uniform"
+    # 'around_default' (z features_full_prob = 0): K jednostajnie na [c1 * b, c2 * b], b = sqrt(p)
+    # w klasyfikacji, p/3 w regresji. features_down = inf daje pelny zakres {1, ..., p}.
+    features_around: tuple[float, float] = (0.5, 2.0)
     # max_samples
-    bootstrap_bounds: tuple[float, float] = (0.7, 1.0)
+    # Domyslnie BR = 1 (E0, kroki 5-6: losowanie BR nie pomaga); dawniej (0.7, 1.0).
+    bootstrap_bounds: tuple[float, float] = (1.0, 1.0)
+    bootstrap_distribution: Literal["uniform", "triangular_high"] = "uniform"
     # Regula zalezna od sygnalu (eksperymentalna): s = OOB accuracy (klas.) / OOB R^2 (regr.)
     # lasu pilotazowego z domyslnymi hiperparametrami RF. s >= prog -> drzewa pelniejsze.
     # 'none': stale jak wyzej; 'leaf': tylko leaf_max; 'leaf_depth': leaf_max i depth_mode_prob.
@@ -82,10 +111,25 @@ class SamplingConfig:
         for name in ("depth_mode_prob", "features_full_prob", "splitter_random_prob"):
             if not 0 <= getattr(self, name) <= 1:
                 raise ValueError(f"{name} musi byc w [0, 1]")
-        if self.depth_low_coef <= 0:
-            raise ValueError("depth_low_coef musi byc dodatnie")
-        if self.depth_distribution not in ("uniform", "log_full"):
-            raise ValueError("depth_distribution musi byc 'uniform' albo 'log_full'")
+        if self.depth_low_coef < 0:
+            raise ValueError("depth_low_coef musi byc >= 0 (0 daje d_min = 1)")
+        if self.features_distribution not in ("uniform", "log", "uniform_full", "reverse_log",
+                                              "around_default"):
+            raise ValueError("features_distribution: 'uniform', 'log', 'uniform_full', 'reverse_log' "
+                             "albo 'around_default'")
+        if not 0 < self.features_around[0] <= self.features_around[1]:
+            raise ValueError("features_around musi byc dodatnie i rosnace")
+        if self.depth_distribution not in ("uniform", "log_full", "narrow"):
+            raise ValueError("depth_distribution musi byc 'uniform', 'log_full' albo 'narrow'")
+        if self.leaf_distribution not in ("log", "uniform", "narrow"):
+            raise ValueError("leaf_distribution musi byc 'log', 'uniform' albo 'narrow'")
+        if self.complexity_scheme not in ("mode", "joint"):
+            raise ValueError("complexity_scheme musi byc 'mode' albo 'joint'")
+        if self.bootstrap_distribution not in ("uniform", "triangular_high"):
+            raise ValueError("bootstrap_distribution musi byc 'uniform' albo 'triangular_high'")
+        if (not self.narrow_probs or any(v < 0 for v in self.narrow_probs)
+                or not np.isclose(sum(self.narrow_probs), 1.0)):
+            raise ValueError("narrow_probs musza byc nieujemne i sumowac sie do 1")
         if not isinstance(self.leaf_max, int) or self.leaf_max < 1:
             raise ValueError("leaf_max musi byc calkowite >= 1")
         if not isinstance(self.n_pilot_trees, int) or self.n_pilot_trees < 1:
@@ -97,6 +141,18 @@ class SamplingConfig:
             raise ValueError("bootstrap_bounds musi byc dodatnie i rosnace")
         if not self.classification_criteria or not self.regression_criteria:
             raise ValueError("Listy criterion nie moga byc puste")
+
+
+def default_config(task: str) -> SamplingConfig:
+    """Stale modelu koncowego (HDRF asymetryczny, decyzja po E1, 30.11.2026).
+
+    Klasyfikacja: jak HDRF klasyczny. Regresja: P(depth) = 0,7 i L_max = 3 (trendy z LHS, E0 krok 7).
+    """
+    if task == "regression":
+        return replace(SamplingConfig(), depth_mode_prob=0.7, leaf_max=3)
+    if task == "classification":
+        return SamplingConfig()
+    raise ValueError("task musi byc 'classification' albo 'regression'")
 
 
 def apply_signal_rule(config: SamplingConfig, signal: float) -> SamplingConfig:
@@ -156,12 +212,57 @@ def log_uniform_int(rng: np.random.Generator, low: int, high: int) -> int:
     return int(min(high, np.floor(value)))
 
 
-def sample_features(rng: np.random.Generator, n_features: int, config: SamplingConfig) -> int:
-    """K in [p/a, p]: z prawd. w K = p, w przeciwnym razie log-jednostajnie na [p/a, p)."""
+def narrow_offset(rng: np.random.Generator, probs) -> int:
+    """Przesuniecie k = 0, 1, 2, ... z prawd. `probs` (rozklad waski)."""
+    return int(rng.choice(len(probs), p=np.asarray(probs, dtype=float) / np.sum(probs)))
+
+
+def sample_depth(rng: np.random.Generator, low: int, high: int, config: SamplingConfig) -> int:
+    """max_depth na {low, ..., high}; high = pelne drzewo."""
+    if config.depth_distribution == "uniform":
+        return int(rng.integers(low, high + 1))
+    if config.depth_distribution == "narrow":
+        return max(low, high - narrow_offset(rng, config.narrow_probs))
+    return high + 1 - log_uniform_int(rng, 1, high - low + 1)
+
+
+def sample_leaf(rng: np.random.Generator, config: SamplingConfig) -> int:
+    """min_samples_leaf na {1, ..., leaf_max}."""
+    if config.leaf_distribution == "uniform":
+        return int(rng.integers(1, config.leaf_max + 1))
+    if config.leaf_distribution == "narrow":
+        return min(config.leaf_max, 1 + narrow_offset(rng, config.narrow_probs))
+    return log_uniform_int(rng, 1, config.leaf_max)
+
+
+def sample_bootstrap(rng: np.random.Generator, config: SamplingConfig) -> float:
+    low, high = config.bootstrap_bounds
+    if config.bootstrap_distribution == "triangular_high" and high > low:
+        return float(rng.triangular(low, high, high))
+    return float(rng.uniform(low, high))
+
+
+def sample_features(rng: np.random.Generator, n_features: int, config: SamplingConfig,
+                    task: str = "classification") -> int:
+    """K in [p/a, p]: z prawd. w K = p, w przeciwnym razie jednostajnie na {ceil(p/a), ..., p-1}."""
     if rng.random() < config.features_full_prob:
         return n_features
-    value = np.exp(rng.uniform(np.log(n_features / config.features_down), np.log(n_features)))
-    return int(np.clip(np.rint(value), 1, n_features))
+    if config.features_distribution == "around_default":
+        base = np.sqrt(n_features) if task == "classification" else n_features / 3
+        lo = int(np.clip(np.rint(config.features_around[0] * base), 1, n_features))
+        hi = int(np.clip(np.rint(config.features_around[1] * base), lo, n_features))
+        return int(rng.integers(lo, hi + 1))
+    low = max(1, int(np.ceil(n_features / config.features_down)))
+    if config.features_distribution == "uniform_full":
+        return int(rng.integers(low, n_features + 1))
+    if config.features_distribution == "reverse_log":
+        return n_features + 1 - log_uniform_int(rng, 1, n_features - low + 1)
+    if config.features_distribution == "log":
+        value = np.exp(rng.uniform(np.log(n_features / config.features_down), np.log(n_features)))
+        return int(np.clip(np.rint(value), 1, n_features))
+    if low > n_features - 1:  # np. p = 1: nie ma wartosci ponizej p
+        return n_features
+    return int(rng.integers(low, n_features))
 
 
 def sample_params(
@@ -195,17 +296,17 @@ def sample_params(
         if d_full is None:
             raise ValueError("Losowanie complexity wymaga d_full")
         r = source("complexity")
-        if r.random() < config.depth_mode_prob:
-            low, high = depth_bounds(n_samples, d_full, config)
-            if config.depth_distribution == "uniform":
-                depth = int(r.integers(low, high + 1))
-            else:
-                depth = high + 1 - log_uniform_int(r, 1, high - low + 1)
+        low, high = depth_bounds(n_samples, d_full, config)
+        if config.complexity_scheme == "joint":
+            depth = sample_depth(r, low, high, config)
+            params.update(mode="joint", max_depth=None if depth >= high else depth,
+                          min_samples_leaf=sample_leaf(r, config))
+        elif r.random() < config.depth_mode_prob:
+            depth = sample_depth(r, low, high, config)
             params.update(mode="depth", min_samples_leaf=1,
                           max_depth=None if depth >= high else depth)
         else:
-            params.update(mode="leaf", max_depth=None,
-                          min_samples_leaf=log_uniform_int(r, 1, config.leaf_max))
+            params.update(mode="leaf", max_depth=None, min_samples_leaf=sample_leaf(r, config))
     if "criterion" in enabled:
         choices = (config.classification_criteria if task == "classification"
                    else config.regression_criteria)
@@ -214,9 +315,9 @@ def sample_params(
         random = source("splitter").random() < config.splitter_random_prob
         params["splitter"] = "random" if random else "best"
     if "max_features" in enabled:
-        params["max_features"] = sample_features(source("max_features"), n_features, config)
+        params["max_features"] = sample_features(source("max_features"), n_features, config, task)
     if "max_samples" in enabled:
-        params["max_samples"] = float(source("max_samples").uniform(*config.bootstrap_bounds))
+        params["max_samples"] = sample_bootstrap(source("max_samples"), config)
     return params
 
 

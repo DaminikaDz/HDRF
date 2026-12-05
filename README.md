@@ -2,7 +2,7 @@
 
 HDRF (*Hyperparameter-Diverse Random Forest*) to własna implementacja lasu losowego, w którym każde drzewo CART może mieć niezależnie wylosowane hiperparametry. Projekt służy do zbadania, czy heterogeniczność drzew wpływa na jakość predykcji, różnorodność modeli i koszt obliczeniowy.
 
-**Status:** prototyp działa dla klasyfikacji i regresji; przygotowano pobieranie danych OpenML, ich odczyt oraz kontrolną walidację krzyżową. **Sposoby losowania są wybrane (wariant A_p, pilotaże w `pilotaze_etap1/`), stałe rozkładów czekają na kalibrację w E0.** Dotychczasowe wyniki to diagnostyka implementacji, nie końcowe rezultaty pracy.
+**Status:** prototyp działa dla klasyfikacji i regresji; przygotowano pobieranie danych OpenML, ich odczyt oraz kontrolną walidację krzyżową. **Sposoby losowania są wybrane (wariant A_p; eksperymenty E0 w `E0/`), stałe rozkładów czekają na kalibrację w E0.** Dotychczasowe wyniki to diagnostyka implementacji, nie końcowe rezultaty pracy.
 
 ## Struktura projektu
 
@@ -14,7 +14,8 @@ HDRF (*Hyperparameter-Diverse Random Forest*) to własna implementacja lasu loso
 | `hdrf/diagnostics.py` | Miary jakości (`score`) i diagnostyka drzew: siła, korelacja błędów, ambiguity (`tree_diagnostics`). |
 | `fetch_e0.py`, `inspect_e0.py`, `data_loader.py` | Pobieranie, kontrola i ładowanie zadań OpenML dla E0 wraz z oryginalnymi foldami. |
 | `real_data_smoke_test.py` | Szybkie sprawdzenie uczenia na jednym foldzie. |
-| `pilotaze_etap1/` | Archiwum pilotaży, którymi wybraliśmy sposoby losowania (opis i wnioski w `pilotaze_etap1/README.md`). |
+| `E0/` | Eksperymenty E0: uzasadnienie rozkładów krok po kroku (`E0/README.md`), LHS i archiwum pilotaży (`E0/archiwum/`). |
+| `e1.py`, `e1_data.py`, `wyniki.py` | Eksperyment E1 oraz jeden plik analizy wyników wszystkich eksperymentów. |
 | `tests/`, `test_data_loader.py` | Testy jednostkowe. |
 
 ## Instalacja i uruchomienie

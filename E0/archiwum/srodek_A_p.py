@@ -9,6 +9,14 @@ W regresji A_p = wariant A, a jego srodek jest w results/pilot_splitter.
     python srodek_A_p.py [--trees 500] [--folds 10]
 """
 
+import os  # noqa: E402
+import sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+
+_ROOT = _Path(__file__).resolve().parents[2]  # katalog HDRF
+sys.path[:0] = [str(_ROOT), str(_ROOT / "E0"), str(_ROOT / "E0" / "archiwum")]
+os.chdir(_ROOT)  # sciezki results/... wzgledem katalogu HDRF
+
 import argparse
 from pathlib import Path
 from time import perf_counter

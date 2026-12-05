@@ -14,7 +14,7 @@ from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
 from sklearn.utils.validation import check_X_y, check_array, check_is_fitted
 
 from .sampling import (
-    HYPERPARAMETERS, SamplingConfig, apply_signal_rule, default_params, sample_params,
+    HYPERPARAMETERS, SamplingConfig, apply_signal_rule, default_config, default_params, sample_params,
     tree_kwargs,
 )
 
@@ -137,7 +137,7 @@ class _HDRFBase(BaseEstimator):
         if unknown:
             raise ValueError(f"Nieznane hiperparametry: {sorted(unknown)}")
 
-        config = SamplingConfig() if self.sampling_config is None else self.sampling_config
+        config = default_config(self._task) if self.sampling_config is None else self.sampling_config
         if not isinstance(config, SamplingConfig):
             raise ValueError("sampling_config musi byc obiektem SamplingConfig")
         if (self.random_state is not None and

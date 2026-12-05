@@ -14,7 +14,7 @@ from joblib import Parallel, delayed
 
 from .forest import HDRFClassifier, HDRFRegressor, _fit_tree
 from .sampling import (
-    SamplingConfig, default_params, depth_bounds, sample_params,
+    SamplingConfig, default_config, default_params, depth_bounds, sample_params,
 )
 
 
@@ -55,7 +55,9 @@ def empirical_center(
     limit: 'leaves' (max_leaf_nodes = M), 'leaf' (min_samples_leaf) albo 'depth'.
     Zwraca (fixed_params, info).
     """
-    config = SamplingConfig() if config is None else config
+    # Bez config: stale modelu referencyjnego, a bez niego stale modelu koncowego.
+    if config is None:
+        config = reference.effective_config_ if reference is not None else default_config(task)
     if limit not in ("leaves", "leaf", "depth"):
         raise ValueError("limit musi byc 'leaves', 'leaf' albo 'depth'")
     model_cls = HDRFClassifier if task == "classification" else HDRFRegressor

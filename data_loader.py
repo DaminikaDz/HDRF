@@ -92,7 +92,9 @@ def _read_arff(folder: Path, stem: str, with_meta: bool = False):
     return (frame, meta) if with_meta else frame
 
 
-def _load_splits(folder: Path, n_rows: int, keep: np.ndarray | None = None) -> tuple[OpenMLFold, ...]:
+def _load_splits(folder: Path, n_rows: int, keep: np.ndarray | None = None,
+                 repeat: int | None = None) -> tuple[OpenMLFold, ...]:
+    """Oryginalne foldy OpenML; repeat: tylko to powtorzenie (zadania z wieloma powtorzeniami CV)."""
     splits = _read_arff(folder, "splits")
     required = {"repeat", "fold", "rowid", "type"}
     if not required.issubset(splits.columns):
@@ -103,6 +105,8 @@ def _load_splits(folder: Path, n_rows: int, keep: np.ndarray | None = None) -> t
         if not np.isfinite(values).all() or not np.equal(values, np.floor(values)).all():
             raise ValueError(f"Invalid non-integer split column: {key}")
         splits[key] = values.astype(np.int64)
+    if repeat is not None:
+        splits = splits[splits["repeat"] == repeat].assign(repeat=0)
     splits["type"] = splits["type"].astype(str).str.upper().str.strip()
     if not set(splits["type"]).issubset({"TRAIN", "TEST"}):
         raise ValueError(f"Invalid split types: {splits['type'].unique()}")
