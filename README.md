@@ -38,6 +38,10 @@ Pola `depth_mode_prob` i `leaf_max` w `SamplingConfig` domyślnie mają wartoś�
 
 `feature_importances_` to ważność cech MDI (średni spadek nieczystości), liczona jak w `RandomForest`. MDI powstaje na danych treningowych i zawyża ważność cech o wielu unikalnych wartościach. Do interpretacji lepiej użyć `sklearn.inspection.permutation_importance` na danych testowych.
 
+`oob_score=True` liczy ocenę OOB (*out-of-bag*). Każda obserwacja dostaje średnią predykcję z tych drzew, których bootstrap jej nie wylosował. Wynik trafia do `oob_score_`: domyślnie accuracy albo R², bez wag, jak w `RandomForest`. Można też podać własną metrykę `f(y_true, y_pred)`. Same predykcje OOB są w `oob_decision_function_` (klasyfikacja, prawdopodobieństwa) albo `oob_prediction_` (regresja). Obserwacje, które trafiły do bootstrapu każdego drzewa, mają NaN i ostrzeżenie; `oob_score_` liczy się wtedy bez nich.
+
+Predykcje drzew liczone są paczkami po `n_jobs × 2` drzew i sumowane w stałej kolejności. W pamięci jest naraz jedna paczka wyników, a nie wyniki wszystkich drzew. Wynik jest identyczny co do bitu przy każdym `n_jobs`.
+
 ## Zgodność z wynikami pracy
 
 `tests/migawki/` zawiera migawki z tagu `thesis-e1`: dane, wylosowane konfiguracje drzew, bootstrapy, ziarna, D_full i predykcje dla 8 przypadków. `tests/test_migawki.py` uczy modele od nowa i wymaga identyczności (predykcje z tolerancją 1e-12). Zmiana, która świadomie zmienia wyniki, wymaga wpisu w `CHANGELOG.md` i nowych migawek. Migawki generuje się wyłącznie w repozytorium pracy: `HDRF/tests/snapshots/make_snapshots.py`.

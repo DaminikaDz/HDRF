@@ -2,14 +2,17 @@
 
 Bootstrap jak w scikit-learn: wagi obserwacji = liczba wylosowan (bez kopiowania
 wierszy). Drzewa uczone rownolegle (joblib, watki). sample_weight uzytkownika mnozy
-wagi bootstrapu, jak w RandomForest scikit-learn. Bez OOB score i macierzy sparse.
+wagi bootstrapu, jak w RandomForest scikit-learn. Ocena OOB przez oob_score=True.
+Predykcje drzew liczone paczkami w stalej kolejnosci. Bez macierzy sparse.
 """
 
+import warnings
 from numbers import Integral
 
 import numpy as np
-from joblib import Parallel, delayed
+from joblib import Parallel, delayed, effective_n_jobs
 from sklearn.base import BaseEstimator, ClassifierMixin, RegressorMixin
+from sklearn.metrics import accuracy_score, r2_score
 from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
 from sklearn.utils.multiclass import check_classification_targets
 from sklearn.utils.validation import _check_sample_weight, check_is_fitted, validate_data
@@ -117,10 +120,33 @@ def estimate_signal(tree_cls, X, y, task, n_trees, seed_seq, n_jobs=None, sample
     return float(1 - resid / spread) if spread > 0 else 0.0
 
 
+# Ile drzew na watek liczy predykcje naraz; pamiec wynikow: paczka x n x C liczb float64.
+_TREES_PER_JOB = 2
+
+
+def _ordered_batches(tasks, n_jobs):
+    """Wyniki zadan (funkcja, argumenty) w kolejnosci listy, liczone paczkami.
+
+    W pamieci jest naraz najwyzej jedna paczka wynikow (efektywne n_jobs x _TREES_PER_JOB
+    zadan), a nie wyniki wszystkich drzew. Kolejnosc wynikow, a wiec i kolejnosc sumowania,
+    nie zalezy od n_jobs ani rozmiaru paczki: suma jest identyczna co do bitu.
+    """
+    batch = max(1, effective_n_jobs(n_jobs)) * _TREES_PER_JOB
+    with Parallel(n_jobs=n_jobs, prefer="threads") as parallel:
+        for start in range(0, len(tasks), batch):
+            yield from parallel(delayed(func)(*args) for func, args in tasks[start:start + batch])
+
+
 def _tree_predictions(estimators, X, method, n_jobs):
-    return Parallel(n_jobs=n_jobs, prefer="threads")(
-        delayed(getattr(tree, method))(X) for tree in estimators
-    )
+    return _ordered_batches([(getattr(tree, method), (X,)) for tree in estimators], n_jobs)
+
+
+def _oob_output(tree, X, info, method):
+    """Maska obserwacji spoza bootstrapu drzewa i predykcja drzewa dla nich (albo None)."""
+    mask = bootstrap_weights(info["seed"], info["size"], info["train_size"]) == 0
+    if not mask.any():
+        return mask, None
+    return mask, getattr(tree, method)(X[mask])
 
 
 class _HDRFBase(BaseEstimator):
@@ -137,6 +163,7 @@ class _HDRFBase(BaseEstimator):
         sampling_config=None,
         n_jobs=None,
         fixed_params=None,
+        oob_score=False,
     ):
         self.n_estimators = n_estimators
         self.randomize = randomize
@@ -144,6 +171,7 @@ class _HDRFBase(BaseEstimator):
         self.sampling_config = sampling_config
         self.n_jobs = n_jobs
         self.fixed_params = fixed_params
+        self.oob_score = oob_score
 
     def __sklearn_tags__(self):
         tags = super().__sklearn_tags__()
@@ -159,6 +187,11 @@ class _HDRFBase(BaseEstimator):
         RandomForest scikit-learn. Bootstrap losuje obserwacje z rownym
         prawdopodobienstwem, wiec waga calkowita k nie jest rownowazna k kopiom wiersza.
         Wagi dzialaja tez w pilotazu D_full i regule sygnalu.
+
+        Przy oob_score=True (albo funkcji metryki f(y_true, y_pred)) liczy predykcje OOB:
+        dla kazdej obserwacji srednia drzew, ktorych bootstrap jej nie wylosowal. Wynik:
+        oob_score_ (domyslnie accuracy / R^2, bez wag, jak w RandomForest) oraz
+        oob_decision_function_ (klasyfikacja) albo oob_prediction_ (regresja).
         """
         if (isinstance(self.n_estimators, bool)
                 or not isinstance(self.n_estimators, Integral)
@@ -166,6 +199,8 @@ class _HDRFBase(BaseEstimator):
             raise ValueError("n_estimators musi byc dodatnia liczba calkowita")
         if isinstance(self.randomize, str):
             raise ValueError("randomize musi byc krotka/lista nazw hiperparametrow")
+        if not (isinstance(self.oob_score, (bool, np.bool_)) or callable(self.oob_score)):
+            raise ValueError("oob_score musi byc bool albo funkcja metryki f(y_true, y_pred)")
         try:
             enabled = tuple(self.randomize)
         except TypeError as exc:
@@ -266,7 +301,51 @@ class _HDRFBase(BaseEstimator):
                 self.tree_params_, self.bootstrap_info_, self.tree_seeds_
             )
         )
+        # Atrybuty OOB z poprzedniego fit nie moga przetrwac fit z oob_score=False.
+        for name in ("oob_score_", "oob_decision_function_", "oob_prediction_"):
+            self.__dict__.pop(name, None)
+        if self.oob_score:
+            self._set_oob(X, y)
         return self
+
+    def _set_oob(self, X, y):
+        """Predykcje i wynik OOB; y jak w fit (w klasyfikacji kody 0..C-1)."""
+        classification = self._task == "classification"
+        method = "predict_proba" if classification else "predict"
+        total = np.zeros((X.shape[0], self.n_classes_ if classification else 1), dtype=np.float64)
+        counts = np.zeros(X.shape[0], dtype=np.int64)
+        tasks = [(_oob_output, (tree, X, info, method))
+                 for tree, info in zip(self.estimators_, self.bootstrap_info_)]
+        for tree, (mask, part) in zip(self.estimators_, _ordered_batches(tasks, self.n_jobs)):
+            if part is None:
+                continue
+            if classification:
+                total[np.ix_(mask, tree.classes_.astype(np.intp))] += part
+            else:
+                total[mask, 0] += part
+            counts[mask] += 1
+
+        covered = counts > 0
+        oob = np.full_like(total, np.nan)
+        oob[covered] = total[covered] / counts[covered, None]
+        if not covered.all():
+            warnings.warn(
+                f"{int((~covered).sum())} z {covered.size} obserwacji nie bylo poza bootstrapem "
+                "zadnego drzewa: ich predykcje OOB to NaN, a oob_score_ liczono bez nich. "
+                "Zwieksz n_estimators.", UserWarning,
+            )
+        if classification:
+            self.oob_decision_function_ = oob
+            y_true = self.classes_[y[covered].astype(np.intp)]
+            y_pred = self.classes_[oob[covered].argmax(axis=1)]
+            metric = accuracy_score
+        else:
+            self.oob_prediction_ = oob[:, 0]
+            y_true, y_pred = y[covered], oob[covered, 0]
+            metric = r2_score
+        if callable(self.oob_score):
+            metric = self.oob_score
+        self.oob_score_ = float(metric(y_true, y_pred)) if covered.any() else float("nan")
 
     @property
     def feature_importances_(self):

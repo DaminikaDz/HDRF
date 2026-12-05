@@ -22,6 +22,12 @@ Wyniki bez zmian: migawki `thesis-e1` przechodzą bez modyfikacji.
   - Wagi ujemne, zła długość i zerowa suma dają `ValueError`. Bootstrap drzewa z samymi zerowymi wagami daje czytelny błąd zamiast NaN.
   - `check_sample_weight_equivalence_on_dense_data` jest oznaczone jako oczekiwana niezgodność, tak jak dla `RandomForest` w scikit-learn: waga k ≠ k kopii wiersza.
 - Nowa właściwość `feature_importances_`: ważność MDI liczona jak w `RandomForest` (średnia z drzew z co najmniej jednym podziałem, suma 1).
+- Nowy parametr `oob_score` (bool albo metryka `f(y_true, y_pred)`) i atrybuty `oob_score_`, `oob_decision_function_` (klasyfikacja), `oob_prediction_` (regresja).
+  - Obserwacje bez żadnego drzewa OOB dostają NaN i ostrzeżenie (w `RandomForest` dostają zera), a `oob_score_` liczy się bez nich.
+  - OOB nie zmienia losowań ani modelu.
+- Predykcje drzew liczone paczkami (`n_jobs × 2` drzew) w stałej kolejności sumowania.
+  - Szczyt pamięci `predict_proba` dla 300 drzew, 50 000 obserwacji i 5 klas spadł z 580 MiB do 12 MiB (n_jobs=1) albo 72 MiB (n_jobs=-1), przy podobnym czasie.
+  - Wyniki są identyczne co do bitu jak wcześniej i niezależne od `n_jobs`.
 
 ## 0.0.1 — 2026-12-05
 
