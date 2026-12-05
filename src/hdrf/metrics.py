@@ -39,6 +39,7 @@ from .forest import HDRFClassifier
 __all__ = [
     "Metric", "METRICS", "SAMPLE_LOSSES", "DEFAULT_METRICS",
     "get_metric", "list_metrics", "sample_losses", "score_predictions", "evaluate",
+    "aligned_proba",
 ]
 
 TASKS = ("classification", "regression")
@@ -255,6 +256,16 @@ def _check_values(y, y_pred, name="y_pred"):
     return pred
 
 
+def _warn_unnormalized(proba, stacklevel=2):
+    """Ostrzezenie (jak w sklearn.metrics.log_loss), gdy wiersze proba nie sumuja sie do 1.
+
+    stacklevel liczony od funkcji wolajacej: 2 wskazuje kod, ktory ja wywolal.
+    """
+    if not np.allclose(proba.sum(axis=1), 1, rtol=np.sqrt(np.finfo(proba.dtype).eps)):
+        warnings.warn("Wiersze y_proba nie sumuja sie do 1 (nie sa normalizowane, jak w sklearn)",
+                      UserWarning, stacklevel=stacklevel + 1)
+
+
 def _brier_losses(codes, proba):
     onehot = codes[:, None] == np.arange(proba.shape[1])
     return np.sum((proba - onehot) ** 2, axis=1)
@@ -309,10 +320,7 @@ def sample_losses(y_true, y_pred, loss="log_loss", *, labels=None, clip=True):
     if len(labels) < 2:
         raise ValueError(
             "log-loss wymaga co najmniej 2 etykiet; podaj labels ze wszystkimi klasami")
-    sums = proba.sum(axis=1)
-    if not np.allclose(sums, 1, rtol=np.sqrt(np.finfo(proba.dtype).eps)):
-        warnings.warn("Wiersze y_proba nie sumuja sie do 1 (nie sa normalizowane, jak w sklearn)",
-                      UserWarning, stacklevel=2)
+    _warn_unnormalized(proba, stacklevel=2)
     p = proba[np.arange(len(y)), codes]
     if clip:
         eps = np.finfo(proba.dtype).eps
@@ -403,6 +411,19 @@ def score_predictions(y_true, *, y_pred=None, y_proba=None, metrics=None, labels
 # --- ocena modeli -----------------------------------------------------------------------
 
 
+def aligned_proba(model, X, labels=None):
+    """(proba, labels): predict_proba modelu w kolumnach posortowanych labels.
+
+    labels - nadzbior ``classes_`` modelu (np. wszystkie klasy zbioru danych); klasy nieznane
+    modelowi dostaja p = 0, jak w E1, gdy klasa nie wystapila w foldzie treningowym.
+    None -> labels = classes_ modelu (proba bez zmian).
+    """
+    check_is_fitted(model)
+    if not is_classifier(model):
+        raise ValueError("aligned_proba dotyczy tylko klasyfikatorow")
+    return _expand_proba(model.predict_proba(X), model.classes_, labels)
+
+
 def _expand_proba(proba, classes, labels):
     """Kolumny classes_ modelu -> kolumny labels; klasy nieznane modelowi dostaja p = 0."""
     if labels is None:
@@ -463,7 +484,7 @@ def _evaluate_one(model, X, y, metrics, labels, sample_weight):
             argmax = isinstance(model, _ARGMAX_FORESTS)
             proba = y_pred = None
             if "proba" in needs or argmax:
-                proba, labels = _expand_proba(model.predict_proba(X), model.classes_, labels)
+                proba, labels = aligned_proba(model, X, labels)
             if "labels" in needs and not argmax:
                 y_pred = model.predict(X)
             results.update(score_predictions(y, y_pred=y_pred, y_proba=proba, metrics=registry,

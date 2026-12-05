@@ -63,6 +63,27 @@ straty = sample_losses(y_test, proba, "log_loss")          # strata dla każdej 
 - `labels` może być nadzbiorem `classes_` modelu, np. wszystkimi klasami zbioru danych. Klasy nieznane modelowi dostają wtedy p = 0, jak w E1.
 - Etykieta spoza `labels` i NaN w prawdopodobieństwach dają błąd. NaN pojawia się np. w wierszach OOB bez drzewa.
 
+## Jakość prawdopodobieństw
+
+`hdrf.calibration` przyjmuje tablice `(y, proba)`, a nie model. Działa więc dla każdego klasyfikatora, a porównywane modele liczą się na tych samych obserwacjach. `hdrf.metrics.aligned_proba(model, X, labels)` daje prawdopodobieństwa w kolumnach wszystkich klas zbioru, jak w E1.
+
+```python
+from hdrf.calibration import (brier_decomposition, calibration_report,
+                              paired_loss_difference, probability_report, tree_zero_fraction)
+
+calibration_report(y, proba, kind="classwise").ece       # ECE, MCE, krzywa (raport.to_frame())
+brier_decomposition(y, proba).to_dict()                  # REL, RES, UNC, within_bin
+probability_report(y, proba_rf, tree_zero_fraction=tree_zero_fraction(rf, X, y))
+paired_loss_difference(y, proba_rf, proba_hdrf).gain_share_zero_a   # delta > 0: lepszy HDRF
+```
+
+- **`calibration_report`:** ECE i MCE, top-label albo classwise (one-vs-rest). Tabela przedziałów to krzywa kalibracji; dla klasy binarnej jest identyczna z `sklearn.calibration.calibration_curve`. Domyślnie 15 przedziałów równej szerokości, opcjonalnie kwantylowe. Do tego przedział ufności ECE z bootstrapu (1000 losowań; ziarno w `random_state`). ECE jest dodatnio obciążone, a bootstrap przesuwa przedział w górę. Przy dobrze skalibrowanym modelu przedział może więc nie zawierać samego ECE; nadaje się do porównań modeli na tych samych danych.
+- **`brier_decomposition`:** rozkład Murphy'ego, sumowany po klasach (Brier w zakresie [0, 2], jak w E1). Brier = REL − RES + UNC + `within_bin`. Ostatni składnik to błąd przybliżenia przy ciągłych prognozach; przy `n_bins=None` wynosi 0.
+- **`probability_report`:** liczba i udział obserwacji z p(y) = 0 (przed przycięciem) i z p(y) < 10⁻³, ogon strat log-loss, błędy z wysoką pewnością. Opcjonalnie podsumowanie `tree_zero_fraction`, czyli odsetka drzew, które dały prawdziwej klasie p = 0 (HDRF, RF, ET).
+- **`paired_loss_difference`:** Δ = strata(a) − strata(b) dla każdej obserwacji. Wynik zawiera liczbę wygranych każdego modelu, udział najlepszych x% obserwacji w zysku, część zysku z obserwacji, którym `a` dało p(y) = 0, i przedział bootstrapowy średniej Δ.
+- Wyniki są zamrożonymi obiektami z `to_dict()` i `to_frame()`; `to_frame()` wymaga pandas.
+- Kalibracji po treningu nie trzeba implementować: `sklearn.calibration.CalibratedClassifierCV` i `sklearn.model_selection.TunedThresholdClassifierCV` działają z HDRF.
+
 ## Zgodność z wynikami pracy
 
 `tests/migawki/` zawiera migawki z tagu `thesis-e1`: dane, wylosowane konfiguracje drzew, bootstrapy, ziarna, D_full i predykcje dla 8 przypadków. `tests/test_migawki.py` uczy modele od nowa i wymaga identyczności (predykcje z tolerancją 1e-12). Zmiana, która świadomie zmienia wyniki, wymaga wpisu w `CHANGELOG.md` i nowych migawek. Migawki generuje się wyłącznie w repozytorium pracy: `HDRF/tests/snapshots/make_snapshots.py`.
@@ -73,6 +94,7 @@ straty = sample_losses(y_test, proba, "log_loss")          # strata dla każdej 
 | --- | --- |
 | `src/hdrf/forest.py` | Estymatory, bootstrap przez wagi, pilotaż D_full, równoległe uczenie. |
 | `src/hdrf/_outputs.py` | Wewnętrzny silnik wyjść drzew (HDRF, RF, ET): wybór drzew, paczki, średnie i prefiksy. |
+| `src/hdrf/calibration.py` | Kalibracja, rozkład Briera, ogon strat, porównanie strat parami. |
 | `src/hdrf/metrics.py` | Rejestr metryk, straty jednostkowe, `score_predictions` i `evaluate`. |
 | `src/hdrf/sampling.py` | `SamplingConfig`, sampler hiperparametrów, `default_config`. |
 | `src/hdrf/center.py` | RF ze środka rozkładów (narzędzie badawcze). |

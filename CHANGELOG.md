@@ -19,6 +19,14 @@ Wyniki bez zmian: migawki `thesis-e1` przechodzą bez modyfikacji.
   - `sample_losses` daje straty pojedynczych obserwacji: `log_loss` (z przycięciem jak w sklearn albo bez niego, `clip=False`), `brier`, `zero_one`, `squared_error`, `absolute_error`.
   - Definicje są identyczne co do bitu z E1. Brier to suma po klasach, zakres [0, 2]. Log-loss liczy `sklearn.metrics.log_loss` z `labels`. Accuracy z argmax. Domyślne metryki: log_loss, brier, accuracy oraz rmse, r2.
   - Etykieta w `y` spoza `labels` daje błąd. NaN w prawdopodobieństwach daje błąd, a nie wynik NaN. `diagnostics.score` zostaje bez zmian do etapu diagnostyki.
+  - `aligned_proba(model, X, labels)` daje prawdopodobieństwa modelu w kolumnach `labels` (nadzbiór `classes_`, brakujące klasy z p = 0). Wcześniej był to wewnętrzny krok `evaluate`.
+- Nowy moduł `hdrf.calibration`. Funkcje przyjmują tablice `(y, proba)`; wyniki to zamrożone obiekty z `to_dict()` i `to_frame()`.
+  - `calibration_report`: ECE, MCE i krzywa kalibracji (top-label albo classwise), przedziały jak w `sklearn.calibration.calibration_curve`, przedział ufności ECE z bootstrapu percentylowego.
+  - `brier_decomposition`: rozkład Murphy'ego REL − RES + UNC, sumowany po klasach, z jawnym składnikiem `within_bin`, więc suma jest równa Brierowi z `hdrf.metrics`.
+  - `probability_report`: zera p(y) przed przycięciem, ogon strat log-loss, błędy z wysoką pewnością.
+  - `paired_loss_difference`: straty dwóch modeli na tych samych obserwacjach, koncentracja zysku, zysk z obserwacji z p(y) = 0, przedział bootstrapowy średniej różnicy.
+  - `tree_zero_fraction(model, X, y)`: odsetek drzew lasu z p_t(y) = 0. Używa silnika `_outputs`; działa dla HDRF, RF i ET, a wynik nie zależy od `n_jobs`.
+  - Bez `sample_weight` w tej wersji.
 
 ## 0.1.0 — 2026-12-05
 
