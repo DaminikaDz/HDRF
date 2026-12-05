@@ -87,6 +87,24 @@ paired_loss_difference(y, proba_rf, proba_hdrf).gain_share_zero_a   # delta > 0:
 - Wyniki są zamrożonymi obiektami z `to_dict()` i `to_frame()`; `to_frame()` wymaga pandas.
 - Kalibracji po treningu nie trzeba implementować: `sklearn.calibration.CalibratedClassifierCV` i `sklearn.model_selection.TunedThresholdClassifierCV` działają z HDRF.
 
+## Krzywa zbieżności
+
+`hdrf.evaluation.convergence_curve` liczy metryki lasu z pierwszych k drzew dla siatki k, w jednym przejściu po drzewach. Drzewa lasu są niezależne, więc krzywa policzona po treningu daje te same liczby co ewaluacja w trakcie uczenia. Dlatego biblioteka nie ma `eval_set` ani `evals_result_`.
+
+```python
+from hdrf.evaluation import convergence_curve
+
+krzywa = convergence_curve(model, X_test, y_test, labels=labels)     # domyślnie metryki z E1
+krzywa.to_frame()                                                     # kolumny: k, log_loss, brier, accuracy
+convergence_curve({"hdrf": model, "rf": rf}, X_test, y_test, ["log_loss"], ks="all")
+```
+
+- `ks=None` daje siatkę 1–2–5 na dekadę do T plus samo T (`default_ks`). `ks="all"` daje każde k; można też podać własną listę, np. siatkę z E1.
+- Działa dla HDRF, `RandomForest*` i `ExtraTrees*`; metryki pochodzą z rejestru `hdrf.metrics`.
+- Punkt k to predykcja `predict_proba(X, n_trees=k)` albo `predict(X, n_trees=k)`, a wartości są identyczne co do bitu z krzywymi E1. `trees` pozwala wybrać inną kolejność drzew, np. permutację.
+- Wynik nie zależy od `n_jobs`. W pamięci jest jeden akumulator n × C i jedna paczka wyjść drzew.
+- **Uwaga:** krzywa prefiksów jednego lasu nie zastępuje osobnych treningów dla każdego B, a liczba drzew dobrana na zbiorze testowym daje zbyt optymistyczny wynik. Do doboru B służy OOB albo walidacja.
+
 ## Zgodność z wynikami pracy
 
 `tests/migawki/` zawiera migawki z tagu `thesis-e1`: dane, wylosowane konfiguracje drzew, bootstrapy, ziarna, D_full i predykcje dla 8 przypadków. `tests/test_migawki.py` uczy modele od nowa i wymaga identyczności (predykcje z tolerancją 1e-12). Zmiana, która świadomie zmienia wyniki, wymaga wpisu w `CHANGELOG.md` i nowych migawek. Migawki generuje się wyłącznie w repozytorium pracy: `HDRF/tests/snapshots/make_snapshots.py`.
@@ -98,6 +116,7 @@ paired_loss_difference(y, proba_rf, proba_hdrf).gain_share_zero_a   # delta > 0:
 | `src/hdrf/forest.py` | Estymatory, bootstrap przez wagi, pilotaż D_full, równoległe uczenie. |
 | `src/hdrf/_outputs.py` | Wewnętrzny silnik wyjść drzew (HDRF, RF, ET): wybór drzew, paczki, średnie i prefiksy. |
 | `src/hdrf/calibration.py` | Kalibracja, rozkład Briera, ogon strat, porównanie strat parami. |
+| `src/hdrf/evaluation.py` | Krzywa zbieżności z prefiksów drzew. |
 | `src/hdrf/metrics.py` | Rejestr metryk, straty jednostkowe, `score_predictions` i `evaluate`. |
 | `src/hdrf/sampling.py` | `SamplingConfig`, sampler hiperparametrów, `default_config`. |
 | `src/hdrf/center.py` | RF ze środka rozkładów (narzędzie badawcze). |

@@ -29,6 +29,12 @@ Wyniki bez zmian: migawki `thesis-e1` przechodzą bez modyfikacji.
   - `paired_loss_difference`: straty dwóch modeli na tych samych obserwacjach, koncentracja zysku, zysk z obserwacji z p(y) = 0, przedział bootstrapowy średniej różnicy.
   - `tree_zero_fraction(model, X, y)`: odsetek drzew lasu z p_t(y) = 0. Używa silnika `_outputs`; działa dla HDRF, RF i ET, a wynik nie zależy od `n_jobs`.
   - Bez `sample_weight` w tej wersji.
+- Nowy moduł `hdrf.evaluation` z funkcją `convergence_curve(model | {nazwa: model}, X, y, metrics, ks=...)`. Liczy metryki z rejestru dla lasu z pierwszych k drzew, w jednym przejściu przez silnik `_outputs`, i zwraca obiekt `ConvergenceCurve` z `to_frame()` i `to_dict()`.
+  - Domyślna siatka (`default_ks`) to 1–2–5 na dekadę do T plus T. Do tego `ks="all"`, własna lista oraz `trees` do wyboru kolejności drzew.
+  - Wartości są identyczne co do bitu z krzywymi E1 (`e1.curve`, także z `labels` szerszymi niż klasy modelu) i z metrykami `predict*(n_trees=k)`. Nie zależą od `n_jobs`.
+  - Pamięć: jeden akumulator n × C zamiast wyjść wszystkich drzew.
+  - `trees_to_match` i krzywa OOB są zaplanowane na v0.3.
+- Wspólne elementy obiektów wynikowych przeniesione do prywatnego `hdrf._results`; zachowanie `hdrf.calibration` bez zmian.
 
 ## 0.1.0 — 2026-12-05
 

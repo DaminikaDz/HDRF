@@ -20,14 +20,14 @@ pandas).
 
 import math
 import warnings
-from dataclasses import dataclass, fields
+from dataclasses import dataclass
 from numbers import Integral, Real
-from types import MappingProxyType
 from typing import Mapping, Optional, Tuple
 
 import numpy as np
 
 from ._outputs import TreeOutputs
+from ._results import _Result, _columns, _frozen, _pandas
 from .metrics import (
     _brier_losses, _check_labels, _check_proba, _check_targets, _codes, _warn_unnormalized,
     sample_losses,
@@ -44,38 +44,6 @@ KINDS = ("top_label", "classwise")
 
 
 # --- wyniki -----------------------------------------------------------------------------
-
-
-def _frozen(array):
-    array = np.array(array, copy=True)
-    array.setflags(write=False)
-    return array
-
-
-def _columns(mapping):
-    return MappingProxyType({key: _frozen(value) for key, value in mapping.items()})
-
-
-def _pandas():
-    try:
-        import pandas
-    except ImportError:  # pragma: no cover - zalezy od srodowiska
-        raise ImportError("to_frame() wymaga pandas: pip install pandas "
-                          "(albo dodatek biblioteki .[analiza])") from None
-    return pandas
-
-
-class _Result:
-    """Wspolne metody wynikow: to_dict() - pola skalarne (liczby, napisy, krotki)."""
-
-    def to_dict(self):
-        out = {}
-        for field in fields(self):
-            value = getattr(self, field.name)
-            if isinstance(value, (np.ndarray, MappingProxyType)):
-                continue
-            out[field.name] = value
-        return out
 
 
 @dataclass(frozen=True, eq=False)
