@@ -10,13 +10,14 @@ import warnings
 from numbers import Integral
 
 import numpy as np
-from joblib import Parallel, delayed, effective_n_jobs
+from joblib import Parallel, delayed
 from sklearn.base import BaseEstimator, ClassifierMixin, RegressorMixin
 from sklearn.metrics import accuracy_score, r2_score
 from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
 from sklearn.utils.multiclass import check_classification_targets
 from sklearn.utils.validation import _check_sample_weight, check_is_fitted, validate_data
 
+from ._outputs import _ordered_batches
 from .sampling import (
     HYPERPARAMETERS, SamplingConfig, default_params, sample_params,
     tree_kwargs,
@@ -67,23 +68,6 @@ def estimate_full_depth(tree_cls, X, y, task, n_trees, seed_seq, n_jobs=None, sa
         for info, seed in jobs
     )
     return int(np.median([tree.get_depth() for tree in trees]))
-
-
-# Ile drzew na watek liczy predykcje naraz; pamiec wynikow: paczka x n x C liczb float64.
-_TREES_PER_JOB = 2
-
-
-def _ordered_batches(tasks, n_jobs):
-    """Wyniki zadan (funkcja, argumenty) w kolejnosci listy, liczone paczkami.
-
-    W pamieci jest naraz najwyzej jedna paczka wynikow (efektywne n_jobs x _TREES_PER_JOB
-    zadan), a nie wyniki wszystkich drzew. Kolejnosc wynikow, a wiec i kolejnosc sumowania,
-    nie zalezy od n_jobs ani rozmiaru paczki: suma jest identyczna co do bitu.
-    """
-    batch = max(1, effective_n_jobs(n_jobs)) * _TREES_PER_JOB
-    with Parallel(n_jobs=n_jobs, prefer="threads") as parallel:
-        for start in range(0, len(tasks), batch):
-            yield from parallel(delayed(func)(*args) for func, args in tasks[start:start + batch])
 
 
 def _tree_predictions(estimators, X, method, n_jobs):

@@ -51,6 +51,7 @@ Predykcje drzew liczone są paczkami po `n_jobs × 2` drzew i sumowane w stałej
 | Ścieżka | Rola |
 | --- | --- |
 | `src/hdrf/forest.py` | Estymatory, bootstrap przez wagi, pilotaż D_full, równoległe uczenie. |
+| `src/hdrf/_outputs.py` | Wewnętrzny silnik wyjść drzew (HDRF, RF, ET): wybór drzew, paczki, średnie i prefiksy. |
 | `src/hdrf/sampling.py` | `SamplingConfig`, sampler hiperparametrów, `default_config`. |
 | `src/hdrf/center.py` | RF ze środka rozkładów (narzędzie badawcze). |
 | `src/hdrf/diagnostics.py` | Miary jakości i diagnostyka drzew. |

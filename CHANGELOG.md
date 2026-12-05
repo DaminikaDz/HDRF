@@ -2,6 +2,18 @@
 
 Wersjonowanie semantyczne; w wersjach 0.x zmiany niezgodne wstecz są możliwe w wersji minor i zawsze opisane tutaj. Każda zmiana wyników (migawek) ma osobny wpis.
 
+## 0.2.0 — w przygotowaniu
+
+Wyniki bez zmian: migawki `thesis-e1` przechodzą bez modyfikacji.
+
+- Wewnętrzny silnik wyjść drzew `hdrf._outputs.TreeOutputs`, podstawa modułów analitycznych v0.2. Nie dodaje publicznego API.
+  - Wyjścia pojedynczych drzew lasu (HDRF, `RandomForest*`, `ExtraTrees*`): prawdopodobieństwa wyrównane do `classes_` albo predykcje regresji.
+  - Dowolny wybór drzew: pierwsze k, wycinek, indeksy z powtórzeniami albo maska.
+  - Operacje: suma z transformacją wierszową, średnia, średnie prefiksów (pierwsze k drzew) i `map_trees`. Do tego `encode_targets` (błąd dla etykiety spoza `classes_`) i `labels_from_proba`.
+  - Pamięć: drzewa liczone paczkami, a suma dzielona na bloki wierszy według `working_memory` scikit-learn. Kolejność sumowania wyznacza tylko kolejność wyboru drzew, więc wynik nie zależy od `n_jobs`, rozmiaru paczki ani bloku.
+  - Dla HDRF `mean(trees=k)` i średnie prefiksów są identyczne co do bitu z `predict_proba(n_trees=k)` i `predict(n_trees=k)`. Dla RF i ET są identyczne z `predict*` przy `n_jobs=1`; przy n_jobs > 1 sam RF sumuje w kolejności zakończenia wątków.
+- `_ordered_batches` przeniesione bez zmian z `forest.py` do `_outputs.py`. `predict*` i OOB w HDRF działają jak wcześniej.
+
 ## 0.1.0 — 2026-12-05
 
 Wyniki bez zmian: migawki `thesis-e1` przechodzą bez modyfikacji.

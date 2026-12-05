@@ -5,7 +5,7 @@ import pytest
 from sklearn.datasets import make_classification, make_regression
 from sklearn.metrics import accuracy_score, mean_absolute_error, r2_score
 
-import hdrf.forest as forest
+import hdrf._outputs as outputs
 from hdrf import HDRFClassifier, HDRFRegressor
 from hdrf.forest import _ordered_batches, bootstrap_weights
 
@@ -47,7 +47,7 @@ def test_predykcje_identyczne_dla_n_jobs_i_rozmiaru_paczki(monkeypatch):
     reczne /= len(model.estimators_)
     for n_jobs in (1, 2, 3, -1):
         for na_watek in (1, 2, 7):
-            monkeypatch.setattr(forest, "_TREES_PER_JOB", na_watek)
+            monkeypatch.setattr(outputs, "_TREES_PER_JOB", na_watek)
             np.testing.assert_array_equal(model.set_params(n_jobs=n_jobs).predict_proba(X), reczne)
 
 
