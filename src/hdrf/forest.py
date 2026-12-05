@@ -11,7 +11,8 @@ import numpy as np
 from joblib import Parallel, delayed
 from sklearn.base import BaseEstimator, ClassifierMixin, RegressorMixin
 from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
-from sklearn.utils.validation import check_X_y, check_array, check_is_fitted
+from sklearn.utils.multiclass import check_classification_targets
+from sklearn.utils.validation import check_is_fitted, validate_data
 
 from .sampling import (
     HYPERPARAMETERS, SamplingConfig, apply_signal_rule, default_config, default_params, sample_params,
@@ -122,6 +123,12 @@ class _HDRFBase(BaseEstimator):
         self.n_jobs = n_jobs
         self.fixed_params = fixed_params
 
+    def __sklearn_tags__(self):
+        tags = super().__sklearn_tags__()
+        # Braki danych (NaN) obsluguja drzewa CART scikit-learn; inf jest odrzucane.
+        tags.input_tags.allow_nan = True
+        return tags
+
     def fit(self, X, y):
         if (isinstance(self.n_estimators, bool)
                 or not isinstance(self.n_estimators, Integral)
@@ -146,15 +153,19 @@ class _HDRFBase(BaseEstimator):
                  self.random_state < 0)):
             raise ValueError("random_state musi byc nieujemna liczba calkowita lub None")
 
-        X, y = check_X_y(
-            X, y, dtype=np.float32, ensure_all_finite="allow-nan",
+        # validate_data ustawia n_features_in_ i (dla wejscia z nazwami kolumn) feature_names_in_.
+        # Konwersja X i y jak wczesniej w check_X_y; min. 2 obserwacje (pilotaz D_full, bootstrap).
+        X, y = validate_data(
+            self, X, y, dtype=np.float32, ensure_all_finite="allow-nan", ensure_min_samples=2,
             y_numeric=(self._task == "regression"),
         )
-        n_samples, self.n_features_in_ = X.shape
+        n_samples = X.shape[0]
         if self._task == "classification":
+            check_classification_targets(y)
             # Kodujemy etykiety raz (0..K-1); drzewa ucza sie na kodach, co omija
             # kosztowne kodowanie etykiet tekstowych w kazdym drzewie.
             self.classes_, y = np.unique(y, return_inverse=True)
+            self.n_classes_ = len(self.classes_)
             y = y.astype(np.float64)
 
         # Stala kolejnosc strumieni, niezalezna od randomize / liczby drzew.
@@ -220,9 +231,8 @@ class _HDRFBase(BaseEstimator):
 
     def _validated_prediction_input(self, X, n_trees):
         check_is_fitted(self, "estimators_")
-        X = check_array(X, dtype=np.float32, ensure_all_finite="allow-nan")
-        if X.shape[1] != self.n_features_in_:
-            raise ValueError(f"Oczekiwano {self.n_features_in_} cech, otrzymano {X.shape[1]}")
+        # reset=False: kontrola liczby i nazw cech wzgledem fit (standardowe komunikaty sklearn).
+        X = validate_data(self, X, dtype=np.float32, ensure_all_finite="allow-nan", reset=False)
         if n_trees is None:
             count = len(self.estimators_)
         else:
