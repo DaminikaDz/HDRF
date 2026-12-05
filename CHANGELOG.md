@@ -2,9 +2,16 @@
 
 Wersjonowanie semantyczne; w wersjach 0.x zmiany niezgodne wstecz są możliwe w wersji minor i zawsze opisane tutaj. Każda zmiana wyników (migawek) ma osobny wpis.
 
-## 0.1.0 — w przygotowaniu
+## 0.1.0 — 2026-12-05
 
 Wyniki bez zmian: migawki `thesis-e1` przechodzą bez modyfikacji.
+
+- **Niezgodne wstecz:** z `SamplingConfig` usunięto warianty rozkładów porównywane w E0. Zostały w zamrożonym pakiecie repozytorium pracy (tag `thesis-e1`), więc eksperymenty E0 i E1 nadal da się odtworzyć.
+  - Usunięte pola: `depth_distribution`, `leaf_distribution`, `narrow_probs`, `complexity_scheme`, `features_distribution`, `features_around`, `bootstrap_distribution`, `signal_rule`, `signal_threshold`, `signal_leaf_max`, `signal_depth_prob`, `n_signal_trees`. Podanie któregoś z nich daje `TypeError`.
+  - Usunięte też `estimate_signal`, `apply_signal_rule`, `narrow_offset`, atrybut `signal_` i wartość `mode="joint"` w `tree_params_`. `sample_depth` i `sample_features` nie przyjmują już argumentów potrzebnych tylko wariantom.
+  - Zostają wszystkie stałe rozkładów końcowych, osobno dla klasyfikacji i regresji: `depth_mode_prob`, `leaf_max`, `depth_low_coef`, `n_pilot_trees`, `splitter_random_prob`, `features_down`, `features_full_prob`, `bootstrap_bounds` i listy kryteriów. Zostają też `randomize` i `fixed_params`.
+  - Losowania i wyniki domyślnego algorytmu są bez zmian, bo usunięte gałęzie działały tylko przy wartościach innych niż domyślne. Indeksy strumieni losowych są te same, a dawny indeks reguły sygnału (8) jest zarezerwowany.
+  - Weryfikacja: migawki `thesis-e1` oraz porównanie z odniesieniem sprzed zmiany: 60 000 konfiguracji drzew dla losowych wartości zachowanych pól i 10 pełnych modeli (parametry drzew, ziarna, bootstrapy, D_full, predykcje, OOB, ważności). Wszystko jest identyczne co do bitu.
 
 - Pełna zgodność z `check_estimator` scikit-learn (wcześniej 4 niezgodności).
   - Walidacja wejścia przez `validate_data`: nowy atrybut `feature_names_in_` (wejście z nazwami kolumn, np. pandas), kontrola liczby i nazw cech w `predict` ze standardowymi komunikatami scikit-learn.

@@ -18,13 +18,16 @@ from sklearn.utils.multiclass import check_classification_targets
 from sklearn.utils.validation import _check_sample_weight, check_is_fitted, validate_data
 
 from .sampling import (
-    HYPERPARAMETERS, SamplingConfig, apply_signal_rule, default_params, sample_params,
+    HYPERPARAMETERS, SamplingConfig, default_params, sample_params,
     tree_kwargs,
 )
 
 
+# Indeksy strumieni SeedSequence.spawn (0: bootstrap, 1: ziarna drzew). Sa stale, zeby nie
+# zmieniac losowan; indeks 8 jest zarezerwowany (regula sygnalu z E0, poza biblioteka).
 _STREAMS = {"complexity": 2, "criterion": 3, "max_features": 4, "max_samples": 5,
-            "d_full": 6, "splitter": 7, "signal": 8}
+            "d_full": 6, "splitter": 7}
+_N_STREAMS = 9
 
 
 def bootstrap_weights(seed, size, n_samples):
@@ -64,60 +67,6 @@ def estimate_full_depth(tree_cls, X, y, task, n_trees, seed_seq, n_jobs=None, sa
         for info, seed in jobs
     )
     return int(np.median([tree.get_depth() for tree in trees]))
-
-
-def estimate_signal(tree_cls, X, y, task, n_trees, seed_seq, n_jobs=None, sample_weight=None):
-    """Sila sygnalu: wynik OOB lasu z domyslnymi hiperparametrami RF.
-
-    Klasyfikacja: OOB accuracy (y zakodowane 0..C-1), regresja: OOB R^2. Liczone na
-    obserwacjach, ktore byly poza bootstrapem co najmniej jednego drzewa; z sample_weight
-    drzewa i wynik sa wazone.
-    """
-    n_samples, n_features = X.shape
-    params = default_params(task, n_samples, n_features)
-    rng = np.random.default_rng(seed_seq)
-    jobs = []
-    for _ in range(n_trees):
-        info = {"seed": int(rng.integers(0, 2**31 - 1)), "size": n_samples,
-                "train_size": n_samples}
-        jobs.append((info, int(rng.integers(0, 2**31 - 1))))
-    trees = Parallel(n_jobs=n_jobs, prefer="threads")(
-        delayed(_fit_tree)(tree_cls, X, y, params, info, seed, sample_weight)
-        for info, seed in jobs
-    )
-    classification = task == "classification"
-    n_classes = int(y.max()) + 1 if classification else 1
-    total = np.zeros((n_samples, n_classes))
-    counts = np.zeros(n_samples)
-    for tree, (info, _) in zip(trees, jobs):
-        oob = bootstrap_weights(info["seed"], info["size"], n_samples) == 0
-        if not oob.any():
-            continue
-        if classification:
-            proba = tree.predict_proba(X[oob])
-            total[np.ix_(oob, tree.classes_.astype(int))] += proba
-        else:
-            total[oob, 0] += tree.predict(X[oob])
-        counts[oob] += 1
-    seen = counts > 0
-    if not seen.any():
-        return float("nan")
-    if sample_weight is not None:
-        weights = sample_weight[seen]
-        if weights.sum() <= 0:
-            return float("nan")
-        if classification:
-            return float(np.average(total[seen].argmax(axis=1) == y[seen], weights=weights))
-        pred = total[seen, 0] / counts[seen]
-        resid = np.sum(weights * (y[seen] - pred) ** 2)
-        spread = np.sum(weights * (y[seen] - np.average(y[seen], weights=weights)) ** 2)
-        return float(1 - resid / spread) if spread > 0 else 0.0
-    if classification:
-        return float(np.mean(total[seen].argmax(axis=1) == y[seen]))
-    pred = total[seen, 0] / counts[seen]
-    resid = np.sum((y[seen] - pred) ** 2)
-    spread = np.sum((y[seen] - y[seen].mean()) ** 2)
-    return float(1 - resid / spread) if spread > 0 else 0.0
 
 
 # Ile drzew na watek liczy predykcje naraz; pamiec wynikow: paczka x n x C liczb float64.
@@ -186,7 +135,7 @@ class _HDRFBase(BaseEstimator):
         drzewie to liczba jej wylosowan w bootstrapie razy sample_weight, jak w
         RandomForest scikit-learn. Bootstrap losuje obserwacje z rownym
         prawdopodobienstwem, wiec waga calkowita k nie jest rownowazna k kopiom wiersza.
-        Wagi dzialaja tez w pilotazu D_full i regule sygnalu.
+        Wagi dzialaja tez w pilotazu D_full.
 
         Przy oob_score=True (albo funkcji metryki f(y_true, y_pred)) liczy predykcje OOB:
         dla kazdej obserwacji srednia drzew, ktorych bootstrap jej nie wylosowal. Wynik:
@@ -246,7 +195,7 @@ class _HDRFBase(BaseEstimator):
         self.seed_entropy_ = root.entropy  # przy random_state=None pozwala odtworzyc trening
         # Indeksy strumieni sa stale: nowe grupy dopisujemy na koncu, zeby nie
         # zmieniac losowan wczesniejszych wersji (spawn(n)[i] nie zalezy od n).
-        child_seeds = root.spawn(len(_STREAMS) + 2)
+        child_seeds = root.spawn(_N_STREAMS)
         bootstrap_rng = np.random.default_rng(child_seeds[0])
         tree_rng = np.random.default_rng(child_seeds[1])
         param_rngs = {
@@ -262,15 +211,7 @@ class _HDRFBase(BaseEstimator):
                 child_seeds[_STREAMS["d_full"]], self.n_jobs, sample_weight,
             )
 
-        # Regula sygnalu (eksperymentalna): stale zlozonosci zalezne od wyniku OOB pilotazu.
-        self.signal_ = None
-        if "complexity" in enabled and config.signal_rule != "none":
-            self.signal_ = estimate_signal(
-                self._tree_cls, X, y, self._task, config.n_signal_trees,
-                child_seeds[_STREAMS["signal"]], self.n_jobs, sample_weight,
-            )
-            config = apply_signal_rule(config, self.signal_)
-        # Konfiguracja faktycznie uzyta w fit (rozwiazana dla zadania, po regule sygnalu).
+        # Konfiguracja faktycznie uzyta w fit (pola None rozwiazane dla zadania).
         self.sampling_config_ = config
 
         # Najpierw (sekwencyjnie) losujemy konfiguracje i ziarna: wynik nie zalezy od n_jobs.

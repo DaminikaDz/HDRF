@@ -2,7 +2,7 @@
 
 HDRF (*Hyperparameter-Diverse Random Forest*) to las losowy, w którym każde drzewo CART ma własne, losowo wybrane hiperparametry. Estymatory są zgodne ze scikit-learn (`fit`, `predict`, `predict_proba`, `clone`, walidacja krzyżowa).
 
-**Status: wersja 0.1.0 w przygotowaniu.** Punktem wyjścia był pakiet `hdrf` z repozytorium pracy (`../HDRF`, tag `thesis-e1`, stan wyników E1 v2). Zmiany względem niego opisuje `CHANGELOG.md`, a wyniki z pracy pilnują migawki. Plan rozbudowy (P0/P1/P2) jest w dokumencie *Audyt propozycji funkcjonalności biblioteki HDRF*. Pakiet nie jest publikowany na PyPI; klasyfikator `Private :: Do Not Upload` w `pyproject.toml` blokuje przypadkowe wysłanie.
+**Status: wersja 0.1.0.** Punktem wyjścia był pakiet `hdrf` z repozytorium pracy (`../HDRF`, tag `thesis-e1`, stan wyników E1 v2). Zmiany względem niego opisuje `CHANGELOG.md`, a wyniki z pracy pilnują migawki. Warianty rozkładów porównywane w E0 są tylko w pakiecie repozytorium pracy. Plan rozbudowy (P0/P1/P2) jest w dokumencie *Audyt propozycji funkcjonalności biblioteki HDRF*. Pakiet nie jest publikowany na PyPI; klasyfikator `Private :: Do Not Upload` w `pyproject.toml` blokuje przypadkowe wysłanie.
 
 ## Instalacja
 
