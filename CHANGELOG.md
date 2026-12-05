@@ -13,6 +13,12 @@ Wyniki bez zmian: migawki `thesis-e1` przechodzą bez modyfikacji.
   - Pamięć: drzewa liczone paczkami, a suma dzielona na bloki wierszy według `working_memory` scikit-learn. Kolejność sumowania wyznacza tylko kolejność wyboru drzew, więc wynik nie zależy od `n_jobs`, rozmiaru paczki ani bloku.
   - Dla HDRF `mean(trees=k)` i średnie prefiksów są identyczne co do bitu z `predict_proba(n_trees=k)` i `predict(n_trees=k)`. Dla RF i ET są identyczne z `predict*` przy `n_jobs=1`; przy n_jobs > 1 sam RF sumuje w kolejności zakończenia wątków.
 - `_ordered_batches` przeniesione bez zmian z `forest.py` do `_outputs.py`. `predict*` i OOB w HDRF działają jak wcześniej.
+- Nowy moduł `hdrf.metrics`, cienka warstwa nad `sklearn.metrics`.
+  - Rejestr `METRICS` z 8 metrykami: `log_loss`, `brier`, `accuracy`, `balanced_accuracy`, `roc_auc`, `rmse`, `mae`, `r2`. Każda ma zadanie, rodzaj wejścia i kierunek. Rejestr jest tylko do odczytu; do tego `get_metric`, `list_metrics` i klasa `Metric` dla własnych metryk.
+  - `score_predictions(y_true, y_pred=..., y_proba=...)` liczy metryki na gotowych predykcjach. `evaluate(model | {nazwa: model}, X, y)` liczy je na modelu albo słowniku modeli, z jednym wywołaniem `predict_proba`. Nazwy spoza rejestru `evaluate` liczy scorerem scikit-learn.
+  - `sample_losses` daje straty pojedynczych obserwacji: `log_loss` (z przycięciem jak w sklearn albo bez niego, `clip=False`), `brier`, `zero_one`, `squared_error`, `absolute_error`.
+  - Definicje są identyczne co do bitu z E1. Brier to suma po klasach, zakres [0, 2]. Log-loss liczy `sklearn.metrics.log_loss` z `labels`. Accuracy z argmax. Domyślne metryki: log_loss, brier, accuracy oraz rmse, r2.
+  - Etykieta w `y` spoza `labels` daje błąd. NaN w prawdopodobieństwach daje błąd, a nie wynik NaN. `diagnostics.score` zostaje bez zmian do etapu diagnostyki.
 
 ## 0.1.0 — 2026-12-05
 

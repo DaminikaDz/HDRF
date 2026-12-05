@@ -10,6 +10,7 @@ from importlib.metadata import PackageNotFoundError, version
 from .center import empirical_center
 from .forest import HDRFClassifier, HDRFRegressor
 from .sampling import HYPERPARAMETERS, SamplingConfig, default_config, default_params
+from . import metrics  # dostepne jako hdrf.metrics, jak sklearn.metrics
 
 try:
     __version__ = version("hdrf")
@@ -19,5 +20,5 @@ except PackageNotFoundError:  # uruchomienie z katalogu zrodel bez instalacji
 __all__ = [
     "HDRFClassifier", "HDRFRegressor", "HYPERPARAMETERS",
     "SamplingConfig", "default_config", "default_params", "empirical_center",
-    "__version__",
+    "metrics", "__version__",
 ]

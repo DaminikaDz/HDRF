@@ -42,6 +42,27 @@ Pola `depth_mode_prob` i `leaf_max` w `SamplingConfig` domyślnie mają wartoś�
 
 Predykcje drzew liczone są paczkami po `n_jobs × 2` drzew i sumowane w stałej kolejności. W pamięci jest naraz jedna paczka wyników, a nie wyniki wszystkich drzew. Wynik jest identyczny co do bitu przy każdym `n_jobs`.
 
+## Metryki
+
+`hdrf.metrics` to cienka warstwa nad `sklearn.metrics` z definicjami metryk z pracy (E1):
+
+```python
+from hdrf.metrics import evaluate, score_predictions, sample_losses
+
+evaluate(model, X_test, y_test)                       # domyślnie: log_loss, brier, accuracy (regresja: rmse, r2)
+evaluate({"hdrf": model, "rf": rf}, X_test, y_test, ["log_loss", "roc_auc", "f1_macro"])
+score_predictions(y_test, y_proba=proba, labels=labels)   # na gotowych predykcjach, bez modelu
+straty = sample_losses(y_test, proba, "log_loss")          # strata dla każdej obserwacji
+```
+
+- Rejestr `METRICS` (`list_metrics()`, `get_metric()`) zna 8 metryk. Każda ma zadanie, rodzaj wejścia (prawdopodobieństwa, etykiety, wartości) i kierunek (`greater_is_better`). Klasyfikacja: `log_loss`, `brier`, `accuracy`, `balanced_accuracy`, `roc_auc`. Regresja: `rmse`, `mae`, `r2`. Inne nazwy `evaluate` liczy scorerem scikit-learn (`get_scorer`); straty mają wtedy znak minus (np. `neg_log_loss`). Własną metrykę podaje się jako obiekt `Metric`.
+- **Brier** to średnia z sumy po klasach (p_c − [y = c])², zakres [0, 2], jak w pracy. W klasyfikacji binarnej to dwa razy `sklearn.metrics.brier_score_loss`.
+- **Log-loss** liczy `sklearn.metrics.log_loss`, który przycina p do [ε, 1 − ε]. `sample_losses(..., clip=False)` daje `inf` tam, gdzie model dał prawdziwej klasie p = 0.
+- **ROC AUC** wieloklasowy to one-vs-rest ze średnią makro.
+- `evaluate` woła `predict_proba` raz. Dla HDRF, `RandomForestClassifier` i `ExtraTreesClassifier` etykiety to argmax prawdopodobieństw, czyli to samo co `predict`. Dla innych estymatorów etykiety pochodzą z `predict`.
+- `labels` może być nadzbiorem `classes_` modelu, np. wszystkimi klasami zbioru danych. Klasy nieznane modelowi dostają wtedy p = 0, jak w E1.
+- Etykieta spoza `labels` i NaN w prawdopodobieństwach dają błąd. NaN pojawia się np. w wierszach OOB bez drzewa.
+
 ## Zgodność z wynikami pracy
 
 `tests/migawki/` zawiera migawki z tagu `thesis-e1`: dane, wylosowane konfiguracje drzew, bootstrapy, ziarna, D_full i predykcje dla 8 przypadków. `tests/test_migawki.py` uczy modele od nowa i wymaga identyczności (predykcje z tolerancją 1e-12). Zmiana, która świadomie zmienia wyniki, wymaga wpisu w `CHANGELOG.md` i nowych migawek. Migawki generuje się wyłącznie w repozytorium pracy: `HDRF/tests/snapshots/make_snapshots.py`.
@@ -52,6 +73,7 @@ Predykcje drzew liczone są paczkami po `n_jobs × 2` drzew i sumowane w stałej
 | --- | --- |
 | `src/hdrf/forest.py` | Estymatory, bootstrap przez wagi, pilotaż D_full, równoległe uczenie. |
 | `src/hdrf/_outputs.py` | Wewnętrzny silnik wyjść drzew (HDRF, RF, ET): wybór drzew, paczki, średnie i prefiksy. |
+| `src/hdrf/metrics.py` | Rejestr metryk, straty jednostkowe, `score_predictions` i `evaluate`. |
 | `src/hdrf/sampling.py` | `SamplingConfig`, sampler hiperparametrów, `default_config`. |
 | `src/hdrf/center.py` | RF ze środka rozkładów (narzędzie badawcze). |
 | `src/hdrf/diagnostics.py` | Miary jakości i diagnostyka drzew. |
