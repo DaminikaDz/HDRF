@@ -69,20 +69,46 @@ def test_ece_mce_small_example_by_hand():
     # [0.5, 0.75): 0.6, 0.7 -> trafienia 1, srednio 0.65; [0.75, 1]: 0.9, 0.9 -> 1/2
     assert raport.ece == pytest.approx(0.5 * 0.35 + 0.5 * 0.4)
     assert raport.mce == pytest.approx(0.4)
-    assert raport.ece_ci is None
+    assert raport.ece_ci is None and raport.ece_bias is None
 
 
 def test_ece_small_for_calibrated_and_large_for_overconfident():
     y, proba = _skalibrowane(n=3000, seed=2)
     dobry = calibration_report(y, proba, n_bootstrap=300, random_state=0)
     assert dobry.ece < 0.03
-    assert dobry.ece_ci[0] <= dobry.ece <= dobry.ece_ci[1]
+    # ECE skalibrowanego modelu jest obciazone w gore: bootstrap to widzi, a przedzial bazowy
+    # schodzi wyraznie ponizej ECE (w strone 0), zamiast lezec nad nim jak percentylowy.
+    assert dobry.ece_bias > 0
+    assert 0.0 <= dobry.ece_ci[0] < dobry.ece / 2 and dobry.ece_ci[1] > dobry.ece_ci[0]
     ostre = proba ** 4
     ostre /= ostre.sum(axis=1, keepdims=True)
     zly = calibration_report(y, ostre, n_bootstrap=0)
     assert zly.ece > 3 * dobry.ece
+    zly_ci = calibration_report(y, ostre, n_bootstrap=300, random_state=0)
+    assert zly_ci.ece_ci[0] < zly_ci.ece < zly_ci.ece_ci[1]
+    assert abs(zly_ci.ece_bias) < 0.1 * zly_ci.ece
     assert calibration_report(y, ostre, kind="classwise", n_bootstrap=0).ece > calibration_report(
         y, proba, kind="classwise", n_bootstrap=0).ece
+
+
+@pytest.mark.parametrize("kind", ["top_label", "classwise"])
+@pytest.mark.parametrize("strategy", ["uniform", "quantile"])
+def test_ece_basic_bootstrap_interval_and_bias(kind, strategy):
+    y, proba = _skalibrowane(n=400, seed=15)
+    raport = calibration_report(y, proba, kind=kind, strategy=strategy, n_bins=8,
+                                n_bootstrap=40, confidence=0.9, random_state=3)
+    rng = np.random.default_rng(3)
+    repliki = []
+    for _ in range(40):
+        idx = rng.integers(0, len(y), len(y))
+        repliki.append(calibration_report(y[idx], proba[idx], kind=kind, strategy=strategy,
+                                          n_bins=8, n_bootstrap=0).ece)
+    dolny, gorny = np.quantile(repliki, [0.05, 0.95])
+    e = raport.ece
+    assert raport.ece_ci == pytest.approx((max(0.0, 2 * e - gorny), max(0.0, 2 * e - dolny)),
+                                          rel=1e-12, abs=1e-15)
+    assert raport.ece_bias == pytest.approx(np.mean(repliki) - e, rel=1e-12, abs=1e-15)
+    assert "ece_bias" in raport.to_dict()
 
 
 def test_bootstrap_is_reproducible_with_seed():

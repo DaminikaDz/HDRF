@@ -21,7 +21,9 @@ Wyniki bez zmian: migawki `thesis-e1` przechodzą bez modyfikacji.
   - Etykieta w `y` spoza `labels` daje błąd. NaN w prawdopodobieństwach daje błąd, a nie wynik NaN. `diagnostics.score` zostaje bez zmian do etapu diagnostyki.
   - `aligned_proba(model, X, labels)` daje prawdopodobieństwa modelu w kolumnach `labels` (nadzbiór `classes_`, brakujące klasy z p = 0). Wcześniej był to wewnętrzny krok `evaluate`.
 - Nowy moduł `hdrf.calibration`. Funkcje przyjmują tablice `(y, proba)`; wyniki to zamrożone obiekty z `to_dict()` i `to_frame()`.
-  - `calibration_report`: ECE, MCE i krzywa kalibracji (top-label albo classwise), przedziały jak w `sklearn.calibration.calibration_curve`, przedział ufności ECE z bootstrapu percentylowego.
+  - `calibration_report`: ECE, MCE i krzywa kalibracji (top-label albo classwise), przedziały jak w `sklearn.calibration.calibration_curve`.
+  - Przedział ufności ECE (`ece_ci`) to bootstrap bazowy przycięty do 0. Do tego `ece_bias`, czyli oszacowanie obciążenia ECE: średnia z bootstrapu minus ECE.
+  - Bootstrap bazowy zamiast percentylowego, bo przy dobrze skalibrowanych danych (5 klas, n od 300 do 20 000) przedział percentylowy classwise w ogóle nie zawierał ECE.
   - `brier_decomposition`: rozkład Murphy'ego REL − RES + UNC, sumowany po klasach, z jawnym składnikiem `within_bin`, więc suma jest równa Brierowi z `hdrf.metrics`.
   - `probability_report`: zera p(y) przed przycięciem, ogon strat log-loss, błędy z wysoką pewnością.
   - `paired_loss_difference`: straty dwóch modeli na tych samych obserwacjach, koncentracja zysku, zysk z obserwacji z p(y) = 0, przedział bootstrapowy średniej różnicy.

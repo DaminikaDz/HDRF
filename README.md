@@ -77,7 +77,10 @@ probability_report(y, proba_rf, tree_zero_fraction=tree_zero_fraction(rf, X, y))
 paired_loss_difference(y, proba_rf, proba_hdrf).gain_share_zero_a   # delta > 0: lepszy HDRF
 ```
 
-- **`calibration_report`:** ECE i MCE, top-label albo classwise (one-vs-rest). Tabela przedziałów to krzywa kalibracji; dla klasy binarnej jest identyczna z `sklearn.calibration.calibration_curve`. Domyślnie 15 przedziałów równej szerokości, opcjonalnie kwantylowe. Do tego przedział ufności ECE z bootstrapu (1000 losowań; ziarno w `random_state`). ECE jest dodatnio obciążone, a bootstrap przesuwa przedział w górę. Przy dobrze skalibrowanym modelu przedział może więc nie zawierać samego ECE; nadaje się do porównań modeli na tych samych danych.
+- **`calibration_report`:** ECE i MCE, top-label albo classwise (one-vs-rest). Tabela przedziałów to krzywa kalibracji; dla klasy binarnej jest identyczna z `sklearn.calibration.calibration_curve`. Domyślnie 15 przedziałów równej szerokości, opcjonalnie kwantylowe. Do tego bootstrap (1000 losowań; ziarno w `random_state`):
+  - `ece_bias` to średnia ECE z bootstrapu minus ECE, czyli oszacowanie obciążenia. ECE jest dodatnio obciążone przy małym n, a `ece - ece_bias` to ECE skorygowane o to obciążenie.
+  - `ece_ci` to przedział bazowy [2·ECE − q_górny, 2·ECE − q_dolny], przycięty do 0. Przedział percentylowy przy dobrze skalibrowanym modelu leżał w całości nad ECE, a bazowy koryguje to przesunięcie. Korekta jest przybliżona: w wariancie classwise przedział nadal może nie sięgać 0.
+  - Porównuj modele przy tych samych ustawieniach przedziałów.
 - **`brier_decomposition`:** rozkład Murphy'ego, sumowany po klasach (Brier w zakresie [0, 2], jak w E1). Brier = REL − RES + UNC + `within_bin`. Ostatni składnik to błąd przybliżenia przy ciągłych prognozach; przy `n_bins=None` wynosi 0.
 - **`probability_report`:** liczba i udział obserwacji z p(y) = 0 (przed przycięciem) i z p(y) < 10⁻³, ogon strat log-loss, błędy z wysoką pewnością. Opcjonalnie podsumowanie `tree_zero_fraction`, czyli odsetka drzew, które dały prawdziwej klasie p = 0 (HDRF, RF, ET).
 - **`paired_loss_difference`:** Δ = strata(a) − strata(b) dla każdej obserwacji. Wynik zawiera liczbę wygranych każdego modelu, udział najlepszych x% obserwacji w zysku, część zysku z obserwacji, którym `a` dało p(y) = 0, i przedział bootstrapowy średniej Δ.

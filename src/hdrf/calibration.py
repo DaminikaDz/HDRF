@@ -11,7 +11,8 @@ Konwencje:
 - przedzialy prawdopodobienstw dokladnie jak w ``sklearn.calibration.calibration_curve``
   (``uniform``: rowna szerokosc na [0, 1], ``quantile``: kwantyle prognoz; wartosc na granicy
   trafia do nizszego przedzialu);
-- przedzialy ufnosci: bootstrap percentylowy po obserwacjach.
+- przedzialy ufnosci: bootstrap po obserwacjach; dla ECE przedzial bazowy (koryguje
+  przesuniecie od obciazenia), dla sredniej roznicy strat percentylowy.
 
 Wyniki sa zamrozonymi obiektami z ``to_dict()`` (skalary) i ``to_frame()`` (tabela, wymaga
 pandas).
@@ -112,6 +113,9 @@ class CalibrationReport(_Result):
     Kolumny bins: class (etykieta; None dla top_label), lower, upper, count, mean_predicted,
     observed (czestosc trafien / klasy), gap = observed - mean_predicted. Puste przedzialy
     maja count = 0 i NaN.
+
+    ece_ci: bootstrapowy przedzial bazowy ECE; ece_bias: srednia ECE z bootstrapu minus ECE
+    (oszacowanie obciazenia; ece - ece_bias to ECE skorygowane o obciazenie).
     """
 
     kind: str
@@ -121,6 +125,7 @@ class CalibrationReport(_Result):
     ece: float
     mce: float
     ece_ci: Optional[Tuple[float, float]]
+    ece_bias: Optional[float]
     confidence: float
     n_bootstrap: int
     class_ece: Optional[Mapping[str, np.ndarray]]  # class, ece, mce (classwise)
@@ -235,6 +240,17 @@ def _check_bootstrap(n_bootstrap, confidence):
     n_bootstrap = _check_int(n_bootstrap, "n_bootstrap", 0)
     _check_levels(confidence, "confidence", 0, 1, high_open=True)
     return n_bootstrap, float(confidence)
+
+
+def _basic_ci(estimate, values, confidence):
+    """Bootstrapowy przedzial bazowy [2e - q_gorny, 2e - q_dolny], przyciety do >= 0.
+
+    Odbija rozklad bootstrapowy wokol estymatora, wiec koryguje jego przesuniecie
+    (obciazenie wzmacniane przez losowanie ze zwracaniem); dla miar nieujemnych jak ECE.
+    """
+    alpha = (1 - confidence) / 2
+    low, high = np.quantile(values, [alpha, 1 - alpha])
+    return float(max(0.0, 2 * estimate - high)), float(max(0.0, 2 * estimate - low))
 
 
 def _percentile_ci(values, confidence):
@@ -398,12 +414,13 @@ def calibration_report(y_true, y_proba, *, labels=None, kind="top_label", n_bins
     ECE = suma_b (n_b / n) |czestosc_b - srednie p_b|; MCE = max po niepustych przedzialach.
 
     Bootstrap: n_bootstrap losowan obserwacji ze zwracaniem (przedzialy ``quantile`` liczone
-    od nowa w kazdym), przedzial percentylowy na poziomie confidence; 0 wylacza.
-    Uwaga: ECE jest dodatnio obciazone przy malym n i zalezy od podzialu na przedzialy.
-    Losowanie ze zwracaniem to obciazenie wzmacnia, wiec przedzial percentylowy jest
-    przesuniety w gore: przy dobrej kalibracji moze nie zawierac samego ECE (zwlaszcza
-    classwise). Nadaje sie do porownan modeli na tych samych danych, nie jako przedzial
-    dla prawdziwego bledu kalibracji.
+    od nowa w kazdym); 0 wylacza. ECE jest dodatnio obciazone przy malym n, a losowanie ze
+    zwracaniem to obciazenie wzmacnia (rozklad bootstrapowy lezy powyzej ECE). Dlatego:
+    - ece_ci to przedzial bazowy [2 ECE - q_gorny, 2 ECE - q_dolny] (przyciety do 0), a nie
+      percentylowy, ktory przy dobrej kalibracji potrafi nie zawierac samego ECE;
+    - ece_bias = srednia z bootstrapu - ECE pokazuje wielkosc obciazenia.
+    Korekta jest przyblizona: przy idealnej kalibracji przedzial nadal moze nie siegac 0.
+    ECE zalezy tez od podzialu na przedzialy; porownuj modele przy tych samych ustawieniach.
     """
     y, labels, proba, codes = _prepare(y_true, y_proba, labels)
     _check_choice(kind, "kind", KINDS)
@@ -415,7 +432,7 @@ def calibration_report(y_true, y_proba, *, labels=None, kind="top_label", n_bins
     per_target = np.array([_ece_mce(p, o, n_bins, strategy) for _, p, o in targets])
     ece, mce = float(per_target[:, 0].mean()), float(per_target[:, 1].max())
 
-    ece_ci = None
+    ece_ci = ece_bias = None
     if n_bootstrap:
         rng = np.random.default_rng(random_state)
         n = len(y)
@@ -424,7 +441,8 @@ def calibration_report(y_true, y_proba, *, labels=None, kind="top_label", n_bins
             idx = rng.integers(0, n, n)
             replicates[b] = np.mean([_ece_mce(p[idx], o[idx], n_bins, strategy)[0]
                                      for _, p, o in targets])
-        ece_ci = _percentile_ci(replicates, confidence)
+        ece_ci = _basic_ci(ece, replicates, confidence)
+        ece_bias = float(replicates.mean() - ece)
 
     tables = [_bin_table(p, o, n_bins, strategy, label) for label, p, o in targets]
     bins = {key: np.concatenate([table[key] for table in tables]) for key in tables[0]}
@@ -433,7 +451,8 @@ def calibration_report(y_true, y_proba, *, labels=None, kind="top_label", n_bins
         class_ece = _columns({"class": np.array([label for label, _, _ in targets], dtype=object),
                               "ece": per_target[:, 0], "mce": per_target[:, 1]})
     return CalibrationReport(kind=kind, strategy=strategy, n_bins=n_bins, n_samples=len(y),
-                             ece=ece, mce=mce, ece_ci=ece_ci, confidence=confidence,
+                             ece=ece, mce=mce, ece_ci=ece_ci, ece_bias=ece_bias,
+                             confidence=confidence,
                              n_bootstrap=n_bootstrap, class_ece=class_ece, bins=_columns(bins))
 
 
