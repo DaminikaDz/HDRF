@@ -1,0 +1,23 @@
+"""HDRF: heterogeniczny las losowy (rozklady losowania z kalibracji E0).
+
+Bez sampling_config modele uzywaja stalych modelu koncowego (HDRF asymetryczny, default_config).
+Wersja 0.0.x to kopia pakietu z tagu thesis-e1 (repozytorium pracy, katalog HDRF/) bez zmian
+w dzialaniu; zgodnosc pilnuja migawki w tests/migawki.
+"""
+
+from importlib.metadata import PackageNotFoundError, version
+
+from .center import empirical_center
+from .forest import HDRFClassifier, HDRFRegressor
+from .sampling import HYPERPARAMETERS, SamplingConfig, default_config, default_params
+
+try:
+    __version__ = version("hdrf")
+except PackageNotFoundError:  # uruchomienie z katalogu zrodel bez instalacji
+    __version__ = "0+nieznana"
+
+__all__ = [
+    "HDRFClassifier", "HDRFRegressor", "HYPERPARAMETERS",
+    "SamplingConfig", "default_config", "default_params", "empirical_center",
+    "__version__",
+]

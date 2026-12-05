@@ -1,0 +1,2 @@
+include CHANGELOG.md README.md
+recursive-include tests *.py *.json *.npz
