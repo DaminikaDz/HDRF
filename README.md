@@ -154,6 +154,44 @@ Odtworzenie E1: `tree_diagnostics(model, X_test, y_test, labels=labels, componen
 - Korelacja i `ambiguity_share` różnią się kolejnością sumowania (macierz Grama blokami), więc zgadzają się z tolerancją `rtol=1e-12`.
 - Domyślne `component="brier"` daje dla 2 klas dokładnie 2× ambiguity i `mean_tree_loss` z E1, przy tym samym udziale. Dla C > 2 klas wartości są inne.
 
+## Tabela drzew
+
+`hdrf.inspection.tree_table(model)` daje jeden wiersz na drzewo: parametry drzewa i jego zrealizowaną strukturę. Nie potrzebuje danych ani predykcji, liczy się w milisekundach.
+
+```python
+from hdrf.diagnostics import tree_diagnostics
+from hdrf.inspection import tree_table
+
+t = tree_table(model).to_frame()
+t.groupby("mode")[["depth", "n_leaves"]].median()     # struktura według trybu złożoności
+t[t.splitter == "random"].tree_index                   # wybór grupy drzew
+
+d = tree_diagnostics(model, X_test, y_test).to_frame()
+t.merge(d, on="tree_index").groupby("mode").tree_score.mean()   # siła drzewa a tryb
+```
+
+| Kolumna | Znaczenie | HDRF | RF / ET |
+| --- | --- | --- | --- |
+| `tree_index` | pozycja w `estimators_`; klucz łączenia z `tree_diagnostics` | ✓ | ✓ |
+| `mode` | tryb złożoności: `depth` albo `leaf`; brak, gdy `complexity` nie jest losowane | ✓ | brak |
+| `max_depth`, `max_leaf_nodes` | limity drzewa; brak = bez limitu | ✓ | ✓ |
+| `min_samples_leaf` | minimalna liczba obserwacji w liściu (float tylko dla ułamka) | ✓ | ✓ |
+| `criterion`, `splitter` | kryterium podziału i sposób wyboru progu | ✓ | ✓ |
+| `max_features` | zrealizowane K, także gdy las podał `"sqrt"` | ✓ | ✓ |
+| `max_samples` | BR (bootstrap ratio) wylosowane dla drzewa | ✓ | NaN |
+| `bootstrap_size`, `bootstrap_seed` | liczba losowań i ziarno bootstrapu | ✓ | brak |
+| `tree_seed` | `random_state` drzewa | ✓ | ✓ |
+| `depth`, `n_leaves`, `n_nodes` | zrealizowana głębokość, liczba liści i węzłów | ✓ | ✓ |
+| `n_inbag` | liczba różnych obserwacji z dodatnią wagą w drzewie | ✓ | ✓ |
+
+- Parametry są czytane z dopasowanych drzew, więc kolumny konfiguracji są wypełnione także dla RF i ET. Z atrybutów HDRF pochodzą tylko `mode`, `max_samples`, bootstrap oraz pola `n_train` i `d_full` obiektu.
+- `n_inbag` bez `sample_weight` to liczba różnych obserwacji wylosowanych do bootstrapu; w ET bez bootstrapu jest równe n. Obserwacje z `sample_weight` = 0 nie są liczone.
+- Braki: w `to_frame()` kolumny całkowite z brakami mają typ pandas `Int64` z `<NA>`. W `columns` (bez pandas) mają typ object: int albo None.
+- Kolumnę `mode` czytaj przez `t["mode"]`: `t.mode` to metoda `DataFrame`.
+- Wiersz tabeli wystarcza do odtworzenia drzewa: `hdrf.forest.bootstrap_weights(bootstrap_seed, bootstrap_size, n_train)` to wagi bootstrapu, a pozostałe kolumny to argumenty `DecisionTree*` z `random_state=tree_seed`.
+- Słownik modeli daje słownik tabel. Długa tabela: `pd.concat({k: v.to_frame() for k, v in wynik.items()}, names=["model"])`.
+- Mediany `depth` i `n_leaves` są równe `median_depth` i `median_leaves` z E1.
+
 ## Zgodność z wynikami pracy
 
 `tests/migawki/` zawiera migawki z tagu `thesis-e1`: dane, wylosowane konfiguracje drzew, bootstrapy, ziarna, D_full i predykcje dla 8 przypadków. `tests/test_migawki.py` uczy modele od nowa i wymaga identyczności (predykcje z tolerancją 1e-12). Zmiana, która świadomie zmienia wyniki, wymaga wpisu w `CHANGELOG.md` i nowych migawek. Migawki generuje się wyłącznie w repozytorium pracy: `HDRF/tests/snapshots/make_snapshots.py`.
@@ -170,4 +208,5 @@ Odtworzenie E1: `tree_diagnostics(model, X_test, y_test, labels=labels, componen
 | `src/hdrf/sampling.py` | `SamplingConfig`, sampler hiperparametrów, `default_config`. |
 | `src/hdrf/center.py` | RF ze środka rozkładów (narzędzie badawcze). |
 | `src/hdrf/diagnostics.py` | Diagnostyka drzew: siła, korelacja błędów, ambiguity (`tree_diagnostics`). |
+| `src/hdrf/inspection.py` | Tabela drzew: parametry i zrealizowana struktura (`tree_table`). |
 | `tests/` | Testy jednostkowe, migawki, testy zgodności ze scikit-learn. |

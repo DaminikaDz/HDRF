@@ -65,6 +65,12 @@ Wyniki bez zmian: migawki `thesis-e1` przechodzą bez modyfikacji.
 - Silnik `_outputs`:
   - nowa metoda `iter_row_blocks`: wyjścia wszystkich wybranych drzew na kolejnych blokach wierszy, zapisywane przez wątki wprost do jednego bufora;
   - drzewa liczone z `check_input=False`, jak w `predict` lasów scikit-learn i HDRF, bo X jest już walidowane przez silnik. Wyniki są identyczne, bez kosztu walidacji przy każdym drzewie.
+- Nowy moduł `hdrf.inspection` z funkcją `tree_table(model | {nazwa: model})`. Zwraca zamrożony obiekt `TreeTable`: jeden wiersz na drzewo, kolumny tylko do odczytu, `to_frame()` i `to_dict()` (JSON, None jako brak).
+  - Kolumny: `tree_index`, `mode`, `max_depth`, `min_samples_leaf`, `max_leaf_nodes`, `criterion`, `splitter`, `max_features` (zrealizowane K), `max_samples` (BR), `bootstrap_size`, `bootstrap_seed`, `tree_seed`, `depth`, `n_leaves`, `n_nodes`, `n_inbag`. Pola obiektu: `task`, `estimator`, `n_trees`, `n_train`, `d_full`.
+  - Zastępuje proponowane osobne gettery parametrów i struktury oraz `select_trees` (wybór grupy to filtr tabeli). `tree_index` łączy tabelę z `tree_diagnostics(...).to_frame()`.
+  - Parametry czytane z dopasowanych drzew, więc konfiguracja jest wypełniona także dla `RandomForest*` i `ExtraTrees*`; kolumny tylko HDRF (`mode`, BR, bootstrap) mają tam braki.
+  - Nie potrzebuje danych. Benchmark (`tree_table` / razem z `to_frame()`, jeden wątek, mediana z 5 powtórzeń): 700 drzew klasyfikacji (mediana 314 liści) 10 / 12 ms, 700 drzew regresji (mediana 1237 liści) 16 / 17 ms, 2000 drzew klasyfikacji (314 liści) 30 / 33 ms. Szczyt tracemalloc 0,3–1,0 MiB, przyrost commit procesu do 1,3 MiB.
+  - Czasy uczenia drzew (`fit_time`) zostają na v0.3 (P1), bo wymagają pomiaru w `fit`.
 
 ## 0.1.0 — 2026-12-05
 
