@@ -57,9 +57,11 @@ def _tree_output(tree, X, columns, n_classes, rows=slice(None)):
     kolumn drzewa w classes_.
     """
     X = X[rows]
+    # X jest juz walidowane przez silnik (float32, C-ciagle), wiec check_input=False, jak w
+    # predict lasow scikit-learn i HDRF: te same liczby, bez kosztu walidacji przy kazdym drzewie.
     if columns is None:
-        return np.asarray(tree.predict(X), dtype=np.float64)
-    part = np.asarray(tree.predict_proba(X), dtype=np.float64)
+        return np.asarray(tree.predict(X, check_input=False), dtype=np.float64)
+    part = np.asarray(tree.predict_proba(X, check_input=False), dtype=np.float64)
     if isinstance(columns, str):
         return part
     out = np.zeros((X.shape[0], n_classes), dtype=np.float64)
@@ -70,6 +72,11 @@ def _tree_output(tree, X, columns, n_classes, rows=slice(None)):
 def _mapped_output(tree, X, columns, n_classes, func, rows=slice(None)):
     output = _tree_output(tree, X, columns, n_classes, rows)
     return output if func is None else func(output)
+
+
+def _fill_output(tree, X, columns, n_classes, rows, out):
+    """Wyjscie drzewa zapisane wprost do ``out`` (fragment bloku), bez zwracania kopii."""
+    out[...] = _tree_output(tree, X, columns, n_classes, rows)
 
 
 # --- etykiety -----------------------------------------------------------------------------
@@ -224,6 +231,37 @@ class TreeOutputs:
             raise TypeError("func musi byc funkcja")
         indices = self.tree_indices(trees)
         return list(_ordered_batches(self._tasks(indices, func), self.n_jobs))
+
+    def iter_row_blocks(self, rows_per_block, trees=None):
+        """Pary (wiersze, blok): wyjscia wszystkich wybranych drzew na kolejnych blokach wierszy.
+
+        blok: float64, C-ciagly, (m, b, C) w kolumnach classes_ albo (m, b) w regresji; drzewa
+        w kolejnosci wyboru, b <= rows_per_block. Watki zapisuja wyjscia wprost do bloku, wiec
+        poza nim w pamieci sa tylko wyjscia aktualnie liczonych drzew. Blok to jeden bufor
+        nadpisywany w kolejnym kroku: nie wolno trzymac referencji do poprzedniego bloku.
+        """
+        if isinstance(rows_per_block, (bool, np.bool_)) or not isinstance(rows_per_block,
+                                                                           Integral):
+            raise TypeError("rows_per_block musi byc liczba calkowita")
+        if rows_per_block < 1:
+            raise ValueError("rows_per_block musi byc >= 1")
+        indices = self.tree_indices(trees)
+        n, m = self.n_samples, len(indices)
+        rows_per_block = min(int(rows_per_block), n)
+        tail = self.output_shape[1:]
+        width = int(np.prod(tail, dtype=np.intp))
+        buffer = np.empty(m * rows_per_block * width, dtype=np.float64)
+        # Jedno wywolanie puli na blok: wyniki trafiaja wprost do bloku, wiec nie trzeba
+        # paczek (_ordered_batches), a kazde wywolanie Parallel kosztuje ok. 10 ms czekania.
+        with Parallel(n_jobs=self.n_jobs, prefer="threads") as parallel:
+            for start in range(0, n, rows_per_block):
+                rows = slice(start, min(start + rows_per_block, n))
+                size = rows.stop - rows.start
+                block = buffer[:m * size * width].reshape((m, size) + tail)
+                parallel(delayed(_fill_output)(self._trees[i], self._X, self._columns[i],
+                                               self._n_classes, rows, block[j])
+                         for j, i in enumerate(indices.tolist()))
+                yield rows, block
 
     # --- agregacja ---
 

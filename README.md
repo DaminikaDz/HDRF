@@ -105,6 +105,55 @@ convergence_curve({"hdrf": model, "rf": rf}, X_test, y_test, ["log_loss"], ks="a
 - Wynik nie zależy od `n_jobs`. W pamięci jest jeden akumulator n × C i jedna paczka wyjść drzew.
 - **Uwaga:** krzywa prefiksów jednego lasu nie zastępuje osobnych treningów dla każdego B, a liczba drzew dobrana na zbiorze testowym daje zbyt optymistyczny wynik. Do doboru B służy OOB albo walidacja.
 
+## Diagnostyka drzew
+
+`hdrf.diagnostics.tree_diagnostics` mierzy, skąd bierze się jakość lasu: siłę pojedynczych drzew, korelację ich błędów i ambiguity (rozrzut drzew wokół lasu).
+
+```python
+from hdrf.diagnostics import tree_diagnostics
+
+d = tree_diagnostics(model, X_test, y_test, labels=labels)   # domyślnie error="soft", component="brier"
+d.to_dict()     # podsumowanie: mean_tree_score, correlation, ambiguity, forest_loss, ambiguity_share, ...
+d.to_frame()    # per drzewo: tree_index, tree_score, tree_loss, tree_correlation
+tree_diagnostics({"hdrf": model, "rf": rf}, X_test, y_test)  # {nazwa: TreeDiagnostics}
+```
+
+| Miara | Znaczenie | Kierunek |
+| --- | --- | --- |
+| `tree_score` (m,), `mean_tree_score` | Accuracy pojedynczego drzewa (klasyfikacja) albo jego RMSE (regresja); średnia po drzewach. | Accuracy: więcej = lepiej; RMSE: mniej = lepiej. |
+| `correlation`, `tree_correlation` (m,) | Średnia korelacja Pearsona błędów par różnych drzew, liczona po obserwacjach. Bez przekątnej; drzewa o stałym błędzie (np. bezbłędne) są pomijane, a gdy nie ma żadnej pary, wynik to NaN. | Mniej = bardziej różnorodne błędy, więc większy zysk z uśredniania przy tej samej sile drzew. |
+| `tree_loss` (m,), `mean_tree_loss` | Średnia strata kwadratowa pojedynczego drzewa w skali `component`. | Mniej = lepiej. |
+| `ambiguity` | Średni rozrzut wyjść drzew wokół predykcji lasu, w tej samej skali. | Sama w sobie nie jest ani dobra, ani zła (niżej). |
+| `forest_loss` | Strata lasu: `mean_tree_loss − ambiguity` (dekompozycja Krogha–Vedelsby'ego, dokładna dla strat kwadratowych). | Mniej = lepiej. |
+| `ambiguity_share` | `ambiguity / mean_tree_loss`: część straty średniego drzewa, którą usuwa uśrednianie. NaN, gdy drzewa są bezbłędne. | Opisuje zysk z uśredniania, nie jakość lasu. |
+
+- **Większa ambiguity nie oznacza lepszego modelu.** Rozrzut może pochodzić ze słabszych drzew, czyli z większego `mean_tree_loss`. O jakości lasu mówi `forest_loss`, a ambiguity mówi tylko, ile uśrednianie poprawia względem średniego drzewa.
+- Wymiary: m to liczba wybranych drzew, n liczba obserwacji. Wyniki to tablice (m,) per drzewo, skalarne podsumowanie i opcjonalnie macierz korelacji m × m (`return_matrix=True`).
+- `error` zmienia tylko korelację: `"soft"` (1 − p_t(y), domyślnie, jak w E1) albo `"hard"` (błąd 0/1). W regresji błędy to reszty y − f_t(x).
+- `component` zmienia `tree_loss`, `ambiguity` i `forest_loss`:
+  - `"brier"` (domyślnie): pełny wektor prawdopodobieństw, a `forest_loss` jest równe Brierowi lasu z `hdrf.metrics`;
+  - `"true_class"`: tylko składnik prawdziwej klasy (1 − p_t(y))², jak w E1;
+  - w regresji błąd kwadratowy, a `forest_loss` to MSE.
+  Siła drzewa (accuracy albo RMSE) nie zależy od `error` ani `component`.
+- `labels` to nadzbiór `classes_`, potrzebny, gdy y zawiera klasę nieznaną modelowi (jak w E1). Dla słownika modeli domyślnie jest to suma `classes_` wszystkich modeli, więc wyniki mają wspólną przestrzeń klas.
+- `trees` wybiera drzewa bez powtórzeń, bo kopia drzewa dałaby sztuczną korelację 1. Dla słownika jeden wybór obowiązuje każdy model (np. k musi być ≤ T każdego modelu); można też podać słownik `{nazwa: wybór}`.
+- Działa dla HDRF, `RandomForest*` i `ExtraTrees*`. Wynik nie zależy od `n_jobs`.
+- Pamięć: obserwacje są liczone blokami, a `working_memory` scikit-learn (`sklearn.set_config`, domyślnie 1024 MiB) obejmuje blok wyjść drzew, macierz błędów i bufory wątków. Poza budżetem są macierz Grama m × m i dwa wektory długości n.
+- Czas: korelacja kosztuje O(m² n) mnożeń. Przy dużym m nie jest pomijalna względem predykcji drzew (benchmark w CHANGELOG). Mały `working_memory` daje więcej bloków, więc i więcej wywołań predykcji drzew, a przez to wolniejsze liczenie.
+
+Odtworzenie E1: `tree_diagnostics(model, X_test, y_test, labels=labels, component="true_class")`. Klucze E1 odpowiadają polom tak:
+
+| E1 | Pole |
+| --- | --- |
+| `tree_score` | `mean_tree_score` |
+| `tree_corr` | `correlation` |
+| `ambiguity` | `ambiguity` |
+| `amb_share` | `ambiguity_share` |
+
+- Identyczne co do bitu z E1: accuracy drzew i ambiguity, a w regresji z jednym blokiem także RMSE.
+- Korelacja i `ambiguity_share` różnią się kolejnością sumowania (macierz Grama blokami), więc zgadzają się z tolerancją `rtol=1e-12`.
+- Domyślne `component="brier"` daje dla 2 klas dokładnie 2× ambiguity i `mean_tree_loss` z E1, przy tym samym udziale. Dla C > 2 klas wartości są inne.
+
 ## Zgodność z wynikami pracy
 
 `tests/migawki/` zawiera migawki z tagu `thesis-e1`: dane, wylosowane konfiguracje drzew, bootstrapy, ziarna, D_full i predykcje dla 8 przypadków. `tests/test_migawki.py` uczy modele od nowa i wymaga identyczności (predykcje z tolerancją 1e-12). Zmiana, która świadomie zmienia wyniki, wymaga wpisu w `CHANGELOG.md` i nowych migawek. Migawki generuje się wyłącznie w repozytorium pracy: `HDRF/tests/snapshots/make_snapshots.py`.
@@ -120,5 +169,5 @@ convergence_curve({"hdrf": model, "rf": rf}, X_test, y_test, ["log_loss"], ks="a
 | `src/hdrf/metrics.py` | Rejestr metryk, straty jednostkowe, `score_predictions` i `evaluate`. |
 | `src/hdrf/sampling.py` | `SamplingConfig`, sampler hiperparametrów, `default_config`. |
 | `src/hdrf/center.py` | RF ze środka rozkładów (narzędzie badawcze). |
-| `src/hdrf/diagnostics.py` | Miary jakości i diagnostyka drzew. |
+| `src/hdrf/diagnostics.py` | Diagnostyka drzew: siła, korelacja błędów, ambiguity (`tree_diagnostics`). |
 | `tests/` | Testy jednostkowe, migawki, testy zgodności ze scikit-learn. |

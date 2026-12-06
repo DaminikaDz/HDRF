@@ -35,6 +35,36 @@ Wyniki bez zmian: migawki `thesis-e1` przechodzą bez modyfikacji.
   - Pamięć: jeden akumulator n × C zamiast wyjść wszystkich drzew.
   - `trees_to_match` i krzywa OOB są zaplanowane na v0.3.
 - Wspólne elementy obiektów wynikowych przeniesione do prywatnego `hdrf._results`; zachowanie `hdrf.calibration` bez zmian.
+- **Niezgodne wstecz:** nowy moduł `hdrf.diagnostics` zastępuje kopię z pracy. Usunięte są `score`, `diagnostics_from_outputs` i dawna sygnatura `tree_diagnostics(model, X, y, classification)`.
+  - Zamiast `score` służy `hdrf.metrics.evaluate`. `score` po cichu przypisywała etykiecie spoza `classes_` kod sąsiedniej klasy (`searchsorted`).
+  - Metody `score()` estymatorów są bez zmian.
+  - Kod badawczy pracy korzysta z zamrożonego pakietu w tagu `thesis-e1`, więc E0 i E1 nadal da się odtworzyć.
+- `tree_diagnostics(model | {nazwa: model}, X, y, labels=..., error=..., component=..., trees=..., return_matrix=...)` zwraca zamrożony obiekt `TreeDiagnostics` z `to_dict()` (podsumowanie) i `to_frame()` (tabela per drzewo). Dla słownika modeli wynik to słownik obiektów.
+  - Siła drzewa: accuracy albo RMSE pojedynczego drzewa, per drzewo i średnio.
+  - Korelacja błędów: średnia po parach różnych drzew. Błędy `"soft"` 1 − p_t(y) (domyślnie, jak w E1), `"hard"` 0/1 albo reszty w regresji.
+  - Ambiguity: dekompozycja Krogha–Vedelsby'ego, `forest_loss = mean_tree_loss − ambiguity`, oraz `ambiguity_share`. Domyślnie w skali Briera (`component="brier"`); `component="true_class"` to wariant z E1.
+  - Przypadki brzegowe: korelacja jest NaN, gdy nie ma pary różnych drzew o niestałych błędach (jedno drzewo, jedna obserwacja, wszystkie drzewa bezbłędne). Wynik podaje `n_pairs`, `n_valid_pairs` i `n_constant_trees`. `ambiguity_share` przy zerowej stracie drzew to NaN (w E1 było 0,0).
+  - Słownik modeli ma domyślnie wspólne `labels` (suma `classes_`). `trees` może być jednym wyborem dla wszystkich modeli albo słownikiem `{nazwa: wybór}`; powtórzone drzewa dają błąd.
+  - Zgodność z E1 (`error="soft", component="true_class"`): accuracy drzew i ambiguity są identyczne co do bitu, a korelacja i `ambiguity_share` zgodne z `rtol=1e-12` (inna kolejność sumowania).
+  - Pamięć: obserwacje liczone blokami w budżecie `working_memory` scikit-learn (blok wyjść drzew, macierz błędów, bufory wątków). Korelacja to macierz Grama m × m scalana między blokami wzorem Chana, liczona przez BLAS `syrk`, bez macierzy błędów B × n z E1.
+  - Benchmark (16 wątków, 5 klas, `n_jobs=-1`, bez tracemalloc; czasy z jednego przebiegu, zmienność między przebiegami do ok. 30%):
+
+    | m drzew × n obserwacji | predict_proba | tree_diagnostics: brier / true_class | sama macierz Grama (osobny pomiar) | szczyt pamięci (commit) |
+    | --- | --- | --- | --- | --- |
+    | 700 × 20 000 | 0,74 s | 0,97 s / 0,78 s (E1: 0,67 s) | 0,08 s | 813 MiB (E1: 807 MiB) |
+    | 700 × 100 000 | 2,97 s | 4,56 s / 3,71 s | 0,37 s | 957 MiB (E1: ok. 3,4 GiB, nieuruchamiane) |
+    | 700 × 100 000, `working_memory=64` | — | 11,5 s | — | 108 MiB |
+    | 700 × 100 000, regresja | 1,8 s | 2,6 s | 0,55 s | 560 MiB |
+    | 2000 × 50 000 | 5,3 s | 11,5 s / 8,2 s | 1,1–2,0 s | 991 MiB |
+    | 2000 × 50 000, `working_memory=64` | — | 33,6 s | — | 135 MiB |
+
+    - Szczyt pamięci przy domyślnym `working_memory` (1024 MiB) jest prawie równy budżetowi, bo bloki wykorzystują cały przydział.
+    - Szczyt z tracemalloc jest tylko o 10–40 MiB mniejszy niż szczyt commit procesu (stosy wątków, bufory BLAS).
+    - Macierz Grama to O(m² n) mnożeń: przy m = 2000 zajmuje 20–40% czasu predykcji, a przy m = 5000 i n = 100 000 byłaby rzędu 15–25 s.
+    - Podpróbkowanie (`max_samples`, `max_pairs`) zostaje jako możliwa funkcjonalność P1.
+- Silnik `_outputs`:
+  - nowa metoda `iter_row_blocks`: wyjścia wszystkich wybranych drzew na kolejnych blokach wierszy, zapisywane przez wątki wprost do jednego bufora;
+  - drzewa liczone z `check_input=False`, jak w `predict` lasów scikit-learn i HDRF, bo X jest już walidowane przez silnik. Wyniki są identyczne, bez kosztu walidacji przy każdym drzewie.
 
 ## 0.1.0 — 2026-12-05
 
