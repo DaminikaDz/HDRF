@@ -2,7 +2,7 @@
 
 Wersjonowanie semantyczne; w wersjach 0.x zmiany niezgodne wstecz są możliwe w wersji minor i zawsze opisane tutaj. Każda zmiana wyników (migawek) ma osobny wpis.
 
-## 0.2.0 — w przygotowaniu
+## 0.2.0 — 2026-12-06
 
 Wyniki bez zmian: migawki `thesis-e1` przechodzą bez modyfikacji.
 
