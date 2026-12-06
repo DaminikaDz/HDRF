@@ -71,6 +71,10 @@ Wyniki bez zmian: migawki `thesis-e1` przechodzą bez modyfikacji.
   - Parametry czytane z dopasowanych drzew, więc konfiguracja jest wypełniona także dla `RandomForest*` i `ExtraTrees*`; kolumny tylko HDRF (`mode`, BR, bootstrap) mają tam braki.
   - Nie potrzebuje danych. Benchmark (`tree_table` / razem z `to_frame()`, jeden wątek, mediana z 5 powtórzeń): 700 drzew klasyfikacji (mediana 314 liści) 10 / 12 ms, 700 drzew regresji (mediana 1237 liści) 16 / 17 ms, 2000 drzew klasyfikacji (314 liści) 30 / 33 ms. Szczyt tracemalloc 0,3–1,0 MiB, przyrost commit procesu do 1,3 MiB.
   - Czasy uczenia drzew (`fit_time`) zostają na v0.3 (P1), bo wymagają pomiaru w `fit`.
+- Estymatory: domknięte P0 z audytu.
+  - `random_state` przyjmuje też `np.random.RandomState`. `fit` losuje z niego jedno ziarno z [0, 2³¹ − 1), jak scikit-learn; kolejne `fit` z tym samym obiektem dają różne lasy, a `seed_entropy_` zawiera wylosowane ziarno. Dla int i `None` zachowanie bez zmian (migawki `thesis-e1` przechodzą). Komunikat błędu dla niepoprawnego `random_state` wymienia teraz `RandomState`.
+  - Nowy atrybut `oob_counts_` (przy `oob_score`): dla ilu drzew obserwacja była poza bootstrapem. To liczniki z tej samej pętli agregacji OOB, bez dodatkowych obliczeń; 0 oznacza predykcję OOB NaN.
+  - Estymatory zostają w `forest.py`; podpakiet `hdrf.ensemble` z audytu nie jest tworzony, dopóki rozmiar modułu tego nie uzasadni.
 
 ## 0.1.0 — 2026-12-05
 

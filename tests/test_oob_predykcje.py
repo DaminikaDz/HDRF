@@ -127,3 +127,54 @@ def test_atrybuty_oob_tylko_przy_oob_score():
     assert not hasattr(model, "oob_score_") and not hasattr(model, "oob_prediction_")
     with pytest.raises(ValueError, match="oob_score"):
         model.set_params(oob_score="tak").fit(X, y)
+
+
+def _reczne_liczniki_oob(model):
+    licznik = np.zeros(model.bootstrap_info_[0]["train_size"], dtype=np.int64)
+    for info in model.bootstrap_info_:
+        licznik += bootstrap_weights(info["seed"], info["size"], info["train_size"]) == 0
+    return licznik
+
+
+@pytest.mark.parametrize("zadanie", ["klasyfikacja", "regresja"])
+def test_oob_counts_jak_liczniki_reczne(zadanie):
+    if zadanie == "klasyfikacja":
+        X, y = _klasyfikacja()
+        model = HDRFClassifier(30, random_state=4, oob_score=True).fit(X, y)
+    else:
+        X, y = _regresja()
+        model = HDRFRegressor(30, random_state=4, oob_score=True).fit(X, y)
+    liczniki = model.oob_counts_
+    assert liczniki.shape == (len(y),) and liczniki.dtype == np.int64
+    np.testing.assert_array_equal(liczniki, _reczne_liczniki_oob(model))
+    # Bootstrap o rozmiarze n pomija obserwacje z prawd. ok. (1 - 1/n)^n ~ 0,37.
+    assert 0.25 < liczniki.mean() / 30 < 0.5
+
+
+def test_oob_counts_zero_oznacza_nan():
+    X, y = _regresja()
+    with pytest.warns(UserWarning, match="Zwieksz n_estimators"):
+        model = HDRFRegressor(2, random_state=0, oob_score=True).fit(X, y)
+    np.testing.assert_array_equal(model.oob_counts_ == 0, np.isnan(model.oob_prediction_))
+    X, y = _klasyfikacja()
+    with pytest.warns(UserWarning):
+        model = HDRFClassifier(2, random_state=0, oob_score=True).fit(X, y)
+    np.testing.assert_array_equal(model.oob_counts_ == 0,
+                                  np.isnan(model.oob_decision_function_).all(axis=1))
+
+
+def test_oob_counts_przy_wagach_liczy_tylko_bootstrap():
+    """Obserwacja z sample_weight = 0 nie jest OOB, jesli bootstrap ja wylosowal."""
+    X, y = _regresja()
+    wagi = np.ones(len(y))
+    wagi[::5] = 0.0
+    model = HDRFRegressor(20, random_state=1, oob_score=True).fit(X, y, sample_weight=wagi)
+    np.testing.assert_array_equal(model.oob_counts_, _reczne_liczniki_oob(model))
+
+
+def test_oob_counts_znika_bez_oob_score():
+    X, y = _regresja(80)
+    model = HDRFRegressor(10, random_state=0, oob_score=True).fit(X, y)
+    assert hasattr(model, "oob_counts_")
+    model.set_params(oob_score=False).fit(X, y)
+    assert not hasattr(model, "oob_counts_")

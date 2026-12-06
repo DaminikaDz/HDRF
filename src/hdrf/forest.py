@@ -31,6 +31,27 @@ _STREAMS = {"complexity": 2, "criterion": 3, "max_features": 4, "max_samples": 5
 _N_STREAMS = 9
 
 
+_MAX_INT = np.iinfo(np.int32).max
+
+
+def _root_seed(random_state):
+    """Ziarno SeedSequence z random_state: int >= 0, None albo np.random.RandomState.
+
+    int i None trafiaja do SeedSequence bez zmian (jak wczesniej). Z RandomState losujemy
+    jedna liczbe z [0, 2^31 - 1), jak scikit-learn losuje ziarna drzew: kolejne fit z tym
+    samym obiektem daja rozne lasy, a seed_entropy_ (wylosowany int) odtwarza dany fit.
+    """
+    if random_state is None:
+        return None
+    if isinstance(random_state, np.random.RandomState):
+        return int(random_state.randint(_MAX_INT))
+    if (isinstance(random_state, (bool, np.bool_)) or not isinstance(random_state, Integral)
+            or random_state < 0):
+        raise ValueError("random_state musi byc nieujemna liczba calkowita, None albo "
+                         "np.random.RandomState")
+    return random_state
+
+
 def bootstrap_weights(seed, size, n_samples):
     """Wagi bootstrapu: ile razy wylosowano kazda obserwacje (jak w scikit-learn)."""
     indices = np.random.default_rng(seed).integers(0, n_samples, size=size)
@@ -124,7 +145,13 @@ class _HDRFBase(BaseEstimator):
         Przy oob_score=True (albo funkcji metryki f(y_true, y_pred)) liczy predykcje OOB:
         dla kazdej obserwacji srednia drzew, ktorych bootstrap jej nie wylosowal. Wynik:
         oob_score_ (domyslnie accuracy / R^2, bez wag, jak w RandomForest) oraz
-        oob_decision_function_ (klasyfikacja) albo oob_prediction_ (regresja).
+        oob_decision_function_ (klasyfikacja) albo oob_prediction_ (regresja), a takze
+        oob_counts_: dla ilu drzew obserwacja byla poza bootstrapem (0 -> predykcja OOB NaN).
+
+        random_state: int >= 0, None (losowe ziarno, zapisane w seed_entropy_) albo
+        np.random.RandomState, z ktorego fit losuje jedno ziarno (konwencja scikit-learn;
+        kolejne fit z tym samym obiektem daja rozne lasy). Ten sam las daje
+        random_state=model.seed_entropy_.
         """
         if (isinstance(self.n_estimators, bool)
                 or not isinstance(self.n_estimators, Integral)
@@ -147,11 +174,7 @@ class _HDRFBase(BaseEstimator):
             raise ValueError("sampling_config musi byc obiektem SamplingConfig albo None")
         # Pola None -> stale modelu koncowego dla zadania; self.sampling_config pozostaje bez zmian.
         config = config.resolve(self._task)
-        if (self.random_state is not None and
-                (isinstance(self.random_state, bool) or
-                 not isinstance(self.random_state, Integral) or
-                 self.random_state < 0)):
-            raise ValueError("random_state musi byc nieujemna liczba calkowita lub None")
+        seed = _root_seed(self.random_state)
 
         # validate_data ustawia n_features_in_ i (dla wejscia z nazwami kolumn) feature_names_in_.
         # Konwersja X i y jak wczesniej w check_X_y; min. 2 obserwacje (pilotaz D_full, bootstrap).
@@ -175,7 +198,7 @@ class _HDRFBase(BaseEstimator):
             y = y.astype(np.float64)
 
         # Stala kolejnosc strumieni, niezalezna od randomize / liczby drzew.
-        root = np.random.SeedSequence(self.random_state)
+        root = np.random.SeedSequence(seed)
         self.seed_entropy_ = root.entropy  # przy random_state=None pozwala odtworzyc trening
         # Indeksy strumieni sa stale: nowe grupy dopisujemy na koncu, zeby nie
         # zmieniac losowan wczesniejszych wersji (spawn(n)[i] nie zalezy od n).
@@ -227,7 +250,7 @@ class _HDRFBase(BaseEstimator):
             )
         )
         # Atrybuty OOB z poprzedniego fit nie moga przetrwac fit z oob_score=False.
-        for name in ("oob_score_", "oob_decision_function_", "oob_prediction_"):
+        for name in ("oob_score_", "oob_decision_function_", "oob_prediction_", "oob_counts_"):
             self.__dict__.pop(name, None)
         if self.oob_score:
             self._set_oob(X, y)
@@ -270,6 +293,8 @@ class _HDRFBase(BaseEstimator):
             metric = r2_score
         if callable(self.oob_score):
             metric = self.oob_score
+        # Liczniki z tej samej petli agregacji: liczba drzew, dla ktorych obserwacja byla OOB.
+        self.oob_counts_ = counts
         self.oob_score_ = float(metric(y_true, y_pred)) if covered.any() else float("nan")
 
     @property

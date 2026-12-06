@@ -38,7 +38,9 @@ Pola `depth_mode_prob` i `leaf_max` w `SamplingConfig` domyślnie mają wartoś�
 
 `feature_importances_` to ważność cech MDI (średni spadek nieczystości), liczona jak w `RandomForest`. MDI powstaje na danych treningowych i zawyża ważność cech o wielu unikalnych wartościach. Do interpretacji lepiej użyć `sklearn.inspection.permutation_importance` na danych testowych.
 
-`oob_score=True` liczy ocenę OOB (*out-of-bag*). Każda obserwacja dostaje średnią predykcję z tych drzew, których bootstrap jej nie wylosował. Wynik trafia do `oob_score_`: domyślnie accuracy albo R², bez wag, jak w `RandomForest`. Można też podać własną metrykę `f(y_true, y_pred)`. Same predykcje OOB są w `oob_decision_function_` (klasyfikacja, prawdopodobieństwa) albo `oob_prediction_` (regresja). Obserwacje, które trafiły do bootstrapu każdego drzewa, mają NaN i ostrzeżenie; `oob_score_` liczy się wtedy bez nich.
+`oob_score=True` liczy ocenę OOB (*out-of-bag*). Każda obserwacja dostaje średnią predykcję z tych drzew, których bootstrap jej nie wylosował. Wynik trafia do `oob_score_`: domyślnie accuracy albo R², bez wag, jak w `RandomForest`. Można też podać własną metrykę `f(y_true, y_pred)`. Same predykcje OOB są w `oob_decision_function_` (klasyfikacja, prawdopodobieństwa) albo `oob_prediction_` (regresja). Obserwacje, które trafiły do bootstrapu każdego drzewa, mają NaN i ostrzeżenie; `oob_score_` liczy się wtedy bez nich. `oob_counts_` mówi, dla ilu drzew obserwacja była poza bootstrapem; 0 oznacza predykcję OOB NaN.
+
+`random_state` przyjmuje nieujemną liczbę całkowitą, `None` albo `np.random.RandomState`. Z obiektu `RandomState` `fit` losuje jedno ziarno, jak scikit-learn, więc kolejne `fit` z tym samym obiektem dają różne lasy. Użyte ziarno jest w `seed_entropy_`, a `random_state=model.seed_entropy_` odtwarza ten sam las; dotyczy to też `random_state=None`.
 
 Predykcje drzew liczone są paczkami po `n_jobs × 2` drzew i sumowane w stałej kolejności. W pamięci jest naraz jedna paczka wyników, a nie wyniki wszystkich drzew. Wynik jest identyczny co do bitu przy każdym `n_jobs`.
 

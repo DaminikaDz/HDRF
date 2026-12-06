@@ -82,3 +82,47 @@ def test_errors():
     model = HDRFClassifier(n_estimators=5, random_state=1).fit(X, y)
     with pytest.raises(ValueError):
         model.predict(X, n_trees=6)
+
+
+def test_random_state_instance_like_sklearn():
+    """RandomState: fit losuje jedno ziarno (jak sklearn); seed_entropy_ odtwarza las."""
+    X, y = make_classification(n_samples=150, n_features=6, random_state=3)
+    expected = np.random.RandomState(7).randint(np.iinfo(np.int32).max)
+    m_rs = HDRFClassifier(n_estimators=12, random_state=np.random.RandomState(7)).fit(X, y)
+    assert m_rs.seed_entropy_ == expected
+    m_int = HDRFClassifier(n_estimators=12, random_state=int(m_rs.seed_entropy_)).fit(X, y)
+    assert m_rs.tree_params_ == m_int.tree_params_
+    assert m_rs.bootstrap_info_ == m_int.bootstrap_info_
+    assert m_rs.tree_seeds_ == m_int.tree_seeds_
+    np.testing.assert_array_equal(m_rs.predict_proba(X), m_int.predict_proba(X))
+
+    # Ten sam obiekt: kolejne fit zuzywaja jego stan, wiec daja rozne lasy.
+    rs = np.random.RandomState(7)
+    model = HDRFClassifier(n_estimators=12, random_state=rs)
+    first = model.fit(X, y).seed_entropy_
+    second = model.fit(X, y).seed_entropy_
+    assert first == expected and second != first
+    # clone kopiuje stan RandomState (deepcopy w sklearn.base.clone).
+    rs = np.random.RandomState(11)
+    original = HDRFRegressor(n_estimators=5, random_state=rs)
+    copy = clone(original)
+    Xr, yr = make_regression(n_samples=120, n_features=5, random_state=0)
+    assert original.fit(Xr, yr).seed_entropy_ == copy.fit(Xr, yr).seed_entropy_
+
+
+def test_random_state_int_and_none_unchanged():
+    X, y = make_classification(n_samples=120, n_features=5, random_state=4)
+    m = HDRFClassifier(n_estimators=6, random_state=123).fit(X, y)
+    assert m.seed_entropy_ == 123
+    m64 = HDRFClassifier(n_estimators=6, random_state=np.int64(123)).fit(X, y)
+    assert m64.tree_params_ == m.tree_params_ and m64.tree_seeds_ == m.tree_seeds_
+    free = HDRFClassifier(n_estimators=6).fit(X, y)
+    again = HDRFClassifier(n_estimators=6, random_state=free.seed_entropy_).fit(X, y)
+    assert free.tree_params_ == again.tree_params_ and free.tree_seeds_ == again.tree_seeds_
+
+
+@pytest.mark.parametrize("bad", [-1, 1.5, True, "1", np.random.default_rng(0)])
+def test_random_state_errors(bad):
+    X, y = make_classification(n_samples=60, n_features=4, random_state=0)
+    with pytest.raises(ValueError, match="random_state"):
+        HDRFClassifier(n_estimators=3, random_state=bad).fit(X, y)
