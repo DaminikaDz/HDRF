@@ -1,0 +1,7 @@
+task_type,metric,vs,n_sets,median_gain,mean_gain,wins,p,p_holm
+classification,log_loss,RF domyslny,2,0.11607981270758132,0.11607981270758132,1,,1.0
+classification,log_loss,RF ze srodka,2,0.043186648941906276,0.043186648941906276,2,,1.0
+classification,brier,RF domyslny,2,0.08025899884292108,0.08025899884292108,1,,1.0
+classification,brier,RF ze srodka,2,0.09420065069123819,0.09420065069123819,2,,1.0
+classification,accuracy,RF domyslny,2,0.0008308956804191636,0.0008308956804191636,1,,1.0
+classification,accuracy,RF ze srodka,2,0.002912621359223211,0.002912621359223211,1,,1.0

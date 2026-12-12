@@ -1,0 +1,601 @@
+task_id,dataset,task_type,fold,model,k,rmse,r2
+361255,california_housing,regression,0,RF domyslny,1,70145.95561738235,0.6249709418175662
+361255,california_housing,regression,0,RF domyslny,2,60908.92425503146,0.7172377000136243
+361255,california_housing,regression,0,RF domyslny,5,52861.17781905976,0.7870226994252679
+361255,california_housing,regression,0,RF domyslny,10,49862.83618139851,0.8104980855441835
+361255,california_housing,regression,0,RF domyslny,20,48275.17137931822,0.8223736893515156
+361255,california_housing,regression,0,RF domyslny,50,47615.24384589976,0.8271968429705551
+361255,california_housing,regression,0,RF domyslny,100,47281.8012064624,0.8296085995470445
+361255,california_housing,regression,0,RF domyslny,200,47170.91864830045,0.8304068466523662
+361255,california_housing,regression,0,RF domyslny,300,47164.18650008307,0.8304552512544028
+361255,california_housing,regression,0,RF domyslny,400,47135.80115239954,0.8306592678522399
+361255,california_housing,regression,0,RF domyslny,500,47134.026071840446,0.8306720219700928
+361255,california_housing,regression,0,RF domyslny,700,47120.79991870539,0.830767037980221
+361255,california_housing,regression,1,RF domyslny,1,76177.61598766051,0.5539486096557995
+361255,california_housing,regression,1,RF domyslny,2,65125.53163338762,0.673988660399913
+361255,california_housing,regression,1,RF domyslny,5,56919.16510933296,0.7509725705519668
+361255,california_housing,regression,1,RF domyslny,10,53639.15843840979,0.7788463792343074
+361255,california_housing,regression,1,RF domyslny,20,52738.314270430696,0.7862123413815187
+361255,california_housing,regression,1,RF domyslny,50,51267.48946708912,0.7979707530962361
+361255,california_housing,regression,1,RF domyslny,100,51302.08588917885,0.797697993594922
+361255,california_housing,regression,1,RF domyslny,200,51048.17563091902,0.7996955513603546
+361255,california_housing,regression,1,RF domyslny,300,51119.60069372737,0.7991346393810617
+361255,california_housing,regression,1,RF domyslny,400,51057.456814527846,0.7996227091346466
+361255,california_housing,regression,1,RF domyslny,500,50972.290819497415,0.8002906271852127
+361255,california_housing,regression,1,RF domyslny,700,51024.14159334389,0.799884117996259
+361255,california_housing,regression,2,RF domyslny,1,72287.45375376701,0.6096868006786145
+361255,california_housing,regression,2,RF domyslny,2,61343.982342645446,0.7189191128331678
+361255,california_housing,regression,2,RF domyslny,5,51392.0063031409,0.8027220581949932
+361255,california_housing,regression,2,RF domyslny,10,48312.61130611455,0.8256554375640606
+361255,california_housing,regression,2,RF domyslny,20,47277.43913329312,0.8330465985708122
+361255,california_housing,regression,2,RF domyslny,50,47317.015382485966,0.8327669660406295
+361255,california_housing,regression,2,RF domyslny,100,46959.5467146724,0.8352842319954127
+361255,california_housing,regression,2,RF domyslny,200,47069.3772245018,0.8345128458241944
+361255,california_housing,regression,2,RF domyslny,300,47074.76763321378,0.8344749403098739
+361255,california_housing,regression,2,RF domyslny,400,46984.04913024766,0.8351122973235141
+361255,california_housing,regression,2,RF domyslny,500,46980.64410754824,0.8351361959034076
+361255,california_housing,regression,2,RF domyslny,700,47040.04564351774,0.8347190303012476
+361255,california_housing,regression,3,RF domyslny,1,73858.28895551623,0.5830992002733315
+361255,california_housing,regression,3,RF domyslny,2,61665.92668339345,0.709380488744039
+361255,california_housing,regression,3,RF domyslny,5,53240.45237340173,0.7833704400757303
+361255,california_housing,regression,3,RF domyslny,10,49758.8547390099,0.8107765329641816
+361255,california_housing,regression,3,RF domyslny,20,47776.97251400831,0.8255497901341952
+361255,california_housing,regression,3,RF domyslny,50,46687.65070893458,0.8334140822596636
+361255,california_housing,regression,3,RF domyslny,100,46337.345507119455,0.8359045475365576
+361255,california_housing,regression,3,RF domyslny,200,46201.88322654764,0.8368625761978647
+361255,california_housing,regression,3,RF domyslny,300,46272.5713771421,0.8363629989609862
+361255,california_housing,regression,3,RF domyslny,400,46272.59160848585,0.8363628558698615
+361255,california_housing,regression,3,RF domyslny,500,46238.683204567176,0.8366025935271324
+361255,california_housing,regression,3,RF domyslny,700,46196.57716660072,0.8369000451140169
+361255,california_housing,regression,4,RF domyslny,1,71291.89804315046,0.6258899391280541
+361255,california_housing,regression,4,RF domyslny,2,61285.82118585456,0.7235357038453774
+361255,california_housing,regression,4,RF domyslny,5,54968.77009754523,0.777591657796874
+361255,california_housing,regression,4,RF domyslny,10,51183.76986969356,0.8071660163117114
+361255,california_housing,regression,4,RF domyslny,20,50316.79668006075,0.8136433037069781
+361255,california_housing,regression,4,RF domyslny,50,49391.19319965381,0.8204364970132659
+361255,california_housing,regression,4,RF domyslny,100,49094.95630885971,0.8225839978030312
+361255,california_housing,regression,4,RF domyslny,200,48733.91122523748,0.8251838430320336
+361255,california_housing,regression,4,RF domyslny,300,48627.01019777604,0.8259499432534922
+361255,california_housing,regression,4,RF domyslny,400,48547.97659889911,0.8265152514492399
+361255,california_housing,regression,4,RF domyslny,500,48499.42901360045,0.8268620446677899
+361255,california_housing,regression,4,RF domyslny,700,48473.86667183101,0.8270445064135344
+361255,california_housing,regression,5,RF domyslny,1,73899.25671402697,0.6223932621110292
+361255,california_housing,regression,5,RF domyslny,2,63791.83112518706,0.7186222633943901
+361255,california_housing,regression,5,RF domyslny,5,54385.27012070773,0.7954864089863692
+361255,california_housing,regression,5,RF domyslny,10,52286.12611446504,0.8109692198139652
+361255,california_housing,regression,5,RF domyslny,20,51361.59451780743,0.8175950623179706
+361255,california_housing,regression,5,RF domyslny,50,50646.60379772796,0.8226381332513131
+361255,california_housing,regression,5,RF domyslny,100,50385.88811599528,0.8244594597809999
+361255,california_housing,regression,5,RF domyslny,200,50215.3687736532,0.8256456016888837
+361255,california_housing,regression,5,RF domyslny,300,50216.93475032891,0.8256347269632746
+361255,california_housing,regression,5,RF domyslny,400,50237.16002942184,0.8254942446136654
+361255,california_housing,regression,5,RF domyslny,500,50194.291164514274,0.8257919394605471
+361255,california_housing,regression,5,RF domyslny,700,50093.86542699736,0.8264883322617002
+361255,california_housing,regression,6,RF domyslny,1,73533.08450361177,0.5839751593873534
+361255,california_housing,regression,6,RF domyslny,2,64508.13934590831,0.6798284590901331
+361255,california_housing,regression,6,RF domyslny,5,55650.595605096765,0.7617168520696533
+361255,california_housing,regression,6,RF domyslny,10,53300.991384600704,0.7814130304813772
+361255,california_housing,regression,6,RF domyslny,20,52107.58222317304,0.7910917743976565
+361255,california_housing,regression,6,RF domyslny,50,51995.96559668704,0.7919857962163994
+361255,california_housing,regression,6,RF domyslny,100,51868.31281416997,0.7930059136963434
+361255,california_housing,regression,6,RF domyslny,200,51618.30026326117,0.7949965855692975
+361255,california_housing,regression,6,RF domyslny,300,51512.98626945749,0.7958322467218878
+361255,california_housing,regression,6,RF domyslny,400,51447.92371145291,0.7963476618976162
+361255,california_housing,regression,6,RF domyslny,500,51475.54821394602,0.7961289045804802
+361255,california_housing,regression,6,RF domyslny,700,51417.05932513689,0.7965919368292183
+361255,california_housing,regression,7,RF domyslny,1,71199.40760808851,0.5925719446933471
+361255,california_housing,regression,7,RF domyslny,2,60912.26193112626,0.7018000100199053
+361255,california_housing,regression,7,RF domyslny,5,50869.37603877906,0.7920250676116849
+361255,california_housing,regression,7,RF domyslny,10,48849.87360909593,0.8082103973835348
+361255,california_housing,regression,7,RF domyslny,20,47614.75174436804,0.8177862193337878
+361255,california_housing,regression,7,RF domyslny,50,47573.42790443421,0.8181023610908917
+361255,california_housing,regression,7,RF domyslny,100,47603.26622218413,0.817874115119472
+361255,california_housing,regression,7,RF domyslny,200,47412.04089223981,0.819334398578573
+361255,california_housing,regression,7,RF domyslny,300,47394.75904045382,0.8194660810396082
+361255,california_housing,regression,7,RF domyslny,400,47447.0717905612,0.8190673264899451
+361255,california_housing,regression,7,RF domyslny,500,47427.51843583626,0.8192164236470668
+361255,california_housing,regression,7,RF domyslny,700,47463.80787386543,0.8189396626221396
+361255,california_housing,regression,8,RF domyslny,1,68803.92243177051,0.6441161990032647
+361255,california_housing,regression,8,RF domyslny,2,59514.989882743794,0.7337224493423748
+361255,california_housing,regression,8,RF domyslny,5,52857.750791818966,0.7899613668798365
+361255,california_housing,regression,8,RF domyslny,10,50628.57785912274,0.8073037416140705
+361255,california_housing,regression,8,RF domyslny,20,49516.45734165952,0.8156763947954137
+361255,california_housing,regression,8,RF domyslny,50,49097.901700269525,0.8187793476806997
+361255,california_housing,regression,8,RF domyslny,100,48837.71790412693,0.8206949384975112
+361255,california_housing,regression,8,RF domyslny,200,48785.69041723199,0.8210767672599153
+361255,california_housing,regression,8,RF domyslny,300,48666.25446385205,0.8219517659779676
+361255,california_housing,regression,8,RF domyslny,400,48564.99909639936,0.8226918921541357
+361255,california_housing,regression,8,RF domyslny,500,48543.49282701087,0.8228488937679043
+361255,california_housing,regression,8,RF domyslny,700,48543.61810305101,0.8228479794201127
+361255,california_housing,regression,9,RF domyslny,1,72296.22731281476,0.6171349069320158
+361255,california_housing,regression,9,RF domyslny,2,59329.76314872386,0.7421543958004594
+361255,california_housing,regression,9,RF domyslny,5,51845.555935905446,0.8031036913551373
+361255,california_housing,regression,9,RF domyslny,10,48887.79823613248,0.8249284973283588
+361255,california_housing,regression,9,RF domyslny,20,47809.01176084063,0.8325697074596573
+361255,california_housing,regression,9,RF domyslny,50,47033.31179272749,0.8379587357261281
+361255,california_housing,regression,9,RF domyslny,100,46644.14918281839,0.8406291627923242
+361255,california_housing,regression,9,RF domyslny,200,46269.90369610828,0.8431763008130942
+361255,california_housing,regression,9,RF domyslny,300,46250.65392780963,0.8433067610764144
+361255,california_housing,regression,9,RF domyslny,400,46220.2381420065,0.8435127854446658
+361255,california_housing,regression,9,RF domyslny,500,46238.82816064913,0.8433868801970749
+361255,california_housing,regression,9,RF domyslny,700,46262.72230990703,0.8432249771258497
+361255,california_housing,regression,0,HDRF A_p,1,79532.01339347096,0.5178928183089726
+361255,california_housing,regression,0,HDRF A_p,2,66291.94395206175,0.6650490946250514
+361255,california_housing,regression,0,HDRF A_p,5,55335.10361825846,0.7666213614036298
+361255,california_housing,regression,0,HDRF A_p,10,51184.7032006628,0.8003174906471501
+361255,california_housing,regression,0,HDRF A_p,20,50368.19239727515,0.8066374442998374
+361255,california_housing,regression,0,HDRF A_p,50,49427.273947908296,0.8137943030046025
+361255,california_housing,regression,0,HDRF A_p,100,49139.20639545117,0.8159584324720563
+361255,california_housing,regression,0,HDRF A_p,200,49439.38779829465,0.8137030196224235
+361255,california_housing,regression,0,HDRF A_p,300,49246.40562198269,0.8151545678971366
+361255,california_housing,regression,0,HDRF A_p,400,49172.67728089013,0.8157076293919685
+361255,california_housing,regression,0,HDRF A_p,500,49087.131301693145,0.8163483005343314
+361255,california_housing,regression,0,HDRF A_p,700,49152.26767382084,0.815860582393036
+361255,california_housing,regression,0,HDRF A_p asymetryczny,1,79532.01339347096,0.5178928183089726
+361255,california_housing,regression,0,HDRF A_p asymetryczny,2,66291.94395206175,0.6650490946250514
+361255,california_housing,regression,0,HDRF A_p asymetryczny,5,54975.43999664229,0.7696453015089489
+361255,california_housing,regression,0,HDRF A_p asymetryczny,10,50424.032588357026,0.8062084677271271
+361255,california_housing,regression,0,HDRF A_p asymetryczny,20,49793.84106666224,0.8110221496210658
+361255,california_housing,regression,0,HDRF A_p asymetryczny,50,49171.88955026773,0.8157135339547874
+361255,california_housing,regression,0,HDRF A_p asymetryczny,100,48693.075252398245,0.8192850614812064
+361255,california_housing,regression,0,HDRF A_p asymetryczny,200,49218.817833804824,0.8153616103483046
+361255,california_housing,regression,0,HDRF A_p asymetryczny,300,49060.079654476234,0.816550663634884
+361255,california_housing,regression,0,HDRF A_p asymetryczny,400,48935.20884380603,0.817483328838211
+361255,california_housing,regression,0,HDRF A_p asymetryczny,500,48801.204945102465,0.8184815654184332
+361255,california_housing,regression,0,HDRF A_p asymetryczny,700,48839.357098952,0.8181976369247331
+361255,california_housing,regression,0,RF ze srodka,1,74526.28108970347,0.5766704865696626
+361255,california_housing,regression,0,RF ze srodka,2,62338.700410224636,0.7038067647792073
+361255,california_housing,regression,0,RF ze srodka,5,53572.41162039046,0.7812530324805846
+361255,california_housing,regression,0,RF ze srodka,10,50434.13642086604,0.8061307970904742
+361255,california_housing,regression,0,RF ze srodka,20,48849.905191210484,0.8181190988236249
+361255,california_housing,regression,0,RF ze srodka,50,47784.75970196127,0.8259642537507885
+361255,california_housing,regression,0,RF ze srodka,100,47570.86212016165,0.8275188292699049
+361255,california_housing,regression,0,RF ze srodka,200,47496.13942438603,0.828060258844832
+361255,california_housing,regression,0,RF ze srodka,300,47466.78151786851,0.8282727489907695
+361255,california_housing,regression,0,RF ze srodka,400,47405.103974441874,0.8287187380928057
+361255,california_housing,regression,0,RF ze srodka,500,47282.978659467495,0.8296001129682978
+361255,california_housing,regression,0,RF ze srodka,700,47264.47982625605,0.8297334202408482
+361255,california_housing,regression,0,ET ze srodka,1,82034.8568857137,0.4870718944551623
+361255,california_housing,regression,0,ET ze srodka,2,68031.23914722708,0.6472423750607907
+361255,california_housing,regression,0,ET ze srodka,5,57975.135404922476,0.7438211980463751
+361255,california_housing,regression,0,ET ze srodka,10,54953.54631037747,0.7698287401230598
+361255,california_housing,regression,0,ET ze srodka,20,53529.60284832711,0.7816024865137186
+361255,california_housing,regression,0,ET ze srodka,50,52817.58341907064,0.7873738376147454
+361255,california_housing,regression,0,ET ze srodka,100,52466.8506957907,0.7901883301529118
+361255,california_housing,regression,0,ET ze srodka,200,52333.75447219252,0.7912514670003807
+361255,california_housing,regression,0,ET ze srodka,300,52444.826230040155,0.7903644421161342
+361255,california_housing,regression,0,ET ze srodka,400,52325.04245750774,0.7913209620683402
+361255,california_housing,regression,0,ET ze srodka,500,52280.57604583237,0.7916754869682816
+361255,california_housing,regression,0,ET ze srodka,700,52184.26087284534,0.7924423618032891
+361255,california_housing,regression,1,HDRF A_p,1,73824.25776293689,0.581082675039658
+361255,california_housing,regression,1,HDRF A_p,2,62424.80316164862,0.7004671171236132
+361255,california_housing,regression,1,HDRF A_p,5,57230.083154821994,0.7482445406398739
+361255,california_housing,regression,1,HDRF A_p,10,55209.28471566817,0.7657096591269831
+361255,california_housing,regression,1,HDRF A_p,20,54081.33855955553,0.7751851433859858
+361255,california_housing,regression,1,HDRF A_p,50,52783.559053798395,0.7858453624355415
+361255,california_housing,regression,1,HDRF A_p,100,52310.68002620808,0.7896653249974871
+361255,california_housing,regression,1,HDRF A_p,200,52188.28763938288,0.7906484223975506
+361255,california_housing,regression,1,HDRF A_p,300,52238.592242523184,0.7902446374059592
+361255,california_housing,regression,1,HDRF A_p,400,52296.99389368011,0.7897753710401089
+361255,california_housing,regression,1,HDRF A_p,500,52279.30366126797,0.789917570171566
+361255,california_housing,regression,1,HDRF A_p,700,52327.228628473145,0.7895322242445169
+361255,california_housing,regression,1,HDRF A_p asymetryczny,1,73824.25776293689,0.581082675039658
+361255,california_housing,regression,1,HDRF A_p asymetryczny,2,62381.17674989302,0.7008856359817117
+361255,california_housing,regression,1,HDRF A_p asymetryczny,5,57234.10059610457,0.74820919390545
+361255,california_housing,regression,1,HDRF A_p asymetryczny,10,55252.60527296689,0.7653418380193485
+361255,california_housing,regression,1,HDRF A_p asymetryczny,20,53958.32378871331,0.7762067192493791
+361255,california_housing,regression,1,HDRF A_p asymetryczny,50,52639.79934778052,0.7870103040681357
+361255,california_housing,regression,1,HDRF A_p asymetryczny,100,51998.96659785705,0.7921645774620512
+361255,california_housing,regression,1,HDRF A_p asymetryczny,200,51997.89871677588,0.7921731138331086
+361255,california_housing,regression,1,HDRF A_p asymetryczny,300,52056.24421220546,0.7917064578359045
+361255,california_housing,regression,1,HDRF A_p asymetryczny,400,52111.7914834864,0.7912616961709571
+361255,california_housing,regression,1,HDRF A_p asymetryczny,500,52092.30185533017,0.7914178017683864
+361255,california_housing,regression,1,HDRF A_p asymetryczny,700,52122.37501444813,0.7911769010574626
+361255,california_housing,regression,1,RF ze srodka,1,71152.85512288164,0.6108519968502305
+361255,california_housing,regression,1,RF ze srodka,2,63918.76994214652,0.685958559502761
+361255,california_housing,regression,1,RF ze srodka,5,57248.26218469961,0.7480845759272399
+361255,california_housing,regression,1,RF ze srodka,10,54028.82817001135,0.775621500358998
+361255,california_housing,regression,1,RF ze srodka,20,52387.51694717703,0.7890469679722178
+361255,california_housing,regression,1,RF ze srodka,50,51494.4882078346,0.7961777293347234
+361255,california_housing,regression,1,RF ze srodka,100,51272.02734624636,0.7979349867697696
+361255,california_housing,regression,1,RF ze srodka,200,51187.54749479173,0.7986003148207578
+361255,california_housing,regression,1,RF ze srodka,300,51169.65032891924,0.7987411245924534
+361255,california_housing,regression,1,RF ze srodka,400,51133.67196785666,0.7990240430337378
+361255,california_housing,regression,1,RF ze srodka,500,51113.03652259067,0.7991862215503533
+361255,california_housing,regression,1,RF ze srodka,700,51105.313521926844,0.7992469014818595
+361255,california_housing,regression,1,ET ze srodka,1,81540.48022772977,0.4889343723128038
+361255,california_housing,regression,1,ET ze srodka,2,70715.22881421272,0.6156241928120745
+361255,california_housing,regression,1,ET ze srodka,5,59773.21541716101,0.7253729064534151
+361255,california_housing,regression,1,ET ze srodka,10,57445.87882799941,0.746342388422871
+361255,california_housing,regression,1,ET ze srodka,20,56516.532895746466,0.7544832276313268
+361255,california_housing,regression,1,ET ze srodka,50,55195.30342076892,0.7658283082851789
+361255,california_housing,regression,1,ET ze srodka,100,55102.259383179284,0.7666171404439364
+361255,california_housing,regression,1,ET ze srodka,200,54927.212963144586,0.7680975858841531
+361255,california_housing,regression,1,ET ze srodka,300,54932.97628916153,0.768048917864667
+361255,california_housing,regression,1,ET ze srodka,400,54872.041445700386,0.7685632196470344
+361255,california_housing,regression,1,ET ze srodka,500,54902.71032648054,0.7683044397509033
+361255,california_housing,regression,1,ET ze srodka,700,54979.13591384984,0.7676589417876968
+361255,california_housing,regression,2,HDRF A_p,1,85312.03066629569,0.45636433306490953
+361255,california_housing,regression,2,HDRF A_p,2,65741.06689008334,0.6771796686944889
+361255,california_housing,regression,2,HDRF A_p,5,54092.18159213023,0.7814471984657253
+361255,california_housing,regression,2,HDRF A_p,10,52138.97345439455,0.7969456322387434
+361255,california_housing,regression,2,HDRF A_p,20,50249.688388910996,0.8113945973315807
+361255,california_housing,regression,2,HDRF A_p,50,48208.34651435699,0.8264071412613807
+361255,california_housing,regression,2,HDRF A_p,100,48261.18080107448,0.826026432052083
+361255,california_housing,regression,2,HDRF A_p,200,48184.53511291208,0.826578583292702
+361255,california_housing,regression,2,HDRF A_p,300,48048.14429511362,0.8275589647639277
+361255,california_housing,regression,2,HDRF A_p,400,48015.241107318914,0.8277950578380816
+361255,california_housing,regression,2,HDRF A_p,500,48039.66716679534,0.8276198068984765
+361255,california_housing,regression,2,HDRF A_p,700,47920.765963209415,0.828472054590134
+361255,california_housing,regression,2,HDRF A_p asymetryczny,1,85312.03066629569,0.45636433306490953
+361255,california_housing,regression,2,HDRF A_p asymetryczny,2,70102.03514643329,0.6329302164525232
+361255,california_housing,regression,2,HDRF A_p asymetryczny,5,54942.3785757443,0.7745229743041258
+361255,california_housing,regression,2,HDRF A_p asymetryczny,10,53013.92763206967,0.7900734613351028
+361255,california_housing,regression,2,HDRF A_p asymetryczny,20,50582.521238411086,0.8088878367851453
+361255,california_housing,regression,2,HDRF A_p asymetryczny,50,48134.906407712,0.8269356376059416
+361255,california_housing,regression,2,HDRF A_p asymetryczny,100,48155.82520585087,0.8267851819221447
+361255,california_housing,regression,2,HDRF A_p asymetryczny,200,48000.9324822604,0.8278976772877934
+361255,california_housing,regression,2,HDRF A_p asymetryczny,300,47952.553914940836,0.8282444150527228
+361255,california_housing,regression,2,HDRF A_p asymetryczny,400,47937.180570893885,0.8283545253273678
+361255,california_housing,regression,2,HDRF A_p asymetryczny,500,47938.83087891637,0.8283427068275536
+361255,california_housing,regression,2,HDRF A_p asymetryczny,700,47783.48729042927,0.8294533995446551
+361255,california_housing,regression,2,RF ze srodka,1,76305.45871344459,0.5650907965679
+361255,california_housing,regression,2,RF ze srodka,2,61359.75884121139,0.7187745169893822
+361255,california_housing,regression,2,RF ze srodka,5,54087.09884453983,0.7814882689680596
+361255,california_housing,regression,2,RF ze srodka,10,49841.702156999294,0.8144448064393166
+361255,california_housing,regression,2,RF ze srodka,20,48383.312649999614,0.8251447877010871
+361255,california_housing,regression,2,RF ze srodka,50,47214.99955975467,0.8334872999087166
+361255,california_housing,regression,2,RF ze srodka,100,47204.92424435476,0.8335583573686963
+361255,california_housing,regression,2,RF ze srodka,200,47183.19907631156,0.8337115253113261
+361255,california_housing,regression,2,RF ze srodka,300,47247.99766580606,0.8332544703481768
+361255,california_housing,regression,2,RF ze srodka,400,47280.51740889787,0.8330248568976869
+361255,california_housing,regression,2,RF ze srodka,500,47231.20746469993,0.8333729597513716
+361255,california_housing,regression,2,RF ze srodka,700,47213.553680026685,0.833497498093758
+361255,california_housing,regression,2,ET ze srodka,1,75678.75169052924,0.5722053953921906
+361255,california_housing,regression,2,ET ze srodka,2,65647.8840222476,0.6780941657270354
+361255,california_housing,regression,2,ET ze srodka,5,54774.30723897397,0.7759003541310405
+361255,california_housing,regression,2,ET ze srodka,10,52163.73434208732,0.79675272471029
+361255,california_housing,regression,2,ET ze srodka,20,51119.49922982717,0.8048086513317241
+361255,california_housing,regression,2,ET ze srodka,50,50232.03669506962,0.8115270805445307
+361255,california_housing,regression,2,ET ze srodka,100,50188.70880386237,0.8118520768145236
+361255,california_housing,regression,2,ET ze srodka,200,50399.889194970834,0.8102653954240631
+361255,california_housing,regression,2,ET ze srodka,300,50402.25449312047,0.810247586280153
+361255,california_housing,regression,2,ET ze srodka,400,50301.024170056626,0.8110090366754691
+361255,california_housing,regression,2,ET ze srodka,500,50190.923120727326,0.8118354743427754
+361255,california_housing,regression,2,ET ze srodka,700,50295.266189082766,0.8110523019610282
+361255,california_housing,regression,3,HDRF A_p,1,72750.3216713834,0.5955134551742313
+361255,california_housing,regression,3,HDRF A_p,2,64362.91917657739,0.6834037910440387
+361255,california_housing,regression,3,HDRF A_p,5,54220.83312106901,0.7753188612471934
+361255,california_housing,regression,3,HDRF A_p,10,50043.81567736603,0.8086030224886931
+361255,california_housing,regression,3,HDRF A_p,20,49734.6034625596,0.8109609340068245
+361255,california_housing,regression,3,HDRF A_p,50,48309.24689590147,0.8216411029580568
+361255,california_housing,regression,3,HDRF A_p,100,47749.976778312914,0.8257468759274098
+361255,california_housing,regression,3,HDRF A_p,200,47404.13544635525,0.8282618800451607
+361255,california_housing,regression,3,HDRF A_p,300,47230.76476645555,0.8295157752006688
+361255,california_housing,regression,3,HDRF A_p,400,47185.39632826835,0.8298431418330133
+361255,california_housing,regression,3,HDRF A_p,500,47178.17459859015,0.8298952228958909
+361255,california_housing,regression,3,HDRF A_p,700,47195.23832462001,0.8297721513163914
+361255,california_housing,regression,3,HDRF A_p asymetryczny,1,72750.3216713834,0.5955134551742313
+361255,california_housing,regression,3,HDRF A_p asymetryczny,2,64362.91917657739,0.6834037910440387
+361255,california_housing,regression,3,HDRF A_p asymetryczny,5,54256.06993429957,0.7750267366369299
+361255,california_housing,regression,3,HDRF A_p asymetryczny,10,49803.67228262812,0.8104355142563671
+361255,california_housing,regression,3,HDRF A_p asymetryczny,20,49384.729653115246,0.8136112890040317
+361255,california_housing,regression,3,HDRF A_p asymetryczny,50,48057.324072526266,0.8234964628506275
+361255,california_housing,regression,3,HDRF A_p asymetryczny,100,47493.329183043585,0.827615000808027
+361255,california_housing,regression,3,HDRF A_p asymetryczny,200,47143.841232016195,0.8301427163448802
+361255,california_housing,regression,3,HDRF A_p asymetryczny,300,47019.10270017885,0.831040382600164
+361255,california_housing,regression,3,HDRF A_p asymetryczny,400,47007.73932983959,0.8311220395690138
+361255,california_housing,regression,3,HDRF A_p asymetryczny,500,47014.55524277749,0.8310730629136398
+361255,california_housing,regression,3,HDRF A_p asymetryczny,700,47054.84537461661,0.8307834077273666
+361255,california_housing,regression,3,RF ze srodka,1,66891.5412807499,0.6580389441777235
+361255,california_housing,regression,3,RF ze srodka,2,57935.552082821276,0.7434780437280564
+361255,california_housing,regression,3,RF ze srodka,5,51002.96629694742,0.8011960020605381
+361255,california_housing,regression,3,RF ze srodka,10,48505.68738366143,0.820187627837055
+361255,california_housing,regression,3,RF ze srodka,20,47124.86913504333,0.8302794001766451
+361255,california_housing,regression,3,RF ze srodka,50,46445.35306118132,0.8351386769784958
+361255,california_housing,regression,3,RF ze srodka,100,46425.48854023885,0.8352796680855925
+361255,california_housing,regression,3,RF ze srodka,200,46463.486777206075,0.8350099178314732
+361255,california_housing,regression,3,RF ze srodka,300,46333.395470794814,0.8359325230437258
+361255,california_housing,regression,3,RF ze srodka,400,46266.91410303179,0.8364030089604989
+361255,california_housing,regression,3,RF ze srodka,500,46286.047637989395,0.8362676709528749
+361255,california_housing,regression,3,RF ze srodka,700,46274.20767696141,0.8363514256283817
+361255,california_housing,regression,3,ET ze srodka,1,85809.47791449395,0.43726391756366967
+361255,california_housing,regression,3,ET ze srodka,2,68374.78578715122,0.642705606863126
+361255,california_housing,regression,3,ET ze srodka,5,57369.19286701216,0.7484688808283664
+361255,california_housing,regression,3,ET ze srodka,10,53647.82238845408,0.7800426695561385
+361255,california_housing,regression,3,ET ze srodka,20,51317.71866315562,0.7987346899644692
+361255,california_housing,regression,3,ET ze srodka,50,50226.8194734355,0.8072006347436066
+361255,california_housing,regression,3,ET ze srodka,100,50097.510435746015,0.8081920814879089
+361255,california_housing,regression,3,ET ze srodka,200,50004.9371431047,0.8089002957216515
+361255,california_housing,regression,3,ET ze srodka,300,50091.173015578395,0.808240606473476
+361255,california_housing,regression,3,ET ze srodka,400,50120.79306703821,0.8080137560287343
+361255,california_housing,regression,3,ET ze srodka,500,50140.280813075115,0.8078644325129084
+361255,california_housing,regression,3,ET ze srodka,700,50130.533124719725,0.8079391307615809
+361255,california_housing,regression,4,HDRF A_p,1,72934.75335696805,0.6084492407952806
+361255,california_housing,regression,4,HDRF A_p,2,61768.938053567785,0.7191597810712054
+361255,california_housing,regression,4,HDRF A_p,5,56188.65643092859,0.7676105928267446
+361255,california_housing,regression,4,HDRF A_p,10,51595.89525269027,0.8040481635996707
+361255,california_housing,regression,4,HDRF A_p,20,50661.635181897116,0.8110802163711774
+361255,california_housing,regression,4,HDRF A_p,50,49215.66811763059,0.8217104850595398
+361255,california_housing,regression,4,HDRF A_p,100,49342.803257485306,0.8207881714920737
+361255,california_housing,regression,4,HDRF A_p,200,48854.66145409635,0.8243164699069045
+361255,california_housing,regression,4,HDRF A_p,300,48985.67800798928,0.8233729237371039
+361255,california_housing,regression,4,HDRF A_p,400,48945.910935557666,0.8236595826532165
+361255,california_housing,regression,4,HDRF A_p,500,49004.94027341995,0.8232339889838616
+361255,california_housing,regression,4,HDRF A_p,700,48945.2309662707,0.8236644821527935
+361255,california_housing,regression,4,HDRF A_p asymetryczny,1,72934.75335696805,0.6084492407952806
+361255,california_housing,regression,4,HDRF A_p asymetryczny,2,61768.938053567785,0.7191597810712054
+361255,california_housing,regression,4,HDRF A_p asymetryczny,5,56188.65643092859,0.7676105928267446
+361255,california_housing,regression,4,HDRF A_p asymetryczny,10,51606.52380955287,0.8039674246285605
+361255,california_housing,regression,4,HDRF A_p asymetryczny,20,50401.9280328704,0.8130121737626548
+361255,california_housing,regression,4,HDRF A_p asymetryczny,50,49396.3909544065,0.8203987017667608
+361255,california_housing,regression,4,HDRF A_p asymetryczny,100,49301.06517924042,0.8210912265783212
+361255,california_housing,regression,4,HDRF A_p asymetryczny,200,48832.93355743665,0.8244727041176892
+361255,california_housing,regression,4,HDRF A_p asymetryczny,300,48970.24458515779,0.8234842024227073
+361255,california_housing,regression,4,HDRF A_p asymetryczny,400,48901.568141543365,0.8239789508957889
+361255,california_housing,regression,4,HDRF A_p asymetryczny,500,48905.027700452636,0.8239540446708081
+361255,california_housing,regression,4,HDRF A_p asymetryczny,700,48801.33523939866,0.824699787459698
+361255,california_housing,regression,4,RF ze srodka,1,71902.37499887559,0.6194554516958017
+361255,california_housing,regression,4,RF ze srodka,2,62298.41982421921,0.7143244348130176
+361255,california_housing,regression,4,RF ze srodka,5,54368.66741667463,0.7824212836913071
+361255,california_housing,regression,4,RF ze srodka,10,50732.61275688719,0.8105504876643859
+361255,california_housing,regression,4,RF ze srodka,20,49632.346611219815,0.8186787721724436
+361255,california_housing,regression,4,RF ze srodka,50,48741.176832643025,0.8251317134075471
+361255,california_housing,regression,4,RF ze srodka,100,48571.93892429322,0.8263439518722913
+361255,california_housing,regression,4,RF ze srodka,200,48486.73343816772,0.8269526765916343
+361255,california_housing,regression,4,RF ze srodka,300,48552.11391764496,0.8264856810186327
+361255,california_housing,regression,4,RF ze srodka,400,48461.38034553077,0.827133597741911
+361255,california_housing,regression,4,RF ze srodka,500,48373.65343932411,0.8277588918769636
+361255,california_housing,regression,4,RF ze srodka,700,48407.40266042247,0.8275184704645498
+361255,california_housing,regression,4,ET ze srodka,1,81195.29027012427,0.5147330537108312
+361255,california_housing,regression,4,ET ze srodka,2,66645.96928673661,0.6730609394276048
+361255,california_housing,regression,4,ET ze srodka,5,59465.04079146157,0.7397189947581729
+361255,california_housing,regression,4,ET ze srodka,10,55704.29376308554,0.7715998535435216
+361255,california_housing,regression,4,ET ze srodka,20,53426.72049150164,0.7898951555169278
+361255,california_housing,regression,4,ET ze srodka,50,52205.152483932456,0.7993931445478194
+361255,california_housing,regression,4,ET ze srodka,100,51961.96954644341,0.8012577321778727
+361255,california_housing,regression,4,ET ze srodka,200,51853.4973542832,0.8020866271621563
+361255,california_housing,regression,4,ET ze srodka,300,51756.16088790112,0.8028289534667947
+361255,california_housing,regression,4,ET ze srodka,400,51527.93580994863,0.804564018880626
+361255,california_housing,regression,4,ET ze srodka,500,51423.98274592795,0.8053517731618317
+361255,california_housing,regression,4,ET ze srodka,700,51445.2413858055,0.8051908050045486
+361255,california_housing,regression,5,HDRF A_p,1,86356.16847833301,0.48436032674925655
+361255,california_housing,regression,5,HDRF A_p,2,66813.50234557367,0.6913345141712985
+361255,california_housing,regression,5,HDRF A_p,5,59606.06784450998,0.7543365536374904
+361255,california_housing,regression,5,HDRF A_p,10,56241.16245531208,0.781290236079556
+361255,california_housing,regression,5,HDRF A_p,20,53541.50882212986,0.8017830424313214
+361255,california_housing,regression,5,HDRF A_p,50,53219.383219881616,0.8041609612946299
+361255,california_housing,regression,5,HDRF A_p,100,52706.364112815034,0.8079184239402549
+361255,california_housing,regression,5,HDRF A_p,200,52304.16270264454,0.8108387814490216
+361255,california_housing,regression,5,HDRF A_p,300,52150.985396004886,0.8119451093691404
+361255,california_housing,regression,5,HDRF A_p,400,52042.58931085966,0.8127260430074518
+361255,california_housing,regression,5,HDRF A_p,500,52083.78868291272,0.8124294158204957
+361255,california_housing,regression,5,HDRF A_p,700,52154.6838978571,0.8119184350496078
+361255,california_housing,regression,5,HDRF A_p asymetryczny,1,86356.16847833301,0.48436032674925655
+361255,california_housing,regression,5,HDRF A_p asymetryczny,2,66813.50234557367,0.6913345141712985
+361255,california_housing,regression,5,HDRF A_p asymetryczny,5,59606.06784450998,0.7543365536374904
+361255,california_housing,regression,5,HDRF A_p asymetryczny,10,56382.96363929397,0.7801859772366825
+361255,california_housing,regression,5,HDRF A_p asymetryczny,20,53518.941186672455,0.8019501032929757
+361255,california_housing,regression,5,HDRF A_p asymetryczny,50,53077.364170034765,0.8052047826384787
+361255,california_housing,regression,5,HDRF A_p asymetryczny,100,52649.05636694269,0.8083358982984565
+361255,california_housing,regression,5,HDRF A_p asymetryczny,200,52237.44426634354,0.8113210563108628
+361255,california_housing,regression,5,HDRF A_p asymetryczny,300,52069.88555990185,0.8125295417486885
+361255,california_housing,regression,5,HDRF A_p asymetryczny,400,51935.26224589198,0.8134976740434962
+361255,california_housing,regression,5,HDRF A_p asymetryczny,500,51954.07760490208,0.8133625156283578
+361255,california_housing,regression,5,HDRF A_p asymetryczny,700,51997.709522795674,0.813048901327728
+361255,california_housing,regression,5,RF ze srodka,1,74306.32633633092,0.6182217562981052
+361255,california_housing,regression,5,RF ze srodka,2,62500.449073539094,0.7298992001591834
+361255,california_housing,regression,5,RF ze srodka,5,54543.69641735797,0.794293162269162
+361255,california_housing,regression,5,RF ze srodka,10,51999.314453200444,0.8130373605065765
+361255,california_housing,regression,5,RF ze srodka,20,50757.98423700617,0.8218571780422669
+361255,california_housing,regression,5,RF ze srodka,50,50401.41675334533,0.8243512419626654
+361255,california_housing,regression,5,RF ze srodka,100,50396.05662490799,0.8243886000331289
+361255,california_housing,regression,5,RF ze srodka,200,50287.11940126457,0.8251469903933988
+361255,california_housing,regression,5,RF ze srodka,300,50185.105170605486,0.8258556968207478
+361255,california_housing,regression,5,RF ze srodka,400,50204.51455631995,0.8257209680974371
+361255,california_housing,regression,5,RF ze srodka,500,50163.97995039162,0.8260022766653174
+361255,california_housing,regression,5,RF ze srodka,700,50151.75810786117,0.8260870511876174
+361255,california_housing,regression,5,ET ze srodka,1,84036.94410371291,0.5116849635252746
+361255,california_housing,regression,5,ET ze srodka,2,69014.46004394718,0.670663562291441
+361255,california_housing,regression,5,ET ze srodka,5,60920.1507192456,0.7433852988995417
+361255,california_housing,regression,5,ET ze srodka,10,56424.062874868054,0.7798654023549703
+361255,california_housing,regression,5,ET ze srodka,20,56166.90831243067,0.7818673715653381
+361255,california_housing,regression,5,ET ze srodka,50,55298.48240219035,0.7885605501037568
+361255,california_housing,regression,5,ET ze srodka,100,55100.14175199055,0.7900745818733235
+361255,california_housing,regression,5,ET ze srodka,200,55102.9045760394,0.7900535292402071
+361255,california_housing,regression,5,ET ze srodka,300,55234.425992367855,0.7890501189641603
+361255,california_housing,regression,5,ET ze srodka,400,55078.63342401067,0.7902384385661732
+361255,california_housing,regression,5,ET ze srodka,500,55119.163654615295,0.7899296141833534
+361255,california_housing,regression,5,ET ze srodka,700,55178.89803069652,0.789474047655904
+361255,california_housing,regression,6,HDRF A_p,1,74639.00456760444,0.5713672280026763
+361255,california_housing,regression,6,HDRF A_p,2,66240.623505144,0.6623999372104332
+361255,california_housing,regression,6,HDRF A_p,5,57128.27664070531,0.7488946640041675
+361255,california_housing,regression,6,HDRF A_p,10,55537.75836793735,0.7626821590355477
+361255,california_housing,regression,6,HDRF A_p,20,53890.237923392524,0.7765533245845058
+361255,california_housing,regression,6,HDRF A_p,50,53480.95920347145,0.779934445132756
+361255,california_housing,regression,6,HDRF A_p,100,52941.82255870947,0.7843490023850722
+361255,california_housing,regression,6,HDRF A_p,200,52808.18481908239,0.7854363370228111
+361255,california_housing,regression,6,HDRF A_p,300,52726.606920481005,0.7860987393762019
+361255,california_housing,regression,6,HDRF A_p,400,52707.53841258393,0.7862534256180542
+361255,california_housing,regression,6,HDRF A_p,500,52642.03186572803,0.7867843970683641
+361255,california_housing,regression,6,HDRF A_p,700,52613.66297319329,0.7870141397468469
+361255,california_housing,regression,6,HDRF A_p asymetryczny,1,84415.50164442742,0.4517254253889371
+361255,california_housing,regression,6,HDRF A_p asymetryczny,2,69990.49845504257,0.6230950265106608
+361255,california_housing,regression,6,HDRF A_p asymetryczny,5,58384.23984902654,0.7377322106225832
+361255,california_housing,regression,6,HDRF A_p asymetryczny,10,56326.16724612227,0.7558964496284865
+361255,california_housing,regression,6,HDRF A_p asymetryczny,20,54220.16567298545,0.7738089712319105
+361255,california_housing,regression,6,HDRF A_p asymetryczny,50,53707.99237791175,0.7780620692434745
+361255,california_housing,regression,6,HDRF A_p asymetryczny,100,52899.03185914949,0.7846974651826913
+361255,california_housing,regression,6,HDRF A_p asymetryczny,200,52560.84497384208,0.7874415511759272
+361255,california_housing,regression,6,HDRF A_p asymetryczny,300,52451.61598563574,0.7883240872011658
+361255,california_housing,regression,6,HDRF A_p asymetryczny,400,52475.45797361211,0.7881316080378924
+361255,california_housing,regression,6,HDRF A_p asymetryczny,500,52406.20323711308,0.7886904676616446
+361255,california_housing,regression,6,HDRF A_p asymetryczny,700,52413.94012735946,0.7886280704933772
+361255,california_housing,regression,6,RF ze srodka,1,72923.87131859225,0.5908400400550056
+361255,california_housing,regression,6,RF ze srodka,2,62344.79933606955,0.7009428720008415
+361255,california_housing,regression,6,RF ze srodka,5,56771.662256169555,0.7520198512518239
+361255,california_housing,regression,6,RF ze srodka,10,53695.46501850064,0.7781655909671952
+361255,california_housing,regression,6,RF ze srodka,20,52863.04607664498,0.7849902945445378
+361255,california_housing,regression,6,RF ze srodka,50,51774.523161585515,0.7937538212345963
+361255,california_housing,regression,6,RF ze srodka,100,51564.275928780284,0.7954254790923218
+361255,california_housing,regression,6,RF ze srodka,200,51451.095630925134,0.7963225495633118
+361255,california_housing,regression,6,RF ze srodka,300,51401.79499074595,0.7967126916081207
+361255,california_housing,regression,6,RF ze srodka,400,51376.739991713956,0.7969108217308469
+361255,california_housing,regression,6,RF ze srodka,500,51409.278654187074,0.7966534934986091
+361255,california_housing,regression,6,RF ze srodka,700,51458.023380104714,0.7962676966483925
+361255,california_housing,regression,6,ET ze srodka,1,83285.55469758745,0.4663050904341405
+361255,california_housing,regression,6,ET ze srodka,2,70711.15438748611,0.6152934771502098
+361255,california_housing,regression,6,ET ze srodka,5,62745.14049993639,0.6970898070815019
+361255,california_housing,regression,6,ET ze srodka,10,59144.57545672774,0.7308567249174514
+361255,california_housing,regression,6,ET ze srodka,20,56642.08638335062,0.7531505412319253
+361255,california_housing,regression,6,ET ze srodka,50,55614.79387135681,0.7620233431543741
+361255,california_housing,regression,6,ET ze srodka,100,55479.27557840495,0.7631817003300996
+361255,california_housing,regression,6,ET ze srodka,200,55325.94237197668,0.764488924668681
+361255,california_housing,regression,6,ET ze srodka,300,55272.69344217103,0.7649420458347339
+361255,california_housing,regression,6,ET ze srodka,400,55430.70850194875,0.7635961447529731
+361255,california_housing,regression,6,ET ze srodka,500,55389.89937284107,0.7639441065380319
+361255,california_housing,regression,6,ET ze srodka,700,55359.217420969886,0.7642055494976128
+361255,california_housing,regression,7,HDRF A_p,1,87136.11050767648,0.3897686554819976
+361255,california_housing,regression,7,HDRF A_p,2,63710.9371488949,0.6737683015351562
+361255,california_housing,regression,7,HDRF A_p,5,54311.65460400901,0.7629258303806605
+361255,california_housing,regression,7,HDRF A_p,10,51336.706616017895,0.7881862355690981
+361255,california_housing,regression,7,HDRF A_p,20,50434.455789609245,0.7955661307594671
+361255,california_housing,regression,7,HDRF A_p,50,49053.52620726372,0.8066079421747843
+361255,california_housing,regression,7,HDRF A_p,100,48718.49489685918,0.80924062269105
+361255,california_housing,regression,7,HDRF A_p,200,48862.64714657515,0.8081100838394475
+361255,california_housing,regression,7,HDRF A_p,300,48770.286568181386,0.8088348220408352
+361255,california_housing,regression,7,HDRF A_p,400,48698.571268881045,0.8093966144447182
+361255,california_housing,regression,7,HDRF A_p,500,48678.43435702027,0.8095542112666747
+361255,california_housing,regression,7,HDRF A_p,700,48692.66518162769,0.8094428438076643
+361255,california_housing,regression,7,HDRF A_p asymetryczny,1,85184.09934929998,0.4168030521193583
+361255,california_housing,regression,7,HDRF A_p asymetryczny,2,64068.129295561754,0.6701000442969565
+361255,california_housing,regression,7,HDRF A_p asymetryczny,5,54083.788645907334,0.7649109589745637
+361255,california_housing,regression,7,HDRF A_p asymetryczny,10,51532.131133677336,0.7865705343514269
+361255,california_housing,regression,7,HDRF A_p asymetryczny,20,50210.235565835996,0.7973798239587335
+361255,california_housing,regression,7,HDRF A_p asymetryczny,50,48905.40975676105,0.8077740683013239
+361255,california_housing,regression,7,HDRF A_p asymetryczny,100,48420.56110133056,0.8115666339818606
+361255,california_housing,regression,7,HDRF A_p asymetryczny,200,48656.974241289005,0.8097220920885079
+361255,california_housing,regression,7,HDRF A_p asymetryczny,300,48578.83830536099,0.8103327180105174
+361255,california_housing,regression,7,HDRF A_p asymetryczny,400,48490.74018250853,0.8110200205824643
+361255,california_housing,regression,7,HDRF A_p asymetryczny,500,48475.78265044393,0.811136588740873
+361255,california_housing,regression,7,HDRF A_p asymetryczny,700,48468.69356159977,0.8111918233974633
+361255,california_housing,regression,7,RF ze srodka,1,72410.16999259163,0.5785973089899824
+361255,california_housing,regression,7,RF ze srodka,2,60491.650185352206,0.705904056290859
+361255,california_housing,regression,7,RF ze srodka,5,52858.25325635235,0.7754444541189284
+361255,california_housing,regression,7,RF ze srodka,10,50329.498797102126,0.7964161225901992
+361255,california_housing,regression,7,RF ze srodka,20,48998.81830156406,0.8070390701878968
+361255,california_housing,regression,7,RF ze srodka,50,47976.37173512143,0.8150079895222694
+361255,california_housing,regression,7,RF ze srodka,100,47773.91173674034,0.8165660254493792
+361255,california_housing,regression,7,RF ze srodka,200,47599.984579564785,0.8178992248025831
+361255,california_housing,regression,7,RF ze srodka,300,47536.515877863945,0.8183845188420569
+361255,california_housing,regression,7,RF ze srodka,400,47483.53628042969,0.8187891153117214
+361255,california_housing,regression,7,RF ze srodka,500,47454.38644957101,0.8190115353620244
+361255,california_housing,regression,7,RF ze srodka,700,47432.874648512734,0.8191755878625477
+361255,california_housing,regression,7,ET ze srodka,1,80802.02316152044,0.4752618491742697
+361255,california_housing,regression,7,ET ze srodka,2,69147.24101687793,0.6157199103899649
+361255,california_housing,regression,7,ET ze srodka,5,60568.328897481646,0.7051579966015508
+361255,california_housing,regression,7,ET ze srodka,10,55410.24226040616,0.7532380074450843
+361255,california_housing,regression,7,ET ze srodka,20,54147.68539486998,0.7643551436638875
+361255,california_housing,regression,7,ET ze srodka,50,52851.29682546371,0.7755035556687765
+361255,california_housing,regression,7,ET ze srodka,100,52405.716712077556,0.7792729798632074
+361255,california_housing,regression,7,ET ze srodka,200,51935.87671390323,0.7832130651381279
+361255,california_housing,regression,7,ET ze srodka,300,51840.890334084055,0.7840053103870667
+361255,california_housing,regression,7,ET ze srodka,400,51886.0932537589,0.7836284708981119
+361255,california_housing,regression,7,ET ze srodka,500,51859.872390673685,0.7838471042286846
+361255,california_housing,regression,7,ET ze srodka,700,51814.960085512204,0.7842213327287821
+361255,california_housing,regression,8,HDRF A_p,1,70795.19597603963,0.6232186465151117
+361255,california_housing,regression,8,HDRF A_p,2,62147.92903956729,0.7096410965379296
+361255,california_housing,regression,8,HDRF A_p,5,58901.94023787688,0.7391799182300507
+361255,california_housing,regression,8,HDRF A_p,10,54871.49952162865,0.7736526143656167
+361255,california_housing,regression,8,HDRF A_p,20,51979.00026899358,0.7968870238204984
+361255,california_housing,regression,8,HDRF A_p,50,50773.19265953748,0.806201339326346
+361255,california_housing,regression,8,HDRF A_p,100,50277.1795577718,0.8099693566514174
+361255,california_housing,regression,8,HDRF A_p,200,50185.35968347242,0.8106628186551006
+361255,california_housing,regression,8,HDRF A_p,300,50027.52496792196,0.8118518900203856
+361255,california_housing,regression,8,HDRF A_p,400,49987.303087473156,0.8121543086831655
+361255,california_housing,regression,8,HDRF A_p,500,50004.06795058084,0.8120282872657196
+361255,california_housing,regression,8,HDRF A_p,700,50056.72485263096,0.8116321907067023
+361255,california_housing,regression,8,HDRF A_p asymetryczny,1,75733.32749349704,0.5688226858653208
+361255,california_housing,regression,8,HDRF A_p asymetryczny,2,63945.7627446018,0.6925989339770028
+361255,california_housing,regression,8,HDRF A_p asymetryczny,5,58786.801332828065,0.7401986007157167
+361255,california_housing,regression,8,HDRF A_p asymetryczny,10,54279.16695398418,0.7785130346961512
+361255,california_housing,regression,8,HDRF A_p asymetryczny,20,51483.46320711148,0.80074128181281
+361255,california_housing,regression,8,HDRF A_p asymetryczny,50,50608.953039805274,0.8074530998022694
+361255,california_housing,regression,8,HDRF A_p asymetryczny,100,50036.34981079566,0.811785505606857
+361255,california_housing,regression,8,HDRF A_p asymetryczny,200,49886.83013161081,0.8129086780208464
+361255,california_housing,regression,8,HDRF A_p asymetryczny,300,49703.724682494394,0.8142795637198361
+361255,california_housing,regression,8,HDRF A_p asymetryczny,400,49720.35119428507,0.814155291363554
+361255,california_housing,regression,8,HDRF A_p asymetryczny,500,49744.9756532925,0.8139711631933726
+361255,california_housing,regression,8,HDRF A_p asymetryczny,700,49796.914950465085,0.813582490724607
+361255,california_housing,regression,8,RF ze srodka,1,72077.78957772852,0.6094427137527004
+361255,california_housing,regression,8,RF ze srodka,2,61954.36441895043,0.7114469712370417
+361255,california_housing,regression,8,RF ze srodka,5,53816.75601543386,0.7822707098941509
+361255,california_housing,regression,8,RF ze srodka,10,51704.918675690635,0.7990233772363607
+361255,california_housing,regression,8,RF ze srodka,20,50036.399420694484,0.8117851323859211
+361255,california_housing,regression,8,RF ze srodka,50,48989.45043442185,0.8195790520367434
+361255,california_housing,regression,8,RF ze srodka,100,48691.33939524973,0.8217681694030781
+361255,california_housing,regression,8,RF ze srodka,200,48556.99414023072,0.8227503386354715
+361255,california_housing,regression,8,RF ze srodka,300,48495.31468592731,0.8232003549094309
+361255,california_housing,regression,8,RF ze srodka,400,48499.435133136125,0.8231703097573414
+361255,california_housing,regression,8,RF ze srodka,500,48485.34915100283,0.8232730102584369
+361255,california_housing,regression,8,RF ze srodka,700,48556.77670408885,0.8227519260647145
+361255,california_housing,regression,8,ET ze srodka,1,81718.72897589658,0.4979753621249199
+361255,california_housing,regression,8,ET ze srodka,2,70702.52339040529,0.6242044322870981
+361255,california_housing,regression,8,ET ze srodka,5,60809.99872728631,0.7220083099118952
+361255,california_housing,regression,8,ET ze srodka,10,57951.35204319164,0.747530470420347
+361255,california_housing,regression,8,ET ze srodka,20,53654.80152791381,0.7835791937070508
+361255,california_housing,regression,8,ET ze srodka,50,53811.55188282236,0.7823128171260785
+361255,california_housing,regression,8,ET ze srodka,100,52843.96704885289,0.7900708963625609
+361255,california_housing,regression,8,ET ze srodka,200,52458.677272364235,0.7931209578021828
+361255,california_housing,regression,8,ET ze srodka,300,52593.02588483712,0.7920599511457209
+361255,california_housing,regression,8,ET ze srodka,400,52638.86134301706,0.7916973486730315
+361255,california_housing,regression,8,ET ze srodka,500,52624.42247562054,0.7918116080541634
+361255,california_housing,regression,8,ET ze srodka,700,52778.220341188215,0.790592945031157
+361255,california_housing,regression,9,HDRF A_p,1,79972.54048409169,0.5315143555306938
+361255,california_housing,regression,9,HDRF A_p,2,61609.436991076895,0.7219589097135723
+361255,california_housing,regression,9,HDRF A_p,5,53639.85252699889,0.7892392899513339
+361255,california_housing,regression,9,HDRF A_p,10,51307.684669350594,0.8071678974553991
+361255,california_housing,regression,9,HDRF A_p,20,49290.060517210186,0.8220355710222254
+361255,california_housing,regression,9,HDRF A_p,50,48517.170222011286,0.8275729381665005
+361255,california_housing,regression,9,HDRF A_p,100,48541.49159677073,0.8274000214733055
+361255,california_housing,regression,9,HDRF A_p,200,48427.32889847767,0.8282109280836015
+361255,california_housing,regression,9,HDRF A_p,300,48557.545766989395,0.8272858343083416
+361255,california_housing,regression,9,HDRF A_p,400,48559.8717026351,0.8272692876872338
+361255,california_housing,regression,9,HDRF A_p,500,48414.017213994994,0.8283053577239446
+361255,california_housing,regression,9,HDRF A_p,700,48245.00036388896,0.8295020621109925
+361255,california_housing,regression,9,HDRF A_p asymetryczny,1,79972.54048409169,0.5315143555306938
+361255,california_housing,regression,9,HDRF A_p asymetryczny,2,61609.436991076895,0.7219589097135723
+361255,california_housing,regression,9,HDRF A_p asymetryczny,5,54540.464941904975,0.7821025366649217
+361255,california_housing,regression,9,HDRF A_p asymetryczny,10,51806.49568444308,0.8034002615074436
+361255,california_housing,regression,9,HDRF A_p asymetryczny,20,49986.89623901088,0.8169680756092599
+361255,california_housing,regression,9,HDRF A_p asymetryczny,50,48447.94094007426,0.8280646603816506
+361255,california_housing,regression,9,HDRF A_p asymetryczny,100,48311.01743358556,0.8290351339235109
+361255,california_housing,regression,9,HDRF A_p asymetryczny,200,48308.655664318365,0.8290518493527517
+361255,california_housing,regression,9,HDRF A_p asymetryczny,300,48199.848055874856,0.8298210494841715
+361255,california_housing,regression,9,HDRF A_p asymetryczny,400,48239.76496962488,0.8295390638930206
+361255,california_housing,regression,9,HDRF A_p asymetryczny,500,48167.70206070596,0.830047969181785
+361255,california_housing,regression,9,HDRF A_p asymetryczny,700,48022.04322851386,0.831074282822474
+361255,california_housing,regression,9,RF ze srodka,1,69781.41677274261,0.6433074258063967
+361255,california_housing,regression,9,RF ze srodka,2,58683.40915853624,0.747741868596617
+361255,california_housing,regression,9,RF ze srodka,5,52526.212718235765,0.7978998299431789
+361255,california_housing,regression,9,RF ze srodka,10,50366.47857924045,0.8141777654275282
+361255,california_housing,regression,9,RF ze srodka,20,47864.16018038398,0.8321832179181532
+361255,california_housing,regression,9,RF ze srodka,50,46693.33728278495,0.8402928598623369
+361255,california_housing,regression,9,RF ze srodka,100,46312.9902730664,0.8428840960793691
+361255,california_housing,regression,9,RF ze srodka,200,46339.34328870031,0.8427052410386904
+361255,california_housing,regression,9,RF ze srodka,300,46421.71895866868,0.8421455102766989
+361255,california_housing,regression,9,RF ze srodka,400,46331.188063192865,0.8427606005350583
+361255,california_housing,regression,9,RF ze srodka,500,46277.4021357993,0.8431254674098834
+361255,california_housing,regression,9,RF ze srodka,700,46255.68182848573,0.8432726910342472
+361255,california_housing,regression,9,ET ze srodka,1,79181.70866472821,0.5407340573550341
+361255,california_housing,regression,9,ET ze srodka,2,65222.79483646585,0.6883886183193193
+361255,california_housing,regression,9,ET ze srodka,5,57778.14796398195,0.7554646012244524
+361255,california_housing,regression,9,ET ze srodka,10,54396.08485930131,0.7832546505348402
+361255,california_housing,regression,9,ET ze srodka,20,52693.49637159218,0.7966104969265165
+361255,california_housing,regression,9,ET ze srodka,50,51924.984768719805,0.8024999279822952
+361255,california_housing,regression,9,ET ze srodka,100,52074.9937863894,0.8013571414343452
+361255,california_housing,regression,9,ET ze srodka,200,51927.90056171984,0.8024777465411748
+361255,california_housing,regression,9,ET ze srodka,300,51981.9771147735,0.8020661418297207
+361255,california_housing,regression,9,ET ze srodka,400,51950.76652479503,0.8023037541050291
+361255,california_housing,regression,9,ET ze srodka,500,51953.77316518247,0.8022808701802074
+361255,california_housing,regression,9,ET ze srodka,700,51900.45776362695,0.8026864640489237

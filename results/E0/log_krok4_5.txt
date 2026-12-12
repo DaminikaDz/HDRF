@@ -1,0 +1,140 @@
+##### E0/krok4_criterion.py
+- RF domyslny: punkt odniesienia: HDRF bez losowania = RF ze scikit-learn
+- 4: kryterium losowane: jednostajnie gini/entropy albo squared_error/friedman_mse
+
+=== credit (classification, X=(16714, 10)) ===
+  4: kryterium losowane                             5s  log_loss 0.49191  liscie 2606
+
+=== Ailerons (regression, X=(13750, 33)) ===
+  4: kryterium losowane                            19s  rmse 0.00016187  liscie 4141
+
+=== eye_movements (classification, X=(7608, 19)) ===
+  4: kryterium losowane                             5s  log_loss 0.63233  liscie 1238
+
+=== heloc (classification, X=(10000, 22)) ===
+  4: kryterium losowane                             4s  log_loss 0.55505  liscie 1454
+
+=== default-of-credit-card-clients (classification, X=(13272, 20)) ===
+  4: kryterium losowane                             7s  log_loss 0.58485  liscie 2130
+
+=== MagicTelescope (classification, X=(13376, 10)) ===
+  4: kryterium losowane                             8s  log_loss 0.32557  liscie 1148
+
+=== Bike_Sharing_Demand (regression, X=(17379, 6)) ===
+  4: kryterium losowane                             8s  rmse 102.52  liscie 9519
+
+=== sulfur (regression, X=(10081, 6)) ===
+  4: kryterium losowane                            11s  rmse 0.018825  liscie 5697
+
+=== Mercedes_Benz_Greener_Manufacturing (regression, X=(4209, 359)) ===
+  4: kryterium losowane                            13s  rmse 9.0596  liscie 1986
+
+=== elevators (regression, X=(16599, 16)) ===
+  4: kryterium losowane                            16s  rmse 0.0026681  liscie 6072
+
+=== albert (classification, X=(50000, 31)) ===
+  4: kryterium losowane                            20s  log_loss 0.62101  liscie 7970
+
+=== yprop_4_1 (regression, X=(8885, 42)) ===
+  4: kryterium losowane                            22s  rmse 0.028301  liscie 4983
+
+=== house_16H (regression, X=(22784, 16)) ===
+  4: kryterium losowane                            57s  rmse 0.55892  liscie 11636
+
+=== MiniBooNE (classification, X=(50000, 50)) ===
+  4: kryterium losowane                            72s  log_loss 0.20028  liscie 2221
+
+=== jannis (classification, X=(50000, 54)) ===
+  4: kryterium losowane                            76s  log_loss 0.46909  liscie 4590
+
+=== Allstate_Claims_Severity (regression, X=(50000, 124)) ===
+  4: kryterium losowane                           184s  rmse 0.57065  liscie 28448
+
+Gotowe w 9.6 min. Analiza: python wyniki.py e0
+##### E0/krok5_max_samples.py
+- RF domyslny: punkt odniesienia: HDRF bez losowania = RF ze scikit-learn
+- 5: BR jednostajnie [0,7; 1]: BR ~ U[0,7; 1] (A_p)
+- 5: BR trojkatny, moda 1: gestosc rosnie liniowo do 1 na [0,7; 1]
+- 5: BR = 0,85 stale: srodek zakresu, bez losowania
+
+=== credit (classification, X=(16714, 10)) ===
+  5: BR jednostajnie [0,7; 1]                       5s  log_loss 0.49001  liscie 2400
+  5: BR trojkatny, moda 1                           5s  log_loss 0.49713  liscie 2500
+  5: BR = 0,85 stale                                5s  log_loss 0.50223  liscie 2390
+
+=== Ailerons (regression, X=(13750, 33)) ===
+  5: BR jednostajnie [0,7; 1]                      20s  rmse 0.0001615  liscie 3751
+  5: BR trojkatny, moda 1                          20s  rmse 0.00016182  liscie 3916
+  5: BR = 0,85 stale                               20s  rmse 0.00016166  liscie 3743
+
+=== eye_movements (classification, X=(7608, 19)) ===
+  5: BR jednostajnie [0,7; 1]                       4s  log_loss 0.63584  liscie 1150
+  5: BR trojkatny, moda 1                           5s  log_loss 0.63597  liscie 1205
+  5: BR = 0,85 stale                                4s  log_loss 0.63763  liscie 1152
+
+=== heloc (classification, X=(10000, 22)) ===
+  5: BR jednostajnie [0,7; 1]                       4s  log_loss 0.55754  liscie 1346
+  5: BR trojkatny, moda 1                           4s  log_loss 0.55754  liscie 1412
+  5: BR = 0,85 stale                                4s  log_loss 0.55538  liscie 1346
+
+=== default-of-credit-card-clients (classification, X=(13272, 20)) ===
+  5: BR jednostajnie [0,7; 1]                       6s  log_loss 0.59142  liscie 1969
+  5: BR trojkatny, moda 1                           6s  log_loss 0.58521  liscie 2060
+  5: BR = 0,85 stale                                6s  log_loss 0.58174  liscie 1972
+
+=== MagicTelescope (classification, X=(13376, 10)) ===
+  5: BR jednostajnie [0,7; 1]                       7s  log_loss 0.32753  liscie 1079
+  5: BR trojkatny, moda 1                           7s  log_loss 0.33112  liscie 1127
+  5: BR = 0,85 stale                                7s  log_loss 0.32828  liscie 1081
+
+=== Bike_Sharing_Demand (regression, X=(17379, 6)) ===
+  5: BR jednostajnie [0,7; 1]                       7s  rmse 101.82  liscie 8638
+  5: BR trojkatny, moda 1                           7s  rmse 102  liscie 9014
+  5: BR = 0,85 stale                                7s  rmse 101.83  liscie 8630
+
+=== sulfur (regression, X=(10081, 6)) ===
+  5: BR jednostajnie [0,7; 1]                      10s  rmse 0.019161  liscie 5158
+  5: BR trojkatny, moda 1                          10s  rmse 0.018994  liscie 5389
+  5: BR = 0,85 stale                               10s  rmse 0.019366  liscie 5162
+
+=== Mercedes_Benz_Greener_Manufacturing (regression, X=(4209, 359)) ===
+  5: BR jednostajnie [0,7; 1]                      12s  rmse 8.9946  liscie 1810
+  5: BR trojkatny, moda 1                          12s  rmse 9.0292  liscie 1885
+  5: BR = 0,85 stale                               12s  rmse 8.9887  liscie 1817
+
+=== elevators (regression, X=(16599, 16)) ===
+  5: BR jednostajnie [0,7; 1]                      15s  rmse 0.00268  liscie 5500
+  5: BR trojkatny, moda 1                          16s  rmse 0.0026703  liscie 5743
+  5: BR = 0,85 stale                               15s  rmse 0.0026703  liscie 5500
+
+=== albert (classification, X=(50000, 31)) ===
+  5: BR jednostajnie [0,7; 1]                      16s  log_loss 0.62179  liscie 7463
+  5: BR trojkatny, moda 1                          17s  log_loss 0.62213  liscie 7819
+  5: BR = 0,85 stale                               16s  log_loss 0.62187  liscie 7465
+
+=== yprop_4_1 (regression, X=(8885, 42)) ===
+  5: BR jednostajnie [0,7; 1]                      19s  rmse 0.028262  liscie 4503
+  5: BR trojkatny, moda 1                          20s  rmse 0.028245  liscie 4708
+  5: BR = 0,85 stale                               19s  rmse 0.028289  liscie 4516
+
+=== house_16H (regression, X=(22784, 16)) ===
+  5: BR jednostajnie [0,7; 1]                      49s  rmse 0.55909  liscie 10531
+  5: BR trojkatny, moda 1                          51s  rmse 0.55963  liscie 10995
+  5: BR = 0,85 stale                               50s  rmse 0.55749  liscie 10529
+
+=== MiniBooNE (classification, X=(50000, 50)) ===
+  5: BR jednostajnie [0,7; 1]                      58s  log_loss 0.20613  liscie 2174
+  5: BR trojkatny, moda 1                          62s  log_loss 0.20582  liscie 2264
+  5: BR = 0,85 stale                               57s  log_loss 0.20809  liscie 2181
+
+=== jannis (classification, X=(50000, 54)) ===
+  5: BR jednostajnie [0,7; 1]                      56s  log_loss 0.47414  liscie 4468
+  5: BR trojkatny, moda 1                          59s  log_loss 0.47345  liscie 4679
+  5: BR = 0,85 stale                               57s  log_loss 0.47467  liscie 4473
+
+=== Allstate_Claims_Severity (regression, X=(50000, 124)) ===
+  5: BR jednostajnie [0,7; 1]                     166s  rmse 0.56979  liscie 25813
+  5: BR trojkatny, moda 1                         247s  rmse 0.57014  liscie 26946
+  5: BR = 0,85 stale                              166s  rmse 0.56958  liscie 25770
+
+Gotowe w 25.1 min. Analiza: python wyniki.py e0

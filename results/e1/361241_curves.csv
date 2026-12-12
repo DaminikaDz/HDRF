@@ -1,0 +1,481 @@
+task_id,dataset,task_type,fold,model,k,rmse,r2
+361241,physiochemical_protein,regression,0,HDRF A_p,1,5.4198933627614325,0.2117693169209598
+361241,physiochemical_protein,regression,0,HDRF A_p,2,4.583244287357519,0.4363391588465377
+361241,physiochemical_protein,regression,0,HDRF A_p,5,3.879432848789453,0.5961609324399515
+361241,physiochemical_protein,regression,0,HDRF A_p,10,3.6817599511226247,0.6362669272716241
+361241,physiochemical_protein,regression,0,HDRF A_p,20,3.579410203023144,0.6562087680695454
+361241,physiochemical_protein,regression,0,HDRF A_p,50,3.522319343220083,0.6670881084725777
+361241,physiochemical_protein,regression,0,HDRF A_p,100,3.5047449748938697,0.6704019024597956
+361241,physiochemical_protein,regression,0,HDRF A_p,200,3.5029362352251896,0.6707420146931788
+361241,physiochemical_protein,regression,0,HDRF A_p,300,3.4985597471493133,0.6715642354689488
+361241,physiochemical_protein,regression,0,HDRF A_p,400,3.500420990445419,0.6712146850736687
+361241,physiochemical_protein,regression,0,HDRF A_p,500,3.501960554177159,0.6709254071475321
+361241,physiochemical_protein,regression,0,HDRF A_p,700,3.504234419786794,0.6704979241311044
+361241,physiochemical_protein,regression,0,RF ze srodka,1,5.306726980670106,0.2443418995258274
+361241,physiochemical_protein,regression,0,RF ze srodka,2,4.523329627391623,0.4509797957049705
+361241,physiochemical_protein,regression,0,RF ze srodka,5,3.939991406337034,0.5834545432912213
+361241,physiochemical_protein,regression,0,RF ze srodka,10,3.670673776236814,0.6384541081317906
+361241,physiochemical_protein,regression,0,RF ze srodka,20,3.5735726004111594,0.6573292208568684
+361241,physiochemical_protein,regression,0,RF ze srodka,50,3.5173961155007225,0.6680180954827946
+361241,physiochemical_protein,regression,0,RF ze srodka,100,3.50433600030881,0.6704788206842512
+361241,physiochemical_protein,regression,0,RF ze srodka,200,3.5038946326475595,0.6705618211917497
+361241,physiochemical_protein,regression,0,RF ze srodka,300,3.498462868581414,0.67158242463722
+361241,physiochemical_protein,regression,0,RF ze srodka,400,3.4992497278420926,0.6714346754791283
+361241,physiochemical_protein,regression,0,RF ze srodka,500,3.499705289703013,0.671349119096625
+361241,physiochemical_protein,regression,0,RF ze srodka,700,3.49785511285425,0.6716965206460637
+361241,physiochemical_protein,regression,0,RF domyslny,1,5.330502175044249,0.2375557340676639
+361241,physiochemical_protein,regression,0,RF domyslny,2,4.481369727482046,0.4611183379177502
+361241,physiochemical_protein,regression,0,RF domyslny,5,3.867433816478806,0.5986552064232288
+361241,physiochemical_protein,regression,0,RF domyslny,10,3.656843896447525,0.6411733455801113
+361241,physiochemical_protein,regression,0,RF domyslny,20,3.5737800847324226,0.6572894282537773
+361241,physiochemical_protein,regression,0,RF domyslny,50,3.509052854521796,0.6695911492891955
+361241,physiochemical_protein,regression,0,RF domyslny,100,3.490003119449419,0.6731688191287508
+361241,physiochemical_protein,regression,0,RF domyslny,200,3.4863174741949345,0.6738587599078814
+361241,physiochemical_protein,regression,0,RF domyslny,300,3.478007909195415,0.6754116087978171
+361241,physiochemical_protein,regression,0,RF domyslny,400,3.476134639236048,0.675761164032504
+361241,physiochemical_protein,regression,0,RF domyslny,500,3.475223800896696,0.6759310599091392
+361241,physiochemical_protein,regression,0,RF domyslny,700,3.4723005565188565,0.6764760229554294
+361241,physiochemical_protein,regression,1,HDRF A_p,1,5.377583443629603,0.2358050416550506
+361241,physiochemical_protein,regression,1,HDRF A_p,2,4.353599246553285,0.4991280041049466
+361241,physiochemical_protein,regression,1,HDRF A_p,5,3.875549188352418,0.603086053861155
+361241,physiochemical_protein,regression,1,HDRF A_p,10,3.693515602002986,0.6394962987837738
+361241,physiochemical_protein,regression,1,HDRF A_p,20,3.5982140035553463,0.6578600158401007
+361241,physiochemical_protein,regression,1,HDRF A_p,50,3.544049056370427,0.6680831490070183
+361241,physiochemical_protein,regression,1,HDRF A_p,100,3.522932076705215,0.6720267737763526
+361241,physiochemical_protein,regression,1,HDRF A_p,200,3.4992500462679184,0.676421389203253
+361241,physiochemical_protein,regression,1,HDRF A_p,300,3.5024771115253794,0.6758242950987815
+361241,physiochemical_protein,regression,1,HDRF A_p,400,3.49726688511064,0.6767880544504795
+361241,physiochemical_protein,regression,1,HDRF A_p,500,3.491700794299424,0.6778160545857113
+361241,physiochemical_protein,regression,1,HDRF A_p,700,3.488798404980121,0.6783514467378151
+361241,physiochemical_protein,regression,1,RF ze srodka,1,5.248835639106533,0.2719590641244939
+361241,physiochemical_protein,regression,1,RF ze srodka,2,4.387260612725725,0.4913527292969022
+361241,physiochemical_protein,regression,1,RF ze srodka,5,3.838697507892501,0.6105984879041146
+361241,physiochemical_protein,regression,1,RF ze srodka,10,3.63650973645888,0.6505384800501165
+361241,physiochemical_protein,regression,1,RF ze srodka,20,3.575344137358699,0.6621954051099506
+361241,physiochemical_protein,regression,1,RF ze srodka,50,3.510398972442667,0.674356203239425
+361241,physiochemical_protein,regression,1,RF ze srodka,100,3.4924085841438197,0.6776854238985746
+361241,physiochemical_protein,regression,1,RF ze srodka,200,3.4800835637225958,0.6799563632371917
+361241,physiochemical_protein,regression,1,RF ze srodka,300,3.4740437855550543,0.6810662878435676
+361241,physiochemical_protein,regression,1,RF ze srodka,400,3.4713598504772407,0.6815588934480327
+361241,physiochemical_protein,regression,1,RF ze srodka,500,3.471812420720358,0.6814758560392525
+361241,physiochemical_protein,regression,1,RF ze srodka,700,3.472877415923179,0.6812804084321256
+361241,physiochemical_protein,regression,1,RF domyslny,1,5.2109128290484845,0.2824412439003873
+361241,physiochemical_protein,regression,1,RF domyslny,2,4.437706177448845,0.4795884339242341
+361241,physiochemical_protein,regression,1,RF domyslny,5,3.826187163214692,0.6131324770603876
+361241,physiochemical_protein,regression,1,RF domyslny,10,3.669623914290793,0.6441450864596887
+361241,physiochemical_protein,regression,1,RF domyslny,20,3.5792948895328074,0.6614484450733815
+361241,physiochemical_protein,regression,1,RF domyslny,50,3.4890540900671665,0.6783042994152138
+361241,physiochemical_protein,regression,1,RF domyslny,100,3.474689622360076,0.680947695051705
+361241,physiochemical_protein,regression,1,RF domyslny,200,3.4649806282607494,0.6827281989300724
+361241,physiochemical_protein,regression,1,RF domyslny,300,3.464665138128063,0.682785972162553
+361241,physiochemical_protein,regression,1,RF domyslny,400,3.4605449977060894,0.6835399782045076
+361241,physiochemical_protein,regression,1,RF domyslny,500,3.460611195018033,0.6835278708612071
+361241,physiochemical_protein,regression,1,RF domyslny,700,3.4610424532208204,0.6834489890117106
+361241,physiochemical_protein,regression,2,HDRF A_p,1,5.3308258394250325,0.2363026002446298
+361241,physiochemical_protein,regression,2,HDRF A_p,2,4.348901797129472,0.4917334539756111
+361241,physiochemical_protein,regression,2,HDRF A_p,5,3.815725070755924,0.6087210587505023
+361241,physiochemical_protein,regression,2,HDRF A_p,10,3.6224524058789487,0.6473550248992372
+361241,physiochemical_protein,regression,2,HDRF A_p,20,3.5404397142290573,0.6631421045299624
+361241,physiochemical_protein,regression,2,HDRF A_p,50,3.489931905352637,0.6726847575794086
+361241,physiochemical_protein,regression,2,HDRF A_p,100,3.477598134530275,0.674994199516147
+361241,physiochemical_protein,regression,2,HDRF A_p,200,3.471173979439489,0.676193854630487
+361241,physiochemical_protein,regression,2,HDRF A_p,300,3.470961824976876,0.6762334347954844
+361241,physiochemical_protein,regression,2,HDRF A_p,400,3.4726410289729017,0.6759200913203414
+361241,physiochemical_protein,regression,2,HDRF A_p,500,3.470300532438424,0.6763567919678347
+361241,physiochemical_protein,regression,2,HDRF A_p,700,3.465344286758566,0.677280579282197
+361241,physiochemical_protein,regression,2,RF ze srodka,1,5.339218253081956,0.2338961027187124
+361241,physiochemical_protein,regression,2,RF ze srodka,2,4.507379812678519,0.4540150970710713
+361241,physiochemical_protein,regression,2,RF ze srodka,5,3.887931007384175,0.5937724038721708
+361241,physiochemical_protein,regression,2,RF ze srodka,10,3.6824608386530913,0.6355746348380162
+361241,physiochemical_protein,regression,2,RF ze srodka,20,3.556673150754593,0.6600459366374113
+361241,physiochemical_protein,regression,2,RF ze srodka,50,3.480217460332224,0.6745044266073674
+361241,physiochemical_protein,regression,2,RF ze srodka,100,3.457586640680435,0.6787238649012599
+361241,physiochemical_protein,regression,2,RF ze srodka,200,3.444087841066466,0.6812275629213962
+361241,physiochemical_protein,regression,2,RF ze srodka,300,3.442254246297916,0.6815668945002534
+361241,physiochemical_protein,regression,2,RF ze srodka,400,3.4411452084113634,0.6817720492987034
+361241,physiochemical_protein,regression,2,RF ze srodka,500,3.4413331144437294,0.6817372942502478
+361241,physiochemical_protein,regression,2,RF ze srodka,700,3.439136952837434,0.6821433771749457
+361241,physiochemical_protein,regression,2,RF domyslny,1,5.124936875518296,0.2941549642959153
+361241,physiochemical_protein,regression,2,RF domyslny,2,4.374755198506834,0.4856723938308405
+361241,physiochemical_protein,regression,2,RF domyslny,5,3.805006932463366,0.6109161287240239
+361241,physiochemical_protein,regression,2,RF domyslny,10,3.5863932168262966,0.654340790419965
+361241,physiochemical_protein,regression,2,RF domyslny,20,3.5146636433573084,0.6680292179850397
+361241,physiochemical_protein,regression,2,RF domyslny,50,3.4443050115816463,0.6811873606035687
+361241,physiochemical_protein,regression,2,RF domyslny,100,3.4359291430711663,0.6827360538102205
+361241,physiochemical_protein,regression,2,RF domyslny,200,3.426289660911311,0.6845137215415731
+361241,physiochemical_protein,regression,2,RF domyslny,300,3.424993283922328,0.6847524122649352
+361241,physiochemical_protein,regression,2,RF domyslny,400,3.4240617864344207,0.6849238650996143
+361241,physiochemical_protein,regression,2,RF domyslny,500,3.4182497982548137,0.6859925751488416
+361241,physiochemical_protein,regression,2,RF domyslny,700,3.417768054217221,0.6860810768991877
+361241,physiochemical_protein,regression,3,HDRF A_p,1,5.267812828669493,0.2438047606259823
+361241,physiochemical_protein,regression,3,HDRF A_p,2,4.467731228065223,0.4560645736351211
+361241,physiochemical_protein,regression,3,HDRF A_p,5,3.845769527348497,0.5969677718364632
+361241,physiochemical_protein,regression,3,HDRF A_p,10,3.6197040157811657,0.6429579339159716
+361241,physiochemical_protein,regression,3,HDRF A_p,20,3.544132575529225,0.6577108080718778
+361241,physiochemical_protein,regression,3,HDRF A_p,50,3.479962273142066,0.669993617704759
+361241,physiochemical_protein,regression,3,HDRF A_p,100,3.456944537294269,0.6743447444063595
+361241,physiochemical_protein,regression,3,HDRF A_p,200,3.4339494001527022,0.6786627662722409
+361241,physiochemical_protein,regression,3,HDRF A_p,300,3.4267823100427828,0.6800027100275011
+361241,physiochemical_protein,regression,3,HDRF A_p,400,3.4253655020427374,0.6802672619921166
+361241,physiochemical_protein,regression,3,HDRF A_p,500,3.4285479720890417,0.6796728655380351
+361241,physiochemical_protein,regression,3,HDRF A_p,700,3.4280236530284776,0.6797708316631834
+361241,physiochemical_protein,regression,3,RF ze srodka,1,5.276055103661873,0.241436550000481
+361241,physiochemical_protein,regression,3,RF ze srodka,2,4.471760314863849,0.4550830681994497
+361241,physiochemical_protein,regression,3,RF ze srodka,5,3.8884683933734734,0.5879685048417511
+361241,physiochemical_protein,regression,3,RF ze srodka,10,3.611779647142927,0.6445195179056176
+361241,physiochemical_protein,regression,3,RF ze srodka,20,3.5107166233323355,0.6641349458054199
+361241,physiochemical_protein,regression,3,RF ze srodka,50,3.4431089979819545,0.6769462323692534
+361241,physiochemical_protein,regression,3,RF ze srodka,100,3.4252367236395447,0.6802913025784032
+361241,physiochemical_protein,regression,3,RF ze srodka,200,3.405820321679503,0.6839056503177477
+361241,physiochemical_protein,regression,3,RF ze srodka,300,3.401983015181936,0.684617530262699
+361241,physiochemical_protein,regression,3,RF ze srodka,400,3.3963489604358,0.68566128076781
+361241,physiochemical_protein,regression,3,RF ze srodka,500,3.3942937696529683,0.6860415894964416
+361241,physiochemical_protein,regression,3,RF ze srodka,700,3.393534394040871,0.6861820521124509
+361241,physiochemical_protein,regression,3,RF domyslny,1,5.114069485377191,0.2873003970982585
+361241,physiochemical_protein,regression,3,RF domyslny,2,4.33721226449889,0.4873810908652809
+361241,physiochemical_protein,regression,3,RF domyslny,5,3.765151609424548,0.6136879949097329
+361241,physiochemical_protein,regression,3,RF domyslny,10,3.567167583908282,0.6532469471774136
+361241,physiochemical_protein,regression,3,RF domyslny,20,3.4671709247588964,0.6724151776307652
+361241,physiochemical_protein,regression,3,RF domyslny,50,3.40052063211787,0.6848886138348848
+361241,physiochemical_protein,regression,3,RF domyslny,100,3.3851873183114143,0.6877239493365563
+361241,physiochemical_protein,regression,3,RF domyslny,200,3.386621186878963,0.6874593508957048
+361241,physiochemical_protein,regression,3,RF domyslny,300,3.385282909146064,0.6877063130009688
+361241,physiochemical_protein,regression,3,RF domyslny,400,3.3825239604985686,0.6882151337836393
+361241,physiochemical_protein,regression,3,RF domyslny,500,3.3768919086304185,0.6892525405600392
+361241,physiochemical_protein,regression,3,RF domyslny,700,3.3769379362359824,0.6892440694218707
+361241,physiochemical_protein,regression,4,HDRF A_p,1,5.3438298405243465,0.2312457528048727
+361241,physiochemical_protein,regression,4,HDRF A_p,2,4.440253656646219,0.4692404126112272
+361241,physiochemical_protein,regression,4,HDRF A_p,5,3.865676756018649,0.5977154453978805
+361241,physiochemical_protein,regression,4,HDRF A_p,10,3.692211957724444,0.6330088971358758
+361241,physiochemical_protein,regression,4,HDRF A_p,20,3.5793977986886465,0.6550928321564755
+361241,physiochemical_protein,regression,4,HDRF A_p,50,3.500496306366823,0.6701309770844411
+361241,physiochemical_protein,regression,4,HDRF A_p,100,3.4777912585820547,0.6743963162347326
+361241,physiochemical_protein,regression,4,HDRF A_p,200,3.456846033431645,0.6783064450994258
+361241,physiochemical_protein,regression,4,HDRF A_p,300,3.4608583804572244,0.677559234927169
+361241,physiochemical_protein,regression,4,HDRF A_p,400,3.459546369293029,0.6778036631289258
+361241,physiochemical_protein,regression,4,HDRF A_p,500,3.459749052339591,0.6777659092495794
+361241,physiochemical_protein,regression,4,HDRF A_p,700,3.45760394662914,0.6781653670665917
+361241,physiochemical_protein,regression,4,RF ze srodka,1,5.318873577350687,0.2384093172607286
+361241,physiochemical_protein,regression,4,RF ze srodka,2,4.429457357328787,0.4718183162129571
+361241,physiochemical_protein,regression,4,RF ze srodka,5,3.85684457725008,0.5995516000366101
+361241,physiochemical_protein,regression,4,RF ze srodka,10,3.641902069587827,0.6429419625646922
+361241,physiochemical_protein,regression,4,RF ze srodka,20,3.5292737921763515,0.6646849943877878
+361241,physiochemical_protein,regression,4,RF ze srodka,50,3.471099111032641,0.6756481978293347
+361241,physiochemical_protein,regression,4,RF ze srodka,100,3.451415564904793,0.6793163683308492
+361241,physiochemical_protein,regression,4,RF ze srodka,200,3.440276910959556,0.6813828943990738
+361241,physiochemical_protein,regression,4,RF ze srodka,300,3.439877257781928,0.6814569168953639
+361241,physiochemical_protein,regression,4,RF ze srodka,400,3.441678257590351,0.68112327347017
+361241,physiochemical_protein,regression,4,RF ze srodka,500,3.4417526317468194,0.6811094915637685
+361241,physiochemical_protein,regression,4,RF ze srodka,700,3.4414062016559632,0.6811736842700895
+361241,physiochemical_protein,regression,4,RF domyslny,1,5.289278624148563,0.2468609318935501
+361241,physiochemical_protein,regression,4,RF domyslny,2,4.429130181635781,0.4718963401388547
+361241,physiochemical_protein,regression,4,RF domyslny,5,3.88291303263679,0.594120035482395
+361241,physiochemical_protein,regression,4,RF domyslny,10,3.675203451398482,0.6363822643568331
+361241,physiochemical_protein,regression,4,RF domyslny,20,3.554165068606745,0.6599384930868522
+361241,physiochemical_protein,regression,4,RF domyslny,50,3.490800816535083,0.6719557540974057
+361241,physiochemical_protein,regression,4,RF domyslny,100,3.441418063633693,0.6811714863794871
+361241,physiochemical_protein,regression,4,RF domyslny,200,3.4351765245400303,0.6823269263915656
+361241,physiochemical_protein,regression,4,RF domyslny,300,3.427346657246669,0.6837734333011098
+361241,physiochemical_protein,regression,4,RF domyslny,400,3.426045252605185,0.6840135377490786
+361241,physiochemical_protein,regression,4,RF domyslny,500,3.4269787702923766,0.6838413163584511
+361241,physiochemical_protein,regression,4,RF domyslny,700,3.42482911155076,0.6842378289516268
+361241,physiochemical_protein,regression,5,HDRF A_p,1,5.540379648445629,0.2035428816922737
+361241,physiochemical_protein,regression,5,HDRF A_p,2,4.603912331385176,0.4500319784462832
+361241,physiochemical_protein,regression,5,HDRF A_p,5,4.038786262521026,0.5767615762619899
+361241,physiochemical_protein,regression,5,HDRF A_p,10,3.840692705725015,0.6172612195476148
+361241,physiochemical_protein,regression,5,HDRF A_p,20,3.688682342634267,0.6469584175336411
+361241,physiochemical_protein,regression,5,HDRF A_p,50,3.5965461399390835,0.6643747550975221
+361241,physiochemical_protein,regression,5,HDRF A_p,100,3.581144362771973,0.6672431497960091
+361241,physiochemical_protein,regression,5,HDRF A_p,200,3.568740725157304,0.6695442285301164
+361241,physiochemical_protein,regression,5,HDRF A_p,300,3.564013296049109,0.6704191430413347
+361241,physiochemical_protein,regression,5,HDRF A_p,400,3.5644575549507413,0.6703369725537286
+361241,physiochemical_protein,regression,5,HDRF A_p,500,3.560420222509312,0.6710833444491401
+361241,physiochemical_protein,regression,5,HDRF A_p,700,3.561011119259145,0.6709741596347174
+361241,physiochemical_protein,regression,5,RF ze srodka,1,5.445535958090345,0.2305779860261546
+361241,physiochemical_protein,regression,5,RF ze srodka,2,4.5111095888089725,0.4719803283879502
+361241,physiochemical_protein,regression,5,RF ze srodka,5,4.022540794654525,0.5801595663860624
+361241,physiochemical_protein,regression,5,RF ze srodka,10,3.796785063921611,0.6259623047079228
+361241,physiochemical_protein,regression,5,RF ze srodka,20,3.669448193457297,0.6506305963051635
+361241,physiochemical_protein,regression,5,RF ze srodka,50,3.603351052395747,0.6631035015286131
+361241,physiochemical_protein,regression,5,RF ze srodka,100,3.5754030348693533,0.6683092530054037
+361241,physiochemical_protein,regression,5,RF ze srodka,200,3.5669966523954084,0.6698671424785587
+361241,physiochemical_protein,regression,5,RF ze srodka,300,3.5631185908761727,0.6705845973538062
+361241,physiochemical_protein,regression,5,RF ze srodka,400,3.563443332112247,0.6705245490353863
+361241,physiochemical_protein,regression,5,RF ze srodka,500,3.566203141485328,0.670014008266
+361241,physiochemical_protein,regression,5,RF ze srodka,700,3.5622726676891108,0.6707409924002756
+361241,physiochemical_protein,regression,5,RF domyslny,1,5.247556274221612,0.2855076935694496
+361241,physiochemical_protein,regression,5,RF domyslny,2,4.58130784626053,0.4554192335094772
+361241,physiochemical_protein,regression,5,RF domyslny,5,4.001424896512652,0.5845558122118969
+361241,physiochemical_protein,regression,5,RF domyslny,10,3.79102096415035,0.6270971353586219
+361241,physiochemical_protein,regression,5,RF domyslny,20,3.653730786223237,0.653617105813501
+361241,physiochemical_protein,regression,5,RF domyslny,50,3.607247612220607,0.6623744872748656
+361241,physiochemical_protein,regression,5,RF domyslny,100,3.575177762413047,0.6683510488167544
+361241,physiochemical_protein,regression,5,RF domyslny,200,3.5621375995528237,0.6707659604819174
+361241,physiochemical_protein,regression,5,RF domyslny,300,3.5553301007363505,0.6720231374817779
+361241,physiochemical_protein,regression,5,RF domyslny,400,3.5517567639510057,0.672682082108944
+361241,physiochemical_protein,regression,5,RF domyslny,500,3.5497002124404182,0.6730610220642392
+361241,physiochemical_protein,regression,5,RF domyslny,700,3.5481864090223723,0.6733398150781398
+361241,physiochemical_protein,regression,6,HDRF A_p,1,5.108934302451525,0.2893242641990552
+361241,physiochemical_protein,regression,6,HDRF A_p,2,4.479111270455253,0.453746095044923
+361241,physiochemical_protein,regression,6,HDRF A_p,5,3.832160641277921,0.6001489286026976
+361241,physiochemical_protein,regression,6,HDRF A_p,10,3.7071306478815633,0.6258147745511424
+361241,physiochemical_protein,regression,6,HDRF A_p,20,3.57849381942686,0.651332558608672
+361241,physiochemical_protein,regression,6,HDRF A_p,50,3.5415141789512945,0.6585014832953344
+361241,physiochemical_protein,regression,6,HDRF A_p,100,3.5024232788732523,0.6659987336501445
+361241,physiochemical_protein,regression,6,HDRF A_p,200,3.497353891361153,0.6669648969965234
+361241,physiochemical_protein,regression,6,HDRF A_p,300,3.4961701579055684,0.6671903005958257
+361241,physiochemical_protein,regression,6,HDRF A_p,400,3.488539290867133,0.6686415200218973
+361241,physiochemical_protein,regression,6,HDRF A_p,500,3.486447147540331,0.6690388448031019
+361241,physiochemical_protein,regression,6,HDRF A_p,700,3.4807298970237524,0.6701234081441502
+361241,physiochemical_protein,regression,6,RF ze srodka,1,5.311968811594182,0.2317158301767581
+361241,physiochemical_protein,regression,6,RF ze srodka,2,4.460248154318742,0.4583373423855366
+361241,physiochemical_protein,regression,6,RF ze srodka,5,3.887487061318283,0.5885199679088102
+361241,physiochemical_protein,regression,6,RF ze srodka,10,3.6595639960978894,0.6353556033457188
+361241,physiochemical_protein,regression,6,RF ze srodka,20,3.5668682162862138,0.6535943397757892
+361241,physiochemical_protein,regression,6,RF ze srodka,50,3.4945998088801207,0.6674892048202603
+361241,physiochemical_protein,regression,6,RF ze srodka,100,3.472937913128655,0.6715986826514971
+361241,physiochemical_protein,regression,6,RF ze srodka,200,3.455266992401489,0.6749321081578783
+361241,physiochemical_protein,regression,6,RF ze srodka,300,3.4516391861844475,0.6756143502167884
+361241,physiochemical_protein,regression,6,RF ze srodka,400,3.456515023345436,0.6746972388660992
+361241,physiochemical_protein,regression,6,RF ze srodka,500,3.4553569172124936,0.674915187874042
+361241,physiochemical_protein,regression,6,RF ze srodka,700,3.4523952313706268,0.6754722281376888
+361241,physiochemical_protein,regression,6,RF domyslny,1,5.081282550165626,0.2969964115561959
+361241,physiochemical_protein,regression,6,RF domyslny,2,4.427772535838359,0.4661964518805915
+361241,physiochemical_protein,regression,6,RF domyslny,5,3.882770682410501,0.5895177942515493
+361241,physiochemical_protein,regression,6,RF domyslny,10,3.647500548997802,0.6377556805914885
+361241,physiochemical_protein,regression,6,RF domyslny,20,3.5524740040705933,0.6563845609023317
+361241,physiochemical_protein,regression,6,RF domyslny,50,3.485870752554824,0.6691482677045112
+361241,physiochemical_protein,regression,6,RF domyslny,100,3.4599315726533524,0.6740538381014276
+361241,physiochemical_protein,regression,6,RF domyslny,200,3.4489130225910705,0.6761265585167595
+361241,physiochemical_protein,regression,6,RF domyslny,300,3.4411981065859467,0.6775738909043001
+361241,physiochemical_protein,regression,6,RF domyslny,400,3.4411192245114126,0.6775886725867699
+361241,physiochemical_protein,regression,6,RF domyslny,500,3.4398899773933413,0.6778189769623596
+361241,physiochemical_protein,regression,6,RF domyslny,700,3.4383187988908417,0.6781132237526213
+361241,physiochemical_protein,regression,7,HDRF A_p,1,5.431511321225723,0.2180551532531697
+361241,physiochemical_protein,regression,7,HDRF A_p,2,4.430942176374297,0.4796124368198973
+361241,physiochemical_protein,regression,7,HDRF A_p,5,3.8675931631726255,0.6035245402776799
+361241,physiochemical_protein,regression,7,HDRF A_p,10,3.6623054665858663,0.6444965054660261
+361241,physiochemical_protein,regression,7,HDRF A_p,20,3.6023058033023685,0.6560495364191409
+361241,physiochemical_protein,regression,7,HDRF A_p,50,3.515097477197814,0.6725013685118246
+361241,physiochemical_protein,regression,7,HDRF A_p,100,3.5018573159965976,0.6749638710964183
+361241,physiochemical_protein,regression,7,HDRF A_p,200,3.49125414905077,0.676929225126736
+361241,physiochemical_protein,regression,7,HDRF A_p,300,3.491333072533164,0.6769146182503947
+361241,physiochemical_protein,regression,7,HDRF A_p,400,3.4906165579761037,0.677047216097623
+361241,physiochemical_protein,regression,7,HDRF A_p,500,3.488196312681872,0.677494904332492
+361241,physiochemical_protein,regression,7,HDRF A_p,700,3.4856792506720056,0.6779601719774311
+361241,physiochemical_protein,regression,7,RF ze srodka,1,5.272710853067744,0.2631100124427646
+361241,physiochemical_protein,regression,7,RF ze srodka,2,4.478134452866604,0.4684685070689021
+361241,physiochemical_protein,regression,7,RF ze srodka,5,3.9773995217850033,0.5806919714027954
+361241,physiochemical_protein,regression,7,RF ze srodka,10,3.742653037429092,0.628726562449339
+361241,physiochemical_protein,regression,7,RF ze srodka,20,3.611628616809457,0.6542669363036647
+361241,physiochemical_protein,regression,7,RF ze srodka,50,3.508319661156886,0.6737631175548193
+361241,physiochemical_protein,regression,7,RF ze srodka,100,3.4966535784838726,0.6759291565650556
+361241,physiochemical_protein,regression,7,RF ze srodka,200,3.48596869694084,0.6779066862203742
+361241,physiochemical_protein,regression,7,RF ze srodka,300,3.4799147969109656,0.6790244401237936
+361241,physiochemical_protein,regression,7,RF ze srodka,400,3.479158868357372,0.6791638735591411
+361241,physiochemical_protein,regression,7,RF ze srodka,500,3.480814867516763,0.6788583797199178
+361241,physiochemical_protein,regression,7,RF ze srodka,700,3.481317806865853,0.6787655701726321
+361241,physiochemical_protein,regression,7,RF domyslny,1,5.293263790500192,0.2573540466016999
+361241,physiochemical_protein,regression,7,RF domyslny,2,4.457781269761513,0.4732891631355479
+361241,physiochemical_protein,regression,7,RF domyslny,5,3.880602276936487,0.6008528689967048
+361241,physiochemical_protein,regression,7,RF domyslny,10,3.6300288534530503,0.650735136069631
+361241,physiochemical_protein,regression,7,RF domyslny,20,3.551453683040575,0.6656917810104354
+361241,physiochemical_protein,regression,7,RF domyslny,50,3.507633050643257,0.6738908001925761
+361241,physiochemical_protein,regression,7,RF domyslny,100,3.492410700380089,0.676715141701379
+361241,physiochemical_protein,regression,7,RF domyslny,200,3.479799297761237,0.6790457462713243
+361241,physiochemical_protein,regression,7,RF domyslny,300,3.4740347664352,0.6801082319145524
+361241,physiochemical_protein,regression,7,RF domyslny,400,3.4698239963296253,0.6808832237967278
+361241,physiochemical_protein,regression,7,RF domyslny,500,3.46817670767266,0.6811861513598194
+361241,physiochemical_protein,regression,7,RF domyslny,700,3.466982703777872,0.681405632362373
+361241,physiochemical_protein,regression,8,HDRF A_p,1,5.036962435965572,0.3244896295339331
+361241,physiochemical_protein,regression,8,HDRF A_p,2,4.434696461834641,0.4763725620728296
+361241,physiochemical_protein,regression,8,HDRF A_p,5,3.866853537914961,0.6018836236516278
+361241,physiochemical_protein,regression,8,HDRF A_p,10,3.6775553938437446,0.639908356652154
+361241,physiochemical_protein,regression,8,HDRF A_p,20,3.5763050197493333,0.6594634740387837
+361241,physiochemical_protein,regression,8,HDRF A_p,50,3.5200528799415816,0.6700919049746485
+361241,physiochemical_protein,regression,8,HDRF A_p,100,3.4895115984629315,0.6757918791399403
+361241,physiochemical_protein,regression,8,HDRF A_p,200,3.4853958297938394,0.6765562145877102
+361241,physiochemical_protein,regression,8,HDRF A_p,300,3.4779445672835574,0.6779376865860818
+361241,physiochemical_protein,regression,8,HDRF A_p,400,3.475346826145512,0.67841861551148
+361241,physiochemical_protein,regression,8,HDRF A_p,500,3.4763069542029323,0.6782409055011474
+361241,physiochemical_protein,regression,8,HDRF A_p,700,3.475040781502974,0.678475250967652
+361241,physiochemical_protein,regression,8,RF ze srodka,1,5.208192731898184,0.2777813635915972
+361241,physiochemical_protein,regression,8,RF ze srodka,2,4.443003715985909,0.474408964132946
+361241,physiochemical_protein,regression,8,RF ze srodka,5,3.852673972520463,0.6047980174612635
+361241,physiochemical_protein,regression,8,RF ze srodka,10,3.6524638767083775,0.6448053175292212
+361241,physiochemical_protein,regression,8,RF ze srodka,20,3.555046258728263,0.6634999686413423
+361241,physiochemical_protein,regression,8,RF ze srodka,50,3.4929908189863643,0.6751450528729488
+361241,physiochemical_protein,regression,8,RF ze srodka,100,3.4795705463163453,0.6776364805324504
+361241,physiochemical_protein,regression,8,RF ze srodka,200,3.4791431144256872,0.677715674205219
+361241,physiochemical_protein,regression,8,RF ze srodka,300,3.4714371992674637,0.6791417410592819
+361241,physiochemical_protein,regression,8,RF ze srodka,400,3.469318721297295,0.679533235249075
+361241,physiochemical_protein,regression,8,RF ze srodka,500,3.4708628575668565,0.6792479028723675
+361241,physiochemical_protein,regression,8,RF ze srodka,700,3.465864690180684,0.6801710268467162
+361241,physiochemical_protein,regression,8,RF domyslny,1,5.110774927236101,0.3045464830674547
+361241,physiochemical_protein,regression,8,RF domyslny,2,4.307151650614237,0.5060591748985104
+361241,physiochemical_protein,regression,8,RF domyslny,5,3.779706134798047,0.6196261365202977
+361241,physiochemical_protein,regression,8,RF domyslny,10,3.615214446903184,0.6520132369427396
+361241,physiochemical_protein,regression,8,RF domyslny,20,3.5228498019334893,0.6695674277451269
+361241,physiochemical_protein,regression,8,RF domyslny,50,3.482641148014729,0.6770672799880029
+361241,physiochemical_protein,regression,8,RF domyslny,100,3.4628754424991723,0.6807224827254406
+361241,physiochemical_protein,regression,8,RF domyslny,200,3.463330840526113,0.6806385017019256
+361241,physiochemical_protein,regression,8,RF domyslny,300,3.455579883461628,0.6820663683669047
+361241,physiochemical_protein,regression,8,RF domyslny,400,3.4539886423970843,0.6823591079856473
+361241,physiochemical_protein,regression,8,RF domyslny,500,3.4530348484607014,0.6825345122254768
+361241,physiochemical_protein,regression,8,RF domyslny,700,3.4517104538563346,0.6827779901901316
+361241,physiochemical_protein,regression,9,HDRF A_p,1,5.378484536958652,0.2304285456760604
+361241,physiochemical_protein,regression,9,HDRF A_p,2,4.442261679867122,0.4750265050652886
+361241,physiochemical_protein,regression,9,HDRF A_p,5,3.860949775629889,0.6034322385724129
+361241,physiochemical_protein,regression,9,HDRF A_p,10,3.703371506642955,0.6351421765979337
+361241,physiochemical_protein,regression,9,HDRF A_p,20,3.614022881372093,0.6525351342310179
+361241,physiochemical_protein,regression,9,HDRF A_p,50,3.522109793477053,0.6699840872766185
+361241,physiochemical_protein,regression,9,HDRF A_p,100,3.5185937357003456,0.6706426560912098
+361241,physiochemical_protein,regression,9,HDRF A_p,200,3.50188969715136,0.6737623903617422
+361241,physiochemical_protein,regression,9,HDRF A_p,300,3.501136202942813,0.673902766972454
+361241,physiochemical_protein,regression,9,HDRF A_p,400,3.501159877675511,0.673898356809307
+361241,physiochemical_protein,regression,9,HDRF A_p,500,3.4984385038562813,0.6744051029218754
+361241,physiochemical_protein,regression,9,HDRF A_p,700,3.4998317425855947,0.6741457176283516
+361241,physiochemical_protein,regression,9,RF ze srodka,1,5.16446436225282,0.2904554459036602
+361241,physiochemical_protein,regression,9,RF ze srodka,2,4.380374088701591,0.4895520030585485
+361241,physiochemical_protein,regression,9,RF ze srodka,5,3.823820258015758,0.6110228941160614
+361241,physiochemical_protein,regression,9,RF ze srodka,10,3.658244062670924,0.6439799522230208
+361241,physiochemical_protein,regression,9,RF ze srodka,20,3.5671051795465454,0.6614982396370451
+361241,physiochemical_protein,regression,9,RF ze srodka,50,3.5160976027925885,0.6711097904951496
+361241,physiochemical_protein,regression,9,RF ze srodka,100,3.495596878740048,0.6749338204507829
+361241,physiochemical_protein,regression,9,RF ze srodka,200,3.4883462254099715,0.67628094247034
+361241,physiochemical_protein,regression,9,RF ze srodka,300,3.4875103474482927,0.6764360630857384
+361241,physiochemical_protein,regression,9,RF ze srodka,400,3.481780084281776,0.6774984732874265
+361241,physiochemical_protein,regression,9,RF ze srodka,500,3.4813556252055995,0.6775770999397841
+361241,physiochemical_protein,regression,9,RF ze srodka,700,3.482115655251859,0.6774363054521635
+361241,physiochemical_protein,regression,9,RF domyslny,1,5.188664030428505,0.2837902930723086
+361241,physiochemical_protein,regression,9,RF domyslny,2,4.448236595285072,0.4736133592881569
+361241,physiochemical_protein,regression,9,RF domyslny,5,3.8700181081124514,0.6015671888904848
+361241,physiochemical_protein,regression,9,RF domyslny,10,3.6674775876969554,0.6421804721364163
+361241,physiochemical_protein,regression,9,RF domyslny,20,3.5643371895050846,0.6620233746814963
+361241,physiochemical_protein,regression,9,RF domyslny,50,3.4940831361558997,0.6752152945410845
+361241,physiochemical_protein,regression,9,RF domyslny,100,3.482322848259661,0.6773979179101938
+361241,physiochemical_protein,regression,9,RF domyslny,200,3.4714144516078327,0.6794158581582854
+361241,physiochemical_protein,regression,9,RF domyslny,300,3.4678691517727107,0.6800703386545126
+361241,physiochemical_protein,regression,9,RF domyslny,400,3.4655733629914423,0.6804937962720812
+361241,physiochemical_protein,regression,9,RF domyslny,500,3.4652511152827503,0.6805532123307736
+361241,physiochemical_protein,regression,9,RF domyslny,700,3.4646423038006264,0.6806654499616989
+361241,physiochemical_protein,regression,0,ET ze srodka,1,5.5164139653999875,0.18344479529725277
+361241,physiochemical_protein,regression,0,ET ze srodka,2,4.680007995288846,0.41228734428092983
+361241,physiochemical_protein,regression,0,ET ze srodka,5,4.026569252173243,0.5649469692324391
+361241,physiochemical_protein,regression,0,ET ze srodka,10,3.7646067379631916,0.6197133469338598
+361241,physiochemical_protein,regression,0,ET ze srodka,20,3.6296695506543415,0.6464864789909468
+361241,physiochemical_protein,regression,0,ET ze srodka,50,3.549717185008869,0.6618889542333907
+361241,physiochemical_protein,regression,0,ET ze srodka,100,3.508258663838524,0.6697406927397611
+361241,physiochemical_protein,regression,0,ET ze srodka,200,3.4870207168496945,0.6737271714535726
+361241,physiochemical_protein,regression,0,ET ze srodka,300,3.4835430721903604,0.6743776379960764
+361241,physiochemical_protein,regression,0,ET ze srodka,400,3.481616984143308,0.6747376185904319
+361241,physiochemical_protein,regression,0,ET ze srodka,500,3.476940349559479,0.6756108402502808
+361241,physiochemical_protein,regression,0,ET ze srodka,700,3.4741272284362656,0.6761355411335872
+361241,physiochemical_protein,regression,1,ET ze srodka,1,5.285005823106113,0.2618905044602884
+361241,physiochemical_protein,regression,1,ET ze srodka,2,4.497218761950063,0.4655367111939034
+361241,physiochemical_protein,regression,1,ET ze srodka,5,3.8784956284997927,0.6024823057537139
+361241,physiochemical_protein,regression,1,ET ze srodka,10,3.684875741765282,0.6411809044434025
+361241,physiochemical_protein,regression,1,ET ze srodka,20,3.5671301565269085,0.663745763925873
+361241,physiochemical_protein,regression,1,ET ze srodka,50,3.5132916305023874,0.6738193045752832
+361241,physiochemical_protein,regression,1,ET ze srodka,100,3.4991798959928904,0.6764343627837135
+361241,physiochemical_protein,regression,1,ET ze srodka,200,3.477969098244505,0.6803451559913657
+361241,physiochemical_protein,regression,1,ET ze srodka,300,3.4735488335962943,0.6811571592489061
+361241,physiochemical_protein,regression,1,ET ze srodka,400,3.4742908958413214,0.6810209144350929
+361241,physiochemical_protein,regression,1,ET ze srodka,500,3.472508561634798,0.6813481072483987
+361241,physiochemical_protein,regression,1,ET ze srodka,700,3.469641768101325,0.6818740279695013
+361241,physiochemical_protein,regression,2,ET ze srodka,1,5.369174824253699,0.2252752796712485
+361241,physiochemical_protein,regression,2,ET ze srodka,2,4.469882428754546,0.4630615266097229
+361241,physiochemical_protein,regression,2,ET ze srodka,5,3.8852461937421388,0.5943332516942093
+361241,physiochemical_protein,regression,2,ET ze srodka,10,3.6542708480178407,0.6411327800874989
+361241,physiochemical_protein,regression,2,ET ze srodka,20,3.557391503363636,0.6599085995588321
+361241,physiochemical_protein,regression,2,ET ze srodka,50,3.469678528956676,0.676472798728396
+361241,physiochemical_protein,regression,2,ET ze srodka,100,3.437895138237368,0.6823728811098941
+361241,physiochemical_protein,regression,2,ET ze srodka,200,3.433872180588231,0.6831158082601512
+361241,physiochemical_protein,regression,2,ET ze srodka,300,3.4317538618142875,0.6835066525607949
+361241,physiochemical_protein,regression,2,ET ze srodka,400,3.4334387316272914,0.6831958021839533
+361241,physiochemical_protein,regression,2,ET ze srodka,500,3.4358632515907392,0.6827482221581582
+361241,physiochemical_protein,regression,2,ET ze srodka,700,3.433653858118439,0.683156101396556
+361241,physiochemical_protein,regression,3,ET ze srodka,1,5.309654700373449,0.23174423954704126
+361241,physiochemical_protein,regression,3,ET ze srodka,2,4.424138944757769,0.4666272992464189
+361241,physiochemical_protein,regression,3,ET ze srodka,5,3.9281426729189435,0.5795176465371915
+361241,physiochemical_protein,regression,3,ET ze srodka,10,3.666255650531479,0.6337153166976297
+361241,physiochemical_protein,regression,3,ET ze srodka,20,3.5341870867617886,0.6596291656887299
+361241,physiochemical_protein,regression,3,ET ze srodka,50,3.470077108299824,0.6718657841153741
+361241,physiochemical_protein,regression,3,ET ze srodka,100,3.444797082255034,0.6766293817149778
+361241,physiochemical_protein,regression,3,ET ze srodka,200,3.432757466276329,0.6788858017439825
+361241,physiochemical_protein,regression,3,ET ze srodka,300,3.431315594674772,0.6791555022451536
+361241,physiochemical_protein,regression,3,ET ze srodka,400,3.42347668573673,0.680619779060937
+361241,physiochemical_protein,regression,3,ET ze srodka,500,3.4234599364339298,0.6806229041781404
+361241,physiochemical_protein,regression,3,ET ze srodka,700,3.4209805903016517,0.6810853367145515
+361241,physiochemical_protein,regression,4,ET ze srodka,1,5.33432529187046,0.23397793722681037
+361241,physiochemical_protein,regression,4,ET ze srodka,2,4.553396494141075,0.4418470502476777
+361241,physiochemical_protein,regression,4,ET ze srodka,5,3.936306677418914,0.5828808388100146
+361241,physiochemical_protein,regression,4,ET ze srodka,10,3.6657023903750603,0.638259868555344
+361241,physiochemical_protein,regression,4,ET ze srodka,20,3.5375793965725637,0.6631049124917876
+361241,physiochemical_protein,regression,4,ET ze srodka,50,3.497707317252277,0.6706564080704052
+361241,physiochemical_protein,regression,4,ET ze srodka,100,3.4716651038115747,0.6755424124632544
+361241,physiochemical_protein,regression,4,ET ze srodka,200,3.4514661247786504,0.6793069728567789
+361241,physiochemical_protein,regression,4,ET ze srodka,300,3.445650688735389,0.6803867450818498
+361241,physiochemical_protein,regression,4,ET ze srodka,400,3.4448595707468654,0.6805334940073295
+361241,physiochemical_protein,regression,4,ET ze srodka,500,3.4473442488068726,0.6800724838185084
+361241,physiochemical_protein,regression,4,ET ze srodka,700,3.4430329912342073,0.6808721877967554
+361241,physiochemical_protein,regression,5,ET ze srodka,1,5.395367456931342,0.24468970596486195
+361241,physiochemical_protein,regression,5,ET ze srodka,2,4.540757941993777,0.4650169160493618
+361241,physiochemical_protein,regression,5,ET ze srodka,5,3.956651092369308,0.5938009933468777
+361241,physiochemical_protein,regression,5,ET ze srodka,10,3.7501132831933828,0.6351014634155538
+361241,physiochemical_protein,regression,5,ET ze srodka,20,3.652535122320156,0.6538437726272495
+361241,physiochemical_protein,regression,5,ET ze srodka,50,3.5682754622235633,0.6696303871004889
+361241,physiochemical_protein,regression,5,ET ze srodka,100,3.544938799898635,0.6739375171021349
+361241,physiochemical_protein,regression,5,ET ze srodka,200,3.5315479950501336,0.676396229487829
+361241,physiochemical_protein,regression,5,ET ze srodka,300,3.5284193428328487,0.676969346537869
+361241,physiochemical_protein,regression,5,ET ze srodka,400,3.529174644672212,0.6768310343152586
+361241,physiochemical_protein,regression,5,ET ze srodka,500,3.5304979577060633,0.6765886354969288
+361241,physiochemical_protein,regression,5,ET ze srodka,700,3.5272653940519616,0.6771806025354825
+361241,physiochemical_protein,regression,6,ET ze srodka,1,5.513531908547417,0.17230441906587346
+361241,physiochemical_protein,regression,6,ET ze srodka,2,4.513621700245032,0.44529616881284584
+361241,physiochemical_protein,regression,6,ET ze srodka,5,3.8746028967985557,0.5912429562714454
+361241,physiochemical_protein,regression,6,ET ze srodka,10,3.688183845988688,0.6296298524809223
+361241,physiochemical_protein,regression,6,ET ze srodka,20,3.568905390145631,0.6531985359301057
+361241,physiochemical_protein,regression,6,ET ze srodka,50,3.4966737402259604,0.6670944190206722
+361241,physiochemical_protein,regression,6,ET ze srodka,100,3.476617916173099,0.6709023510934791
+361241,physiochemical_protein,regression,6,ET ze srodka,200,3.46069090362662,0.6739107554016974
+361241,physiochemical_protein,regression,6,ET ze srodka,300,3.459336286521942,0.6741659874512148
+361241,physiochemical_protein,regression,6,ET ze srodka,400,3.4547442349762316,0.6750304616569387
+361241,physiochemical_protein,regression,6,ET ze srodka,500,3.452304159167206,0.6754893496243356
+361241,physiochemical_protein,regression,6,ET ze srodka,700,3.4535188890731043,0.67526094440621
+361241,physiochemical_protein,regression,7,ET ze srodka,1,5.341482037806629,0.24376236230216708
+361241,physiochemical_protein,regression,7,ET ze srodka,2,4.568678493418988,0.4467569872385645
+361241,physiochemical_protein,regression,7,ET ze srodka,5,3.9533993866962582,0.5857370201628924
+361241,physiochemical_protein,regression,7,ET ze srodka,10,3.697369865394338,0.637656447267476
+361241,physiochemical_protein,regression,7,ET ze srodka,20,3.596675834831842,0.6571238022743102
+361241,physiochemical_protein,regression,7,ET ze srodka,50,3.5190655961312807,0.6717615386505361
+361241,physiochemical_protein,regression,7,ET ze srodka,100,3.494828430648408,0.6762673787071809
+361241,physiochemical_protein,regression,7,ET ze srodka,200,3.4794232197838615,0.6791151165388223
+361241,physiochemical_protein,regression,7,ET ze srodka,300,3.469989123303038,0.6808528498980326
+361241,physiochemical_protein,regression,7,ET ze srodka,400,3.467425890396825,0.6813241749123007
+361241,physiochemical_protein,regression,7,ET ze srodka,500,3.467767817678791,0.6812613217557042
+361241,physiochemical_protein,regression,7,ET ze srodka,700,3.468688427835054,0.6810920641642453
+361241,physiochemical_protein,regression,8,ET ze srodka,1,5.287621043800827,0.255584784550282
+361241,physiochemical_protein,regression,8,ET ze srodka,2,4.460631322248183,0.4702301285135888
+361241,physiochemical_protein,regression,8,ET ze srodka,5,3.882137016886577,0.5987303478943076
+361241,physiochemical_protein,regression,8,ET ze srodka,10,3.6712162396955295,0.6411486963988517
+361241,physiochemical_protein,regression,8,ET ze srodka,20,3.5653969929508125,0.6615376352972541
+361241,physiochemical_protein,regression,8,ET ze srodka,50,3.504421540803124,0.673015415203391
+361241,physiochemical_protein,regression,8,ET ze srodka,100,3.4824964161368825,0.6770941203576044
+361241,physiochemical_protein,regression,8,ET ze srodka,200,3.46587138578375,0.6801697911089635
+361241,physiochemical_protein,regression,8,ET ze srodka,300,3.458366083465452,0.6815534681694146
+361241,physiochemical_protein,regression,8,ET ze srodka,400,3.4536224755611693,0.6824264523849948
+361241,physiochemical_protein,regression,8,ET ze srodka,500,3.4508804397695196,0.6829305331587845
+361241,physiochemical_protein,regression,8,ET ze srodka,700,3.448410758938632,0.6833842029933612
+361241,physiochemical_protein,regression,9,ET ze srodka,1,5.4571863101646025,0.20774194520562994
+361241,physiochemical_protein,regression,9,ET ze srodka,2,4.549786119863337,0.4493050876385808
+361241,physiochemical_protein,regression,9,ET ze srodka,5,3.938046360061447,0.5874365498316143
+361241,physiochemical_protein,regression,9,ET ze srodka,10,3.7172504584443384,0.6324023310804514
+361241,physiochemical_protein,regression,9,ET ze srodka,20,3.5827624618541325,0.6585201107738547
+361241,physiochemical_protein,regression,9,ET ze srodka,50,3.5000011744727155,0.6741141667159365
+361241,physiochemical_protein,regression,9,ET ze srodka,100,3.479516754773828,0.6779176209416033
+361241,physiochemical_protein,regression,9,ET ze srodka,200,3.473373850694807,0.6790538561212676
+361241,physiochemical_protein,regression,9,ET ze srodka,300,3.471403286917365,0.6794179202669771
+361241,physiochemical_protein,regression,9,ET ze srodka,400,3.469300214539449,0.6798062376327738
+361241,physiochemical_protein,regression,9,ET ze srodka,500,3.472037244322563,0.6793008183780123
+361241,physiochemical_protein,regression,9,ET ze srodka,700,3.468890469533133,0.6798818667449581

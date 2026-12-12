@@ -1,0 +1,256 @@
+
+=== credit ===
+  gotowe w 18s
+
+accuracy (1 zbiorow), dodatnie = A_war lepszy
+dataset  accuracy: war - RF domyslny  accuracy: war - HDRF A (splitter)  accuracy: war - HDRF A_p (pi=0.5)  accuracy: war - HDRF A_p (pi=1)  accuracy: war - Extra Trees
+ credit                      +0.0045                            +0.0008                            +0.0009                          -0.0013                      +0.0104
+  war - RF domyslny: mediana +0.4548%, dodatnie 1/1
+  war - HDRF A (splitter): mediana +0.0778%, dodatnie 1/1
+  war - HDRF A_p (pi=0.5): mediana +0.0898%, dodatnie 1/1
+  war - HDRF A_p (pi=1): mediana -0.1316%, dodatnie 0/1
+  war - Extra Trees: mediana +1.0350%, dodatnie 1/1
+
+log_loss (1 zbiorow), dodatnie = A_war lepszy
+dataset  log_loss: war - RF domyslny  log_loss: war - HDRF A (splitter)  log_loss: war - HDRF A_p (pi=0.5)  log_loss: war - HDRF A_p (pi=1)  log_loss: war - Extra Trees
+ credit                      +0.0153                            -0.0030                            +0.0034                          +0.0053                      +0.0427
+  war - RF domyslny: mediana +1.5307%, dodatnie 1/1
+  war - HDRF A (splitter): mediana -0.2992%, dodatnie 0/1
+  war - HDRF A_p (pi=0.5): mediana +0.3408%, dodatnie 1/1
+  war - HDRF A_p (pi=1): mediana +0.5277%, dodatnie 1/1
+  war - Extra Trees: mediana +4.2743%, dodatnie 1/1
+
+=== heloc ===
+  gotowe w 15s
+
+accuracy (2 zbiorow), dodatnie = A_war lepszy
+dataset  accuracy: war - RF domyslny  accuracy: war - HDRF A (splitter)  accuracy: war - HDRF A_p (pi=0.5)  accuracy: war - HDRF A_p (pi=1)  accuracy: war - Extra Trees
+ credit                      +0.0045                            +0.0008                            +0.0009                          -0.0013                      +0.0104
+  heloc                      -0.0027                            -0.0012                            -0.0001                          -0.0023                      -0.0038
+  war - RF domyslny: mediana +0.0924%, dodatnie 1/2
+  war - HDRF A (splitter): mediana -0.0211%, dodatnie 1/2
+  war - HDRF A_p (pi=0.5): mediana +0.0399%, dodatnie 1/2
+  war - HDRF A_p (pi=1): mediana -0.1808%, dodatnie 0/2
+  war - Extra Trees: mediana +0.3275%, dodatnie 1/2
+
+log_loss (2 zbiorow), dodatnie = A_war lepszy
+dataset  log_loss: war - RF domyslny  log_loss: war - HDRF A (splitter)  log_loss: war - HDRF A_p (pi=0.5)  log_loss: war - HDRF A_p (pi=1)  log_loss: war - Extra Trees
+ credit                      +0.0153                            -0.0030                            +0.0034                          +0.0053                      +0.0427
+  heloc                      +0.0010                            -0.0008                            +0.0018                          +0.0034                      +0.0062
+  war - RF domyslny: mediana +0.8166%, dodatnie 2/2
+  war - HDRF A (splitter): mediana -0.1905%, dodatnie 0/2
+  war - HDRF A_p (pi=0.5): mediana +0.2582%, dodatnie 2/2
+  war - HDRF A_p (pi=1): mediana +0.4339%, dodatnie 2/2
+  war - Extra Trees: mediana +2.4492%, dodatnie 2/2
+
+=== eye_movements ===
+  gotowe w 15s
+
+accuracy (3 zbiorow), dodatnie = A_war lepszy
+      dataset  accuracy: war - RF domyslny  accuracy: war - HDRF A (splitter)  accuracy: war - HDRF A_p (pi=0.5)  accuracy: war - HDRF A_p (pi=1)  accuracy: war - Extra Trees
+       credit                      +0.0045                            +0.0008                            +0.0009                          -0.0013                      +0.0104
+eye_movements                      +0.0152                            +0.0067                            -0.0030                          -0.0035                      -0.0118
+        heloc                      -0.0027                            -0.0012                            -0.0001                          -0.0023                      -0.0038
+  war - RF domyslny: mediana +0.4548%, dodatnie 2/3
+  war - HDRF A (splitter): mediana +0.0778%, dodatnie 2/3
+  war - HDRF A_p (pi=0.5): mediana -0.0100%, dodatnie 1/3
+  war - HDRF A_p (pi=1): mediana -0.2300%, dodatnie 0/3
+  war - Extra Trees: mediana -0.3800%, dodatnie 1/3
+
+log_loss (3 zbiorow), dodatnie = A_war lepszy
+      dataset  log_loss: war - RF domyslny  log_loss: war - HDRF A (splitter)  log_loss: war - HDRF A_p (pi=0.5)  log_loss: war - HDRF A_p (pi=1)  log_loss: war - Extra Trees
+       credit                      +0.0153                            -0.0030                            +0.0034                          +0.0053                      +0.0427
+eye_movements                      +0.0105                            +0.0154                            -0.0095                          -0.0077                      -0.0158
+        heloc                      +0.0010                            -0.0008                            +0.0018                          +0.0034                      +0.0062
+  war - RF domyslny: mediana +1.0546%, dodatnie 3/3
+  war - HDRF A (splitter): mediana -0.0818%, dodatnie 1/3
+  war - HDRF A_p (pi=0.5): mediana +0.1756%, dodatnie 2/3
+  war - HDRF A_p (pi=1): mediana +0.3401%, dodatnie 2/3
+  war - Extra Trees: mediana +0.6241%, dodatnie 2/3
+
+=== default-of-credit-card-clients ===
+  gotowe w 21s
+
+accuracy (4 zbiorow), dodatnie = A_war lepszy
+                       dataset  accuracy: war - RF domyslny  accuracy: war - HDRF A (splitter)  accuracy: war - HDRF A_p (pi=0.5)  accuracy: war - HDRF A_p (pi=1)  accuracy: war - Extra Trees
+                        credit                      +0.0045                            +0.0008                            +0.0009                          -0.0013                      +0.0104
+                 eye_movements                      +0.0152                            +0.0067                            -0.0030                          -0.0035                      -0.0118
+default-of-credit-card-clients                      +0.0032                            -0.0027                            -0.0017                          +0.0033                      +0.0099
+                         heloc                      -0.0027                            -0.0012                            -0.0001                          -0.0023                      -0.0038
+  war - RF domyslny: mediana +0.3894%, dodatnie 3/4
+  war - HDRF A (splitter): mediana -0.0211%, dodatnie 2/4
+  war - HDRF A_p (pi=0.5): mediana -0.0879%, dodatnie 1/4
+  war - HDRF A_p (pi=1): mediana -0.1808%, dodatnie 1/4
+  war - Extra Trees: mediana +0.3035%, dodatnie 2/4
+
+log_loss (4 zbiorow), dodatnie = A_war lepszy
+                       dataset  log_loss: war - RF domyslny  log_loss: war - HDRF A (splitter)  log_loss: war - HDRF A_p (pi=0.5)  log_loss: war - HDRF A_p (pi=1)  log_loss: war - Extra Trees
+                        credit                      +0.0153                            -0.0030                            +0.0034                          +0.0053                      +0.0427
+                 eye_movements                      +0.0105                            +0.0154                            -0.0095                          -0.0077                      -0.0158
+default-of-credit-card-clients                      +0.0247                            -0.0072                            +0.0030                          +0.0054                      +0.2003
+                         heloc                      +0.0010                            -0.0008                            +0.0018                          +0.0034                      +0.0062
+  war - RF domyslny: mediana +1.2926%, dodatnie 4/4
+  war - HDRF A (splitter): mediana -0.1905%, dodatnie 1/4
+  war - HDRF A_p (pi=0.5): mediana +0.2384%, dodatnie 3/4
+  war - HDRF A_p (pi=1): mediana +0.4339%, dodatnie 3/4
+  war - Extra Trees: mediana +2.4492%, dodatnie 3/4
+
+=== MagicTelescope ===
+  gotowe w 20s
+
+accuracy (5 zbiorow), dodatnie = A_war lepszy
+                       dataset  accuracy: war - RF domyslny  accuracy: war - HDRF A (splitter)  accuracy: war - HDRF A_p (pi=0.5)  accuracy: war - HDRF A_p (pi=1)  accuracy: war - Extra Trees
+                        credit                      +0.0045                            +0.0008                            +0.0009                          -0.0013                      +0.0104
+                MagicTelescope                      -0.0046                            -0.0009                            -0.0013                          +0.0029                      +0.0008
+                 eye_movements                      +0.0152                            +0.0067                            -0.0030                          -0.0035                      -0.0118
+default-of-credit-card-clients                      +0.0032                            -0.0027                            -0.0017                          +0.0033                      +0.0099
+                         heloc                      -0.0027                            -0.0012                            -0.0001                          -0.0023                      -0.0038
+  war - RF domyslny: mediana +0.3239%, dodatnie 3/5, Wilcoxon p=0.625
+  war - HDRF A (splitter): mediana -0.0896%, dodatnie 2/5, Wilcoxon p=0.812
+  war - HDRF A_p (pi=0.5): mediana -0.1271%, dodatnie 1/5, Wilcoxon p=0.188
+  war - HDRF A_p (pi=1): mediana -0.1316%, dodatnie 2/5, Wilcoxon p=1.000
+  war - Extra Trees: mediana +0.0823%, dodatnie 3/5, Wilcoxon p=1.000
+
+log_loss (5 zbiorow), dodatnie = A_war lepszy
+                       dataset  log_loss: war - RF domyslny  log_loss: war - HDRF A (splitter)  log_loss: war - HDRF A_p (pi=0.5)  log_loss: war - HDRF A_p (pi=1)  log_loss: war - Extra Trees
+                        credit                      +0.0153                            -0.0030                            +0.0034                          +0.0053                      +0.0427
+                MagicTelescope                      -0.0148                            +0.0202                            -0.0044                          +0.0158                      +0.0068
+                 eye_movements                      +0.0105                            +0.0154                            -0.0095                          -0.0077                      -0.0158
+default-of-credit-card-clients                      +0.0247                            -0.0072                            +0.0030                          +0.0054                      +0.2003
+                         heloc                      +0.0010                            -0.0008                            +0.0018                          +0.0034                      +0.0062
+  war - RF domyslny: mediana +1.0546%, dodatnie 4/5, Wilcoxon p=0.312
+  war - HDRF A (splitter): mediana -0.0818%, dodatnie 2/5, Wilcoxon p=0.812
+  war - HDRF A_p (pi=0.5): mediana +0.1756%, dodatnie 3/5, Wilcoxon p=0.812
+  war - HDRF A_p (pi=1): mediana +0.5277%, dodatnie 4/5, Wilcoxon p=0.438
+  war - Extra Trees: mediana +0.6830%, dodatnie 4/5, Wilcoxon p=0.312
+
+=== albert ===
+  gotowe w 74s
+
+accuracy (6 zbiorow), dodatnie = A_war lepszy
+                       dataset  accuracy: war - RF domyslny  accuracy: war - HDRF A (splitter)  accuracy: war - HDRF A_p (pi=0.5)  accuracy: war - HDRF A_p (pi=1)  accuracy: war - Extra Trees
+                        credit                      +0.0045                            +0.0008                            +0.0009                          -0.0013                      +0.0104
+                MagicTelescope                      -0.0046                            -0.0009                            -0.0013                          +0.0029                      +0.0008
+                 eye_movements                      +0.0152                            +0.0067                            -0.0030                          -0.0035                      -0.0118
+default-of-credit-card-clients                      +0.0032                            -0.0027                            -0.0017                          +0.0033                      +0.0099
+                         heloc                      -0.0027                            -0.0012                            -0.0001                          -0.0023                      -0.0038
+                        albert                      +0.0017                            +0.0013                            +0.0003                          +0.0022                      +0.0021
+  war - RF domyslny: mediana +0.2480%, dodatnie 4/6, Wilcoxon p=0.562
+  war - HDRF A (splitter): mediana -0.0059%, dodatnie 3/6, Wilcoxon p=1.000
+  war - HDRF A_p (pi=0.5): mediana -0.0685%, dodatnie 2/6, Wilcoxon p=0.312
+  war - HDRF A_p (pi=1): mediana +0.0442%, dodatnie 3/6, Wilcoxon p=1.000
+  war - Extra Trees: mediana +0.1447%, dodatnie 4/6, Wilcoxon p=0.844
+
+log_loss (6 zbiorow), dodatnie = A_war lepszy
+                       dataset  log_loss: war - RF domyslny  log_loss: war - HDRF A (splitter)  log_loss: war - HDRF A_p (pi=0.5)  log_loss: war - HDRF A_p (pi=1)  log_loss: war - Extra Trees
+                        credit                      +0.0153                            -0.0030                            +0.0034                          +0.0053                      +0.0427
+                MagicTelescope                      -0.0148                            +0.0202                            -0.0044                          +0.0158                      +0.0068
+                 eye_movements                      +0.0105                            +0.0154                            -0.0095                          -0.0077                      -0.0158
+default-of-credit-card-clients                      +0.0247                            -0.0072                            +0.0030                          +0.0054                      +0.2003
+                         heloc                      +0.0010                            -0.0008                            +0.0018                          +0.0034                      +0.0062
+                        albert                      +0.0015                            +0.0018                            +0.0005                          +0.0033                      +0.0076
+  war - RF domyslny: mediana +0.6008%, dodatnie 5/6, Wilcoxon p=0.219
+  war - HDRF A (splitter): mediana +0.0485%, dodatnie 3/6, Wilcoxon p=0.688
+  war - HDRF A_p (pi=0.5): mediana +0.1110%, dodatnie 4/6, Wilcoxon p=1.000
+  war - HDRF A_p (pi=1): mediana +0.4339%, dodatnie 5/6, Wilcoxon p=0.312
+  war - Extra Trees: mediana +0.7203%, dodatnie 5/6, Wilcoxon p=0.219
+
+=== MiniBooNE ===
+  gotowe w 152s
+
+accuracy (7 zbiorow), dodatnie = A_war lepszy
+                       dataset  accuracy: war - RF domyslny  accuracy: war - HDRF A (splitter)  accuracy: war - HDRF A_p (pi=0.5)  accuracy: war - HDRF A_p (pi=1)  accuracy: war - Extra Trees
+                        credit                      +0.0045                            +0.0008                            +0.0009                          -0.0013                      +0.0104
+                MagicTelescope                      -0.0046                            -0.0009                            -0.0013                          +0.0029                      +0.0008
+                     MiniBooNE                      +0.0006                            +0.0030                            -0.0008                          -0.0007                      +0.0025
+                 eye_movements                      +0.0152                            +0.0067                            -0.0030                          -0.0035                      -0.0118
+default-of-credit-card-clients                      +0.0032                            -0.0027                            -0.0017                          +0.0033                      +0.0099
+                         heloc                      -0.0027                            -0.0012                            -0.0001                          -0.0023                      -0.0038
+                        albert                      +0.0017                            +0.0013                            +0.0003                          +0.0022                      +0.0021
+  war - RF domyslny: mediana +0.1720%, dodatnie 5/7, Wilcoxon p=0.469
+  war - HDRF A (splitter): mediana +0.0778%, dodatnie 4/7, Wilcoxon p=0.578
+  war - HDRF A_p (pi=0.5): mediana -0.0759%, dodatnie 2/7, Wilcoxon p=0.219
+  war - HDRF A_p (pi=1): mediana -0.0721%, dodatnie 3/7, Wilcoxon p=1.000
+  war - Extra Trees: mediana +0.2070%, dodatnie 5/7, Wilcoxon p=0.688
+
+log_loss (7 zbiorow), dodatnie = A_war lepszy
+                       dataset  log_loss: war - RF domyslny  log_loss: war - HDRF A (splitter)  log_loss: war - HDRF A_p (pi=0.5)  log_loss: war - HDRF A_p (pi=1)  log_loss: war - Extra Trees
+                        credit                      +0.0153                            -0.0030                            +0.0034                          +0.0053                      +0.0427
+                MagicTelescope                      -0.0148                            +0.0202                            -0.0044                          +0.0158                      +0.0068
+                     MiniBooNE                      +0.0238                            +0.0676                            -0.0328                          -0.0072                      +0.0755
+                 eye_movements                      +0.0105                            +0.0154                            -0.0095                          -0.0077                      -0.0158
+default-of-credit-card-clients                      +0.0247                            -0.0072                            +0.0030                          +0.0054                      +0.2003
+                         heloc                      +0.0010                            -0.0008                            +0.0018                          +0.0034                      +0.0062
+                        albert                      +0.0015                            +0.0018                            +0.0005                          +0.0033                      +0.0076
+  war - RF domyslny: mediana +1.0546%, dodatnie 6/7, Wilcoxon p=0.109
+  war - HDRF A (splitter): mediana +0.1787%, dodatnie 4/7, Wilcoxon p=0.375
+  war - HDRF A_p (pi=0.5): mediana +0.0463%, dodatnie 4/7, Wilcoxon p=0.578
+  war - HDRF A_p (pi=1): mediana +0.3401%, dodatnie 5/7, Wilcoxon p=0.688
+  war - Extra Trees: mediana +0.7576%, dodatnie 6/7, Wilcoxon p=0.109
+
+=== jannis ===
+  gotowe w 182s
+
+accuracy (8 zbiorow), dodatnie = A_war lepszy
+                       dataset  accuracy: war - RF domyslny  accuracy: war - HDRF A (splitter)  accuracy: war - HDRF A_p (pi=0.5)  accuracy: war - HDRF A_p (pi=1)  accuracy: war - Extra Trees
+                        credit                      +0.0045                            +0.0008                            +0.0009                          -0.0013                      +0.0104
+                MagicTelescope                      -0.0046                            -0.0009                            -0.0013                          +0.0029                      +0.0008
+                     MiniBooNE                      +0.0006                            +0.0030                            -0.0008                          -0.0007                      +0.0025
+                 eye_movements                      +0.0152                            +0.0067                            -0.0030                          -0.0035                      -0.0118
+                        jannis                      -0.0001                            +0.0058                            -0.0034                          +0.0008                      +0.0067
+default-of-credit-card-clients                      +0.0032                            -0.0027                            -0.0017                          +0.0033                      +0.0099
+                         heloc                      -0.0027                            -0.0012                            -0.0001                          -0.0023                      -0.0038
+                        albert                      +0.0017                            +0.0013                            +0.0003                          +0.0022                      +0.0021
+  war - RF domyslny: mediana +0.1141%, dodatnie 5/8, Wilcoxon p=0.461
+  war - HDRF A (splitter): mediana +0.1028%, dodatnie 5/8, Wilcoxon p=0.312
+  war - HDRF A_p (pi=0.5): mediana -0.1015%, dodatnie 2/8, Wilcoxon p=0.109
+  war - HDRF A_p (pi=1): mediana +0.0039%, dodatnie 4/8, Wilcoxon p=0.945
+  war - Extra Trees: mediana +0.2307%, dodatnie 6/8, Wilcoxon p=0.461
+
+log_loss (8 zbiorow), dodatnie = A_war lepszy
+                       dataset  log_loss: war - RF domyslny  log_loss: war - HDRF A (splitter)  log_loss: war - HDRF A_p (pi=0.5)  log_loss: war - HDRF A_p (pi=1)  log_loss: war - Extra Trees
+                        credit                      +0.0153                            -0.0030                            +0.0034                          +0.0053                      +0.0427
+                MagicTelescope                      -0.0148                            +0.0202                            -0.0044                          +0.0158                      +0.0068
+                     MiniBooNE                      +0.0238                            +0.0676                            -0.0328                          -0.0072                      +0.0755
+                 eye_movements                      +0.0105                            +0.0154                            -0.0095                          -0.0077                      -0.0158
+                        jannis                      +0.0066                            +0.0302                            -0.0128                          +0.0006                      +0.0421
+default-of-credit-card-clients                      +0.0247                            -0.0072                            +0.0030                          +0.0054                      +0.2003
+                         heloc                      +0.0010                            -0.0008                            +0.0018                          +0.0034                      +0.0062
+                        albert                      +0.0015                            +0.0018                            +0.0005                          +0.0033                      +0.0076
+  war - RF domyslny: mediana +0.8570%, dodatnie 7/8, Wilcoxon p=0.078
+  war - HDRF A (splitter): mediana +0.8610%, dodatnie 5/8, Wilcoxon p=0.195
+  war - HDRF A_p (pi=0.5): mediana -0.1985%, dodatnie 4/8, Wilcoxon p=0.312
+  war - HDRF A_p (pi=1): mediana +0.3328%, dodatnie 6/8, Wilcoxon p=0.547
+  war - Extra Trees: mediana +2.4814%, dodatnie 7/8, Wilcoxon p=0.055
+
+accuracy (8 zbiorow), dodatnie = A_war lepszy
+                       dataset  accuracy: war - RF domyslny  accuracy: war - HDRF A (splitter)  accuracy: war - HDRF A_p (pi=0.5)  accuracy: war - HDRF A_p (pi=1)  accuracy: war - Extra Trees
+                        credit                      +0.0045                            +0.0008                            +0.0009                          -0.0013                      +0.0104
+                MagicTelescope                      -0.0046                            -0.0009                            -0.0013                          +0.0029                      +0.0008
+                     MiniBooNE                      +0.0006                            +0.0030                            -0.0008                          -0.0007                      +0.0025
+                 eye_movements                      +0.0152                            +0.0067                            -0.0030                          -0.0035                      -0.0118
+                        jannis                      -0.0001                            +0.0058                            -0.0034                          +0.0008                      +0.0067
+default-of-credit-card-clients                      +0.0032                            -0.0027                            -0.0017                          +0.0033                      +0.0099
+                         heloc                      -0.0027                            -0.0012                            -0.0001                          -0.0023                      -0.0038
+                        albert                      +0.0017                            +0.0013                            +0.0003                          +0.0022                      +0.0021
+  war - RF domyslny: mediana +0.1141%, dodatnie 5/8, Wilcoxon p=0.461
+  war - HDRF A (splitter): mediana +0.1028%, dodatnie 5/8, Wilcoxon p=0.312
+  war - HDRF A_p (pi=0.5): mediana -0.1015%, dodatnie 2/8, Wilcoxon p=0.109
+  war - HDRF A_p (pi=1): mediana +0.0039%, dodatnie 4/8, Wilcoxon p=0.945
+  war - Extra Trees: mediana +0.2307%, dodatnie 6/8, Wilcoxon p=0.461
+
+log_loss (8 zbiorow), dodatnie = A_war lepszy
+                       dataset  log_loss: war - RF domyslny  log_loss: war - HDRF A (splitter)  log_loss: war - HDRF A_p (pi=0.5)  log_loss: war - HDRF A_p (pi=1)  log_loss: war - Extra Trees
+                        credit                      +0.0153                            -0.0030                            +0.0034                          +0.0053                      +0.0427
+                MagicTelescope                      -0.0148                            +0.0202                            -0.0044                          +0.0158                      +0.0068
+                     MiniBooNE                      +0.0238                            +0.0676                            -0.0328                          -0.0072                      +0.0755
+                 eye_movements                      +0.0105                            +0.0154                            -0.0095                          -0.0077                      -0.0158
+                        jannis                      +0.0066                            +0.0302                            -0.0128                          +0.0006                      +0.0421
+default-of-credit-card-clients                      +0.0247                            -0.0072                            +0.0030                          +0.0054                      +0.2003
+                         heloc                      +0.0010                            -0.0008                            +0.0018                          +0.0034                      +0.0062
+                        albert                      +0.0015                            +0.0018                            +0.0005                          +0.0033                      +0.0076
+  war - RF domyslny: mediana +0.8570%, dodatnie 7/8, Wilcoxon p=0.078
+  war - HDRF A (splitter): mediana +0.8610%, dodatnie 5/8, Wilcoxon p=0.195
+  war - HDRF A_p (pi=0.5): mediana -0.1985%, dodatnie 4/8, Wilcoxon p=0.312
+  war - HDRF A_p (pi=1): mediana +0.3328%, dodatnie 6/8, Wilcoxon p=0.547
+  war - Extra Trees: mediana +2.4814%, dodatnie 7/8, Wilcoxon p=0.055

@@ -1,0 +1,481 @@
+task_id,dataset,task_type,fold,model,k,rmse,r2
+361237,concrete_compressive_strength,regression,0,HDRF A_p,1,8.871986993536611,0.711515519228015
+361237,concrete_compressive_strength,regression,0,HDRF A_p,2,6.875780204494494,0.8267294984000652
+361237,concrete_compressive_strength,regression,0,HDRF A_p,5,5.759226720569381,0.8784348716213385
+361237,concrete_compressive_strength,regression,0,HDRF A_p,10,5.808207089724057,0.876358334309151
+361237,concrete_compressive_strength,regression,0,HDRF A_p,20,5.749658845174709,0.8788384514434734
+361237,concrete_compressive_strength,regression,0,HDRF A_p,50,5.714029599142416,0.8803354165201213
+361237,concrete_compressive_strength,regression,0,HDRF A_p,100,5.715251045368599,0.8802842514102628
+361237,concrete_compressive_strength,regression,0,HDRF A_p,200,5.743003747083114,0.8791187725376823
+361237,concrete_compressive_strength,regression,0,HDRF A_p,300,5.739625569097666,0.879260941415217
+361237,concrete_compressive_strength,regression,0,HDRF A_p,400,5.750133905952085,0.878818428872089
+361237,concrete_compressive_strength,regression,0,HDRF A_p,500,5.775212863945742,0.8777590674557645
+361237,concrete_compressive_strength,regression,0,HDRF A_p,700,5.777571919390355,0.8776591812553733
+361237,concrete_compressive_strength,regression,0,RF ze srodka,1,8.645223827033918,0.7260740695381694
+361237,concrete_compressive_strength,regression,0,RF ze srodka,2,6.979149155104522,0.8214805163785999
+361237,concrete_compressive_strength,regression,0,RF ze srodka,5,5.9789148033896895,0.8689836814412853
+361237,concrete_compressive_strength,regression,0,RF ze srodka,10,5.950294544356843,0.870234994227409
+361237,concrete_compressive_strength,regression,0,RF ze srodka,20,5.897426111640321,0.8725306771516361
+361237,concrete_compressive_strength,regression,0,RF ze srodka,50,5.744620502769436,0.8790507026113109
+361237,concrete_compressive_strength,regression,0,RF ze srodka,100,5.629143885261693,0.883864401758357
+361237,concrete_compressive_strength,regression,0,RF ze srodka,200,5.6485998353327656,0.8830602179467597
+361237,concrete_compressive_strength,regression,0,RF ze srodka,300,5.619911786422649,0.8842450266387748
+361237,concrete_compressive_strength,regression,0,RF ze srodka,400,5.655903284494392,0.882757624059449
+361237,concrete_compressive_strength,regression,0,RF ze srodka,500,5.656342739426812,0.8827394042493064
+361237,concrete_compressive_strength,regression,0,RF ze srodka,700,5.627225744416539,0.8839435350992038
+361237,concrete_compressive_strength,regression,0,RF domyslny,1,7.884275969656925,0.7721734694411835
+361237,concrete_compressive_strength,regression,0,RF domyslny,2,7.814063099674111,0.7762131878426829
+361237,concrete_compressive_strength,regression,0,RF domyslny,5,6.487000863033778,0.8457701012640484
+361237,concrete_compressive_strength,regression,0,RF domyslny,10,6.368035347805938,0.8513750940268972
+361237,concrete_compressive_strength,regression,0,RF domyslny,20,5.941397225860727,0.8706227724744898
+361237,concrete_compressive_strength,regression,0,RF domyslny,50,5.644721823302339,0.8832207314273084
+361237,concrete_compressive_strength,regression,0,RF domyslny,100,5.571458538304322,0.8862324336823715
+361237,concrete_compressive_strength,regression,0,RF domyslny,200,5.604870833879617,0.8848638033247953
+361237,concrete_compressive_strength,regression,0,RF domyslny,300,5.603289061832568,0.88492878020816
+361237,concrete_compressive_strength,regression,0,RF domyslny,400,5.553826381534582,0.886951381289691
+361237,concrete_compressive_strength,regression,0,RF domyslny,500,5.576149728073219,0.8860407675574541
+361237,concrete_compressive_strength,regression,0,RF domyslny,700,5.555747012892696,0.8868731785334855
+361237,concrete_compressive_strength,regression,1,HDRF A_p,1,7.786539486404993,0.8085242485883468
+361237,concrete_compressive_strength,regression,1,HDRF A_p,2,6.507193098631628,0.866275128009294
+361237,concrete_compressive_strength,regression,1,HDRF A_p,5,6.086012883332657,0.8830256779944845
+361237,concrete_compressive_strength,regression,1,HDRF A_p,10,5.343676059427738,0.9098210763348068
+361237,concrete_compressive_strength,regression,1,HDRF A_p,20,5.064815035505548,0.9189875098871492
+361237,concrete_compressive_strength,regression,1,HDRF A_p,50,5.320280326837264,0.9106089921375424
+361237,concrete_compressive_strength,regression,1,HDRF A_p,100,5.312034052248116,0.9108858841345038
+361237,concrete_compressive_strength,regression,1,HDRF A_p,200,5.219250997526675,0.9139717343125128
+361237,concrete_compressive_strength,regression,1,HDRF A_p,300,5.174841823923042,0.9154294877841394
+361237,concrete_compressive_strength,regression,1,HDRF A_p,400,5.17071929962785,0.9155641798694087
+361237,concrete_compressive_strength,regression,1,HDRF A_p,500,5.188583613123813,0.914979737536474
+361237,concrete_compressive_strength,regression,1,HDRF A_p,700,5.1912544631004325,0.9148921857777248
+361237,concrete_compressive_strength,regression,1,RF ze srodka,1,6.141334034415087,0.8808894468410968
+361237,concrete_compressive_strength,regression,1,RF ze srodka,2,5.543782758444529,0.9029406879335986
+361237,concrete_compressive_strength,regression,1,RF ze srodka,5,5.467978273172687,0.9055768765672726
+361237,concrete_compressive_strength,regression,1,RF ze srodka,10,5.38445250220143,0.9084395533728152
+361237,concrete_compressive_strength,regression,1,RF ze srodka,20,5.018751790903703,0.920454386242678
+361237,concrete_compressive_strength,regression,1,RF ze srodka,50,5.100829496089504,0.9178313001148772
+361237,concrete_compressive_strength,regression,1,RF ze srodka,100,5.1369203114306,0.9166644206223308
+361237,concrete_compressive_strength,regression,1,RF ze srodka,200,5.074814540557663,0.9186673068878471
+361237,concrete_compressive_strength,regression,1,RF ze srodka,300,5.053607999742371,0.9193456297358696
+361237,concrete_compressive_strength,regression,1,RF ze srodka,400,4.991006497758384,0.9213314632177716
+361237,concrete_compressive_strength,regression,1,RF ze srodka,500,5.0081120825076,0.9207913006990832
+361237,concrete_compressive_strength,regression,1,RF ze srodka,700,4.995596634117074,0.9211866966824808
+361237,concrete_compressive_strength,regression,1,RF domyslny,1,7.743961120524671,0.8106125791606372
+361237,concrete_compressive_strength,regression,1,RF domyslny,2,6.503073485821549,0.8664443930996251
+361237,concrete_compressive_strength,regression,1,RF domyslny,5,5.655777884993014,0.8989795048796737
+361237,concrete_compressive_strength,regression,1,RF domyslny,10,5.075385445096376,0.9186490063903276
+361237,concrete_compressive_strength,regression,1,RF domyslny,20,4.973870212078692,0.9218707421141764
+361237,concrete_compressive_strength,regression,1,RF domyslny,50,4.940638916297402,0.9229112450138732
+361237,concrete_compressive_strength,regression,1,RF domyslny,100,4.954231224415918,0.9224865001737576
+361237,concrete_compressive_strength,regression,1,RF domyslny,200,4.945712413180892,0.9227528402495436
+361237,concrete_compressive_strength,regression,1,RF domyslny,300,4.949652422857003,0.9226297130784898
+361237,concrete_compressive_strength,regression,1,RF domyslny,400,4.967909666001069,0.9220578857206948
+361237,concrete_compressive_strength,regression,1,RF domyslny,500,4.988001292693143,0.921426171132784
+361237,concrete_compressive_strength,regression,1,RF domyslny,700,4.958795516075388,0.9223436093079328
+361237,concrete_compressive_strength,regression,2,HDRF A_p,1,7.292992274677735,0.8044931180257564
+361237,concrete_compressive_strength,regression,2,HDRF A_p,2,5.790857055114994,0.8767360070910681
+361237,concrete_compressive_strength,regression,2,HDRF A_p,5,4.958470707116119,0.909625471139048
+361237,concrete_compressive_strength,regression,2,HDRF A_p,10,4.651951629689945,0.9204535279478804
+361237,concrete_compressive_strength,regression,2,HDRF A_p,20,4.6574209235156765,0.9202663726141018
+361237,concrete_compressive_strength,regression,2,HDRF A_p,50,4.5956461660607175,0.9223674754182276
+361237,concrete_compressive_strength,regression,2,HDRF A_p,100,4.726333472579167,0.9178893928228348
+361237,concrete_compressive_strength,regression,2,HDRF A_p,200,4.620490338133194,0.9215258400655894
+361237,concrete_compressive_strength,regression,2,HDRF A_p,300,4.654834634719529,0.9203549009797756
+361237,concrete_compressive_strength,regression,2,HDRF A_p,400,4.636023164682436,0.9209973358277974
+361237,concrete_compressive_strength,regression,2,HDRF A_p,500,4.611321874949431,0.921836964449488
+361237,concrete_compressive_strength,regression,2,HDRF A_p,700,4.624305262646156,0.921396201623066
+361237,concrete_compressive_strength,regression,2,RF ze srodka,1,8.528085254041704,0.7326663617097185
+361237,concrete_compressive_strength,regression,2,RF ze srodka,2,7.063175524580787,0.81662060305392
+361237,concrete_compressive_strength,regression,2,RF ze srodka,5,5.696158862851213,0.8807345287603149
+361237,concrete_compressive_strength,regression,2,RF ze srodka,10,5.57531868518796,0.8857411270632426
+361237,concrete_compressive_strength,regression,2,RF ze srodka,20,5.154832131743476,0.9023258599379592
+361237,concrete_compressive_strength,regression,2,RF ze srodka,50,4.686817897558283,0.9192566615829548
+361237,concrete_compressive_strength,regression,2,RF ze srodka,100,4.575643001976786,0.9230418165130418
+361237,concrete_compressive_strength,regression,2,RF ze srodka,200,4.569135665448988,0.9232605559087356
+361237,concrete_compressive_strength,regression,2,RF ze srodka,300,4.5400065912371295,0.9242358929291932
+361237,concrete_compressive_strength,regression,2,RF ze srodka,400,4.511845556091999,0.9251728864948382
+361237,concrete_compressive_strength,regression,2,RF ze srodka,500,4.499229188141375,0.925590776015896
+361237,concrete_compressive_strength,regression,2,RF ze srodka,700,4.517066911450658,0.92499959819658
+361237,concrete_compressive_strength,regression,2,RF domyslny,1,6.6742153222089815,0.8362614388378312
+361237,concrete_compressive_strength,regression,2,RF domyslny,2,5.1403980198707,0.9028720913472178
+361237,concrete_compressive_strength,regression,2,RF domyslny,5,5.026733521647783,0.9071199868428786
+361237,concrete_compressive_strength,regression,2,RF domyslny,10,4.882510869862229,0.9123731943777176
+361237,concrete_compressive_strength,regression,2,RF domyslny,20,4.856800008696652,0.913293634188317
+361237,concrete_compressive_strength,regression,2,RF domyslny,50,4.583852848466684,0.9227654043501404
+361237,concrete_compressive_strength,regression,2,RF domyslny,100,4.495719240827385,0.9257068272645712
+361237,concrete_compressive_strength,regression,2,RF domyslny,200,4.40988068767536,0.9285167612198852
+361237,concrete_compressive_strength,regression,2,RF domyslny,300,4.45488491331517,0.9270502982785256
+361237,concrete_compressive_strength,regression,2,RF domyslny,400,4.457774334515864,0.926955637798997
+361237,concrete_compressive_strength,regression,2,RF domyslny,500,4.421614612328352,0.9281358462157688
+361237,concrete_compressive_strength,regression,2,RF domyslny,700,4.450812369714031,0.9271836148737896
+361237,concrete_compressive_strength,regression,3,HDRF A_p,1,8.270466998318074,0.7166575012287191
+361237,concrete_compressive_strength,regression,3,HDRF A_p,2,7.475983126688769,0.7684801253925064
+361237,concrete_compressive_strength,regression,3,HDRF A_p,5,5.533038802702523,0.8731825298410711
+361237,concrete_compressive_strength,regression,3,HDRF A_p,10,5.089640122576314,0.8926935556998266
+361237,concrete_compressive_strength,regression,3,HDRF A_p,20,5.016558216262924,0.895753047812996
+361237,concrete_compressive_strength,regression,3,HDRF A_p,50,4.707997152856471,0.908182801700093
+361237,concrete_compressive_strength,regression,3,HDRF A_p,100,4.718326874221531,0.907779451176586
+361237,concrete_compressive_strength,regression,3,HDRF A_p,200,4.603558983912469,0.9122112070900492
+361237,concrete_compressive_strength,regression,3,HDRF A_p,300,4.595547814776227,0.9125164834786336
+361237,concrete_compressive_strength,regression,3,HDRF A_p,400,4.609460029884407,0.9119859997096
+361237,concrete_compressive_strength,regression,3,HDRF A_p,500,4.629168558631591,0.9112317531000076
+361237,concrete_compressive_strength,regression,3,HDRF A_p,700,4.6290017016857625,0.9112381522325677
+361237,concrete_compressive_strength,regression,3,RF ze srodka,1,6.869870571434624,0.8044990988545281
+361237,concrete_compressive_strength,regression,3,RF ze srodka,2,6.785819791707985,0.8092536230409372
+361237,concrete_compressive_strength,regression,3,RF ze srodka,5,5.558982068866221,0.8719905003969914
+361237,concrete_compressive_strength,regression,3,RF ze srodka,10,4.985076762165501,0.8970573476432021
+361237,concrete_compressive_strength,regression,3,RF ze srodka,20,4.908582747349175,0.9001923369888545
+361237,concrete_compressive_strength,regression,3,RF ze srodka,50,4.882082288117844,0.9012671112218964
+361237,concrete_compressive_strength,regression,3,RF ze srodka,100,4.850039156981037,0.9025589077722448
+361237,concrete_compressive_strength,regression,3,RF ze srodka,200,4.770881889862818,0.9057136152565536
+361237,concrete_compressive_strength,regression,3,RF ze srodka,300,4.732429454511255,0.9072273523802714
+361237,concrete_compressive_strength,regression,3,RF ze srodka,400,4.748300986039356,0.9066040306200188
+361237,concrete_compressive_strength,regression,3,RF ze srodka,500,4.725619820495171,0.907494146957008
+361237,concrete_compressive_strength,regression,3,RF ze srodka,700,4.725345179014087,0.9075048990730004
+361237,concrete_compressive_strength,regression,3,RF domyslny,1,6.358099625964216,0.8325418415775762
+361237,concrete_compressive_strength,regression,3,RF domyslny,2,6.300513359952821,0.8355614921826723
+361237,concrete_compressive_strength,regression,3,RF domyslny,5,5.082526515877538,0.8929933027857178
+361237,concrete_compressive_strength,regression,3,RF domyslny,10,4.952103139886883,0.8984146651933126
+361237,concrete_compressive_strength,regression,3,RF domyslny,20,4.814526152020778,0.9039806517611964
+361237,concrete_compressive_strength,regression,3,RF domyslny,50,4.850804119127488,0.9025281679687576
+361237,concrete_compressive_strength,regression,3,RF domyslny,100,4.828832630611229,0.9034091563759362
+361237,concrete_compressive_strength,regression,3,RF domyslny,200,4.780293110834121,0.9053412626257836
+361237,concrete_compressive_strength,regression,3,RF domyslny,300,4.8304862842655,0.9033429891825496
+361237,concrete_compressive_strength,regression,3,RF domyslny,400,4.808292066118448,0.9042291519468996
+361237,concrete_compressive_strength,regression,3,RF domyslny,500,4.799093084775038,0.9045952493035287
+361237,concrete_compressive_strength,regression,3,RF domyslny,700,4.771787400503674,0.9056778208567222
+361237,concrete_compressive_strength,regression,4,HDRF A_p,1,6.200665408211279,0.8686719717956778
+361237,concrete_compressive_strength,regression,4,HDRF A_p,2,5.715777308102512,0.8884084193535808
+361237,concrete_compressive_strength,regression,4,HDRF A_p,5,5.762178841575492,0.8865892307617276
+361237,concrete_compressive_strength,regression,4,HDRF A_p,10,5.742016185703077,0.8873815219079246
+361237,concrete_compressive_strength,regression,4,HDRF A_p,20,5.563222516232015,0.8942857114182271
+361237,concrete_compressive_strength,regression,4,HDRF A_p,50,5.362987987481634,0.9017586147219312
+361237,concrete_compressive_strength,regression,4,HDRF A_p,100,5.383471510049166,0.9010067306577864
+361237,concrete_compressive_strength,regression,4,HDRF A_p,200,5.420141718480751,0.8996535267733488
+361237,concrete_compressive_strength,regression,4,HDRF A_p,300,5.401213432018667,0.9003531654020279
+361237,concrete_compressive_strength,regression,4,HDRF A_p,400,5.398929727180594,0.9004374116006277
+361237,concrete_compressive_strength,regression,4,HDRF A_p,500,5.35113949872991,0.9021922260300532
+361237,concrete_compressive_strength,regression,4,HDRF A_p,700,5.39747364481265,0.9004911080877229
+361237,concrete_compressive_strength,regression,4,RF ze srodka,1,6.692265731053021,0.8470226322515861
+361237,concrete_compressive_strength,regression,4,RF ze srodka,2,6.477029938661519,0.856704471579557
+361237,concrete_compressive_strength,regression,4,RF ze srodka,5,5.608777803557763,0.8925473080332559
+361237,concrete_compressive_strength,regression,4,RF ze srodka,10,5.64099165133347,0.8913094607898334
+361237,concrete_compressive_strength,regression,4,RF ze srodka,20,5.495696274301807,0.8968364507482545
+361237,concrete_compressive_strength,regression,4,RF ze srodka,50,5.592857622857331,0.8931564384073523
+361237,concrete_compressive_strength,regression,4,RF ze srodka,100,5.499125430961417,0.896707668398007
+361237,concrete_compressive_strength,regression,4,RF ze srodka,200,5.562035556003097,0.8943308166678721
+361237,concrete_compressive_strength,regression,4,RF ze srodka,300,5.535324707443375,0.895343300739316
+361237,concrete_compressive_strength,regression,4,RF ze srodka,400,5.535614951319727,0.8953323251365954
+361237,concrete_compressive_strength,regression,4,RF ze srodka,500,5.506877017681889,0.8964162606836932
+361237,concrete_compressive_strength,regression,4,RF ze srodka,700,5.489145100323815,0.8970822574685982
+361237,concrete_compressive_strength,regression,4,RF domyslny,1,8.563549973366817,0.7495110904150883
+361237,concrete_compressive_strength,regression,4,RF domyslny,2,7.278629951388543,0.8190410324312181
+361237,concrete_compressive_strength,regression,4,RF domyslny,5,6.182096879506791,0.869457344599949
+361237,concrete_compressive_strength,regression,4,RF domyslny,10,6.032304587794495,0.8757068044893381
+361237,concrete_compressive_strength,regression,4,RF domyslny,20,6.041186289240004,0.875340527312514
+361237,concrete_compressive_strength,regression,4,RF domyslny,50,5.629848276351828,0.8917384573957676
+361237,concrete_compressive_strength,regression,4,RF domyslny,100,5.657489287350714,0.8906727787423238
+361237,concrete_compressive_strength,regression,4,RF domyslny,200,5.505410297835682,0.8964714310073322
+361237,concrete_compressive_strength,regression,4,RF domyslny,300,5.550887027465493,0.8947539981625208
+361237,concrete_compressive_strength,regression,4,RF domyslny,400,5.539983204174507,0.8951670696873755
+361237,concrete_compressive_strength,regression,4,RF domyslny,500,5.5150541400718485,0.8961084107803946
+361237,concrete_compressive_strength,regression,4,RF domyslny,700,5.516952869793614,0.8960368626141958
+361237,concrete_compressive_strength,regression,5,HDRF A_p,1,8.22514656294505,0.7325827564650027
+361237,concrete_compressive_strength,regression,5,HDRF A_p,2,7.902404490984653,0.7531571065528668
+361237,concrete_compressive_strength,regression,5,HDRF A_p,5,7.201170629145036,0.7950214955104726
+361237,concrete_compressive_strength,regression,5,HDRF A_p,10,6.652933726890427,0.8250441326123426
+361237,concrete_compressive_strength,regression,5,HDRF A_p,20,6.163435629427306,0.8498422173843077
+361237,concrete_compressive_strength,regression,5,HDRF A_p,50,6.148927495370579,0.8505482993068504
+361237,concrete_compressive_strength,regression,5,HDRF A_p,100,6.291729285202504,0.8435260041952276
+361237,concrete_compressive_strength,regression,5,HDRF A_p,200,6.222448004538609,0.8469530533025944
+361237,concrete_compressive_strength,regression,5,HDRF A_p,300,6.157459287910942,0.8501332755432649
+361237,concrete_compressive_strength,regression,5,HDRF A_p,400,6.1303549547603176,0.8514497592285906
+361237,concrete_compressive_strength,regression,5,HDRF A_p,500,6.123647985974607,0.8517746268155346
+361237,concrete_compressive_strength,regression,5,HDRF A_p,700,6.090453955751105,0.8533772212962698
+361237,concrete_compressive_strength,regression,5,RF ze srodka,1,9.46111129037952,0.6461767075772198
+361237,concrete_compressive_strength,regression,5,RF ze srodka,2,7.738833790294587,0.763270077591161
+361237,concrete_compressive_strength,regression,5,RF ze srodka,5,6.5455072263090335,0.830648623661249
+361237,concrete_compressive_strength,regression,5,RF ze srodka,10,6.452399838150477,0.8354322768783805
+361237,concrete_compressive_strength,regression,5,RF ze srodka,20,6.447063983817882,0.8357043450518601
+361237,concrete_compressive_strength,regression,5,RF ze srodka,50,6.23600097091176,0.8462856313981644
+361237,concrete_compressive_strength,regression,5,RF ze srodka,100,6.204095763396469,0.8478545031677731
+361237,concrete_compressive_strength,regression,5,RF ze srodka,200,6.1582319374170815,0.8500956620698255
+361237,concrete_compressive_strength,regression,5,RF ze srodka,300,6.131154605945702,0.8514110025417589
+361237,concrete_compressive_strength,regression,5,RF ze srodka,400,6.149825064940914,0.8505046646764396
+361237,concrete_compressive_strength,regression,5,RF ze srodka,500,6.1512451893303455,0.8504356134491088
+361237,concrete_compressive_strength,regression,5,RF ze srodka,700,6.133885481985917,0.8512786070867909
+361237,concrete_compressive_strength,regression,5,RF domyslny,1,8.352578207328223,0.7242324131848912
+361237,concrete_compressive_strength,regression,5,RF domyslny,2,8.057493976193214,0.7433731481905068
+361237,concrete_compressive_strength,regression,5,RF domyslny,5,6.995399119958018,0.8065685384436595
+361237,concrete_compressive_strength,regression,5,RF domyslny,10,6.820913024838882,0.8160977084967389
+361237,concrete_compressive_strength,regression,5,RF domyslny,20,6.453906449106561,0.8353554160243217
+361237,concrete_compressive_strength,regression,5,RF domyslny,50,6.27503179861267,0.8443554281593091
+361237,concrete_compressive_strength,regression,5,RF domyslny,100,6.250892089108013,0.8455506373531829
+361237,concrete_compressive_strength,regression,5,RF domyslny,200,6.202568525115068,0.8479294000862234
+361237,concrete_compressive_strength,regression,5,RF domyslny,300,6.165234656707348,0.8497545463552355
+361237,concrete_compressive_strength,regression,5,RF domyslny,400,6.156552153060227,0.8501774298959404
+361237,concrete_compressive_strength,regression,5,RF domyslny,500,6.152275580904822,0.8503855023621891
+361237,concrete_compressive_strength,regression,5,RF domyslny,700,6.149820986746128,0.8505048629490372
+361237,concrete_compressive_strength,regression,6,HDRF A_p,1,6.284827917269448,0.8655442618437514
+361237,concrete_compressive_strength,regression,6,HDRF A_p,2,5.1896538250345,0.9083211117775264
+361237,concrete_compressive_strength,regression,6,HDRF A_p,5,4.881812959805004,0.9188749772800572
+361237,concrete_compressive_strength,regression,6,HDRF A_p,10,4.740267562650839,0.9235111253468028
+361237,concrete_compressive_strength,regression,6,HDRF A_p,20,4.538220834013643,0.9298926082723468
+361237,concrete_compressive_strength,regression,6,HDRF A_p,50,4.536450881531516,0.9299472828062628
+361237,concrete_compressive_strength,regression,6,HDRF A_p,100,4.570845740116564,0.9288809922341684
+361237,concrete_compressive_strength,regression,6,HDRF A_p,200,4.5787703286976935,0.9286341768906112
+361237,concrete_compressive_strength,regression,6,HDRF A_p,300,4.546536602975022,0.9296354453748712
+361237,concrete_compressive_strength,regression,6,HDRF A_p,400,4.558364843703203,0.9292688491710548
+361237,concrete_compressive_strength,regression,6,HDRF A_p,500,4.526013771286065,0.930269255585212
+361237,concrete_compressive_strength,regression,6,HDRF A_p,700,4.522610875861087,0.9303740706568936
+361237,concrete_compressive_strength,regression,6,RF ze srodka,1,7.5245260063523105,0.8072693196159071
+361237,concrete_compressive_strength,regression,6,RF ze srodka,2,6.202436874073037,0.8690464532836552
+361237,concrete_compressive_strength,regression,6,RF ze srodka,5,5.204349808602612,0.9078011468132082
+361237,concrete_compressive_strength,regression,6,RF ze srodka,10,4.874891639830931,0.9191048485223602
+361237,concrete_compressive_strength,regression,6,RF ze srodka,20,4.502141215257739,0.931002908228792
+361237,concrete_compressive_strength,regression,6,RF ze srodka,50,4.536047882415407,0.9299597286278436
+361237,concrete_compressive_strength,regression,6,RF ze srodka,100,4.567795304595518,0.928975885638642
+361237,concrete_compressive_strength,regression,6,RF ze srodka,200,4.515176189289489,0.930602797601622
+361237,concrete_compressive_strength,regression,6,RF ze srodka,300,4.485837678202158,0.9315017197067036
+361237,concrete_compressive_strength,regression,6,RF ze srodka,400,4.491569091805655,0.9313265716942808
+361237,concrete_compressive_strength,regression,6,RF ze srodka,500,4.478401245548199,0.9317286385870176
+361237,concrete_compressive_strength,regression,6,RF ze srodka,700,4.496996489837835,0.9311605080272732
+361237,concrete_compressive_strength,regression,6,RF domyslny,1,5.706229001256982,0.8891614200918614
+361237,concrete_compressive_strength,regression,6,RF domyslny,2,5.276104303263399,0.9052412540626104
+361237,concrete_compressive_strength,regression,6,RF domyslny,5,4.910342275852404,0.9179240173683552
+361237,concrete_compressive_strength,regression,6,RF domyslny,10,4.454196488584356,0.9324646271446324
+361237,concrete_compressive_strength,regression,6,RF domyslny,20,4.423030019102798,0.933406424505742
+361237,concrete_compressive_strength,regression,6,RF domyslny,50,4.480162046790111,0.9316749426702454
+361237,concrete_compressive_strength,regression,6,RF domyslny,100,4.450361287186403,0.932580877179165
+361237,concrete_compressive_strength,regression,6,RF domyslny,200,4.3894092180426485,0.934414972922226
+361237,concrete_compressive_strength,regression,6,RF domyslny,300,4.407103252593653,0.933885150964358
+361237,concrete_compressive_strength,regression,6,RF domyslny,400,4.405852060062508,0.9339226861242922
+361237,concrete_compressive_strength,regression,6,RF domyslny,500,4.401029801123936,0.9340672518220938
+361237,concrete_compressive_strength,regression,6,RF domyslny,700,4.4320449723606,0.933134687814982
+361237,concrete_compressive_strength,regression,7,HDRF A_p,1,8.647532085665912,0.7478643637979143
+361237,concrete_compressive_strength,regression,7,HDRF A_p,2,6.454937053245166,0.8595137270725235
+361237,concrete_compressive_strength,regression,7,HDRF A_p,5,5.247378139256308,0.9071601155493264
+361237,concrete_compressive_strength,regression,7,HDRF A_p,10,4.749112729189111,0.9239542714601484
+361237,concrete_compressive_strength,regression,7,HDRF A_p,20,4.268218254932803,0.9385752912726556
+361237,concrete_compressive_strength,regression,7,HDRF A_p,50,4.085004928660426,0.9437354256632058
+361237,concrete_compressive_strength,regression,7,HDRF A_p,100,4.060928306636239,0.9443967070048126
+361237,concrete_compressive_strength,regression,7,HDRF A_p,200,3.98904241149388,0.9463478444043188
+361237,concrete_compressive_strength,regression,7,HDRF A_p,300,4.027250553250462,0.9453151320680688
+361237,concrete_compressive_strength,regression,7,HDRF A_p,400,4.0106122767504,0.945766051338479
+361237,concrete_compressive_strength,regression,7,HDRF A_p,500,4.011258023089121,0.9457485855797612
+361237,concrete_compressive_strength,regression,7,HDRF A_p,700,4.021270614637074,0.9454774112031388
+361237,concrete_compressive_strength,regression,7,RF ze srodka,1,7.070165055526943,0.8314576778565274
+361237,concrete_compressive_strength,regression,7,RF ze srodka,2,5.814345310416038,0.8860140011497958
+361237,concrete_compressive_strength,regression,7,RF ze srodka,5,5.137148597516885,0.9110196469500188
+361237,concrete_compressive_strength,regression,7,RF ze srodka,10,4.227428709822285,0.939743701062091
+361237,concrete_compressive_strength,regression,7,RF ze srodka,20,4.144862155167022,0.942074465260538
+361237,concrete_compressive_strength,regression,7,RF ze srodka,50,4.04522569262444,0.944825884235791
+361237,concrete_compressive_strength,regression,7,RF ze srodka,100,3.904322536596915,0.9486025890094724
+361237,concrete_compressive_strength,regression,7,RF ze srodka,200,3.9018429293330175,0.9486678525334844
+361237,concrete_compressive_strength,regression,7,RF ze srodka,300,3.9539990234003786,0.9472863627886532
+361237,concrete_compressive_strength,regression,7,RF ze srodka,400,3.926466969084306,0.948017906674338
+361237,concrete_compressive_strength,regression,7,RF ze srodka,500,3.9305823294381503,0.9479088839035296
+361237,concrete_compressive_strength,regression,7,RF ze srodka,700,3.926789683123951,0.9480093615670766
+361237,concrete_compressive_strength,regression,7,RF domyslny,1,5.998362523362582,0.8786847807916048
+361237,concrete_compressive_strength,regression,7,RF domyslny,2,4.79366546715902,0.9225207668430536
+361237,concrete_compressive_strength,regression,7,RF domyslny,5,4.380539108740382,0.9352998940429522
+361237,concrete_compressive_strength,regression,7,RF domyslny,10,4.008214265582592,0.9458308866927808
+361237,concrete_compressive_strength,regression,7,RF domyslny,20,4.024452195714314,0.945391101836601
+361237,concrete_compressive_strength,regression,7,RF domyslny,50,3.8271062015552384,0.9506154732970904
+361237,concrete_compressive_strength,regression,7,RF domyslny,100,3.856827340258874,0.9498454587810752
+361237,concrete_compressive_strength,regression,7,RF domyslny,200,3.796741779552492,0.9513960024243592
+361237,concrete_compressive_strength,regression,7,RF domyslny,300,3.8179573343343134,0.9508513028847304
+361237,concrete_compressive_strength,regression,7,RF domyslny,400,3.8496935680343656,0.9500308236666704
+361237,concrete_compressive_strength,regression,7,RF domyslny,500,3.834963158456551,0.9504124946666636
+361237,concrete_compressive_strength,regression,7,RF domyslny,700,3.8101601711138606,0.9510518442040958
+361237,concrete_compressive_strength,regression,8,HDRF A_p,1,6.906019704889901,0.817066146344749
+361237,concrete_compressive_strength,regression,8,HDRF A_p,2,7.147819080964706,0.8040318197067885
+361237,concrete_compressive_strength,regression,8,HDRF A_p,5,5.286192152751203,0.8928173850944238
+361237,concrete_compressive_strength,regression,8,HDRF A_p,10,4.954145269678031,0.9058596234141674
+361237,concrete_compressive_strength,regression,8,HDRF A_p,20,4.524489804036843,0.9214804712174364
+361237,concrete_compressive_strength,regression,8,HDRF A_p,50,4.476772358925668,0.923127947041585
+361237,concrete_compressive_strength,regression,8,HDRF A_p,100,4.444473390635459,0.9242331769018288
+361237,concrete_compressive_strength,regression,8,HDRF A_p,200,4.436386365088574,0.9245086519602116
+361237,concrete_compressive_strength,regression,8,HDRF A_p,300,4.391995725108711,0.9260118319444436
+361237,concrete_compressive_strength,regression,8,HDRF A_p,400,4.355377088228475,0.927240453886666
+361237,concrete_compressive_strength,regression,8,HDRF A_p,500,4.349474692645613,0.9274375273507222
+361237,concrete_compressive_strength,regression,8,HDRF A_p,700,4.362004475283746,0.9270188553706532
+361237,concrete_compressive_strength,regression,8,RF ze srodka,1,7.29719229225483,0.7957556561885976
+361237,concrete_compressive_strength,regression,8,RF ze srodka,2,6.64252560720164,0.8307592538049859
+361237,concrete_compressive_strength,regression,8,RF ze srodka,5,4.61772087310353,0.9182112045520916
+361237,concrete_compressive_strength,regression,8,RF ze srodka,10,4.401497098781792,0.9256913627646068
+361237,concrete_compressive_strength,regression,8,RF ze srodka,20,4.05977455800499,0.9367817758423186
+361237,concrete_compressive_strength,regression,8,RF ze srodka,50,4.087809483624463,0.9359056495492842
+361237,concrete_compressive_strength,regression,8,RF ze srodka,100,4.181227304415184,0.9329427078030808
+361237,concrete_compressive_strength,regression,8,RF ze srodka,200,4.095970635629635,0.9356494703428287
+361237,concrete_compressive_strength,regression,8,RF ze srodka,300,4.076906955217304,0.9362470835682216
+361237,concrete_compressive_strength,regression,8,RF ze srodka,400,4.047986433538452,0.9371483687911116
+361237,concrete_compressive_strength,regression,8,RF ze srodka,500,4.018793215038993,0.9380516451185776
+361237,concrete_compressive_strength,regression,8,RF ze srodka,700,4.03022307374628,0.9376987691160796
+361237,concrete_compressive_strength,regression,8,RF domyslny,1,6.532258932562687,0.8363314481597065
+361237,concrete_compressive_strength,regression,8,RF domyslny,2,5.531706404295386,0.8826301091884101
+361237,concrete_compressive_strength,regression,8,RF domyslny,5,4.68994871488399,0.9156326041097914
+361237,concrete_compressive_strength,regression,8,RF domyslny,10,4.151784034268475,0.9338837876504053
+361237,concrete_compressive_strength,regression,8,RF domyslny,20,4.1274248335789645,0.934657341104104
+361237,concrete_compressive_strength,regression,8,RF domyslny,50,4.012239109219234,0.9382535390568892
+361237,concrete_compressive_strength,regression,8,RF domyslny,100,3.953244921240265,0.9400559750688982
+361237,concrete_compressive_strength,regression,8,RF domyslny,200,3.910953511604088,0.9413316648635032
+361237,concrete_compressive_strength,regression,8,RF domyslny,300,3.920618842210857,0.9410413266933678
+361237,concrete_compressive_strength,regression,8,RF domyslny,400,3.8855648467911807,0.9420909047659688
+361237,concrete_compressive_strength,regression,8,RF domyslny,500,3.88004345460636,0.942255365617264
+361237,concrete_compressive_strength,regression,8,RF domyslny,700,3.899746015675049,0.9416674310651544
+361237,concrete_compressive_strength,regression,9,HDRF A_p,1,7.612813540206974,0.7840517901137629
+361237,concrete_compressive_strength,regression,9,HDRF A_p,2,6.016643098843256,0.8651137368107946
+361237,concrete_compressive_strength,regression,9,HDRF A_p,5,5.348650580354027,0.8934023386791332
+361237,concrete_compressive_strength,regression,9,HDRF A_p,10,5.042135262772654,0.9052698539494354
+361237,concrete_compressive_strength,regression,9,HDRF A_p,20,4.720332164352382,0.9169758680213808
+361237,concrete_compressive_strength,regression,9,HDRF A_p,50,4.57119146009752,0.9221393462202684
+361237,concrete_compressive_strength,regression,9,HDRF A_p,100,4.52245882095418,0.9237906136032628
+361237,concrete_compressive_strength,regression,9,HDRF A_p,200,4.565000498691093,0.922350103476132
+361237,concrete_compressive_strength,regression,9,HDRF A_p,300,4.607715140530023,0.9208901671253832
+361237,concrete_compressive_strength,regression,9,HDRF A_p,400,4.609732262711296,0.9208208880479116
+361237,concrete_compressive_strength,regression,9,HDRF A_p,500,4.586396839114103,0.921620501277892
+361237,concrete_compressive_strength,regression,9,HDRF A_p,700,4.5901494728969,0.9214921870936148
+361237,concrete_compressive_strength,regression,9,RF ze srodka,1,7.335970741832828,0.799472285583276
+361237,concrete_compressive_strength,regression,9,RF ze srodka,2,6.608129597965128,0.8372892203103791
+361237,concrete_compressive_strength,regression,9,RF ze srodka,5,5.777852549317012,0.8756080913482271
+361237,concrete_compressive_strength,regression,9,RF ze srodka,10,5.0476685476389775,0.9050618244262147
+361237,concrete_compressive_strength,regression,9,RF ze srodka,20,4.442277456408136,0.926468981209381
+361237,concrete_compressive_strength,regression,9,RF ze srodka,50,4.242142970407817,0.932945207167398
+361237,concrete_compressive_strength,regression,9,RF ze srodka,100,4.296276227129252,0.9312229386965968
+361237,concrete_compressive_strength,regression,9,RF ze srodka,200,4.33862061727061,0.9298605147801252
+361237,concrete_compressive_strength,regression,9,RF ze srodka,300,4.33909412134896,0.9298452043174104
+361237,concrete_compressive_strength,regression,9,RF ze srodka,400,4.359387159664583,0.9291874711670176
+361237,concrete_compressive_strength,regression,9,RF ze srodka,500,4.35660871889731,0.9292777066571304
+361237,concrete_compressive_strength,regression,9,RF ze srodka,700,4.34774522898943,0.9295651819465014
+361237,concrete_compressive_strength,regression,9,RF domyslny,1,7.365912652675054,0.7978320293024393
+361237,concrete_compressive_strength,regression,9,RF domyslny,2,5.590424267308392,0.8835475151909196
+361237,concrete_compressive_strength,regression,9,RF domyslny,5,4.346933962311221,0.9295914650365708
+361237,concrete_compressive_strength,regression,9,RF domyslny,10,4.3577106717232725,0.9292419253914226
+361237,concrete_compressive_strength,regression,9,RF domyslny,20,4.385786121601738,0.9283272413502
+361237,concrete_compressive_strength,regression,9,RF domyslny,50,4.23038533717695,0.9333163936565024
+361237,concrete_compressive_strength,regression,9,RF domyslny,100,4.264521673273419,0.932235868810342
+361237,concrete_compressive_strength,regression,9,RF domyslny,200,4.284610441094234,0.9315959357452384
+361237,concrete_compressive_strength,regression,9,RF domyslny,300,4.274176830705732,0.931928676555722
+361237,concrete_compressive_strength,regression,9,RF domyslny,400,4.245862971832108,0.932827552813351
+361237,concrete_compressive_strength,regression,9,RF domyslny,500,4.249584732862005,0.9327097396064672
+361237,concrete_compressive_strength,regression,9,RF domyslny,700,4.2753678477372254,0.9318907345591187
+361237,concrete_compressive_strength,regression,0,ET ze srodka,1,8.593768072901211,0.7293251406958449
+361237,concrete_compressive_strength,regression,0,ET ze srodka,2,6.992432107691367,0.8208003410962925
+361237,concrete_compressive_strength,regression,0,ET ze srodka,5,6.752001407761129,0.8329118269877634
+361237,concrete_compressive_strength,regression,0,ET ze srodka,10,6.405837534348622,0.8496053103999972
+361237,concrete_compressive_strength,regression,0,ET ze srodka,20,5.976074503619421,0.8691081311924836
+361237,concrete_compressive_strength,regression,0,ET ze srodka,50,5.8499079054739,0.8745765564925635
+361237,concrete_compressive_strength,regression,0,ET ze srodka,100,5.725508665972683,0.8798541388172583
+361237,concrete_compressive_strength,regression,0,ET ze srodka,200,5.650987243851583,0.8829613467082071
+361237,concrete_compressive_strength,regression,0,ET ze srodka,300,5.645730947287945,0.883178973729282
+361237,concrete_compressive_strength,regression,0,ET ze srodka,400,5.682576669226158,0.8816491803889839
+361237,concrete_compressive_strength,regression,0,ET ze srodka,500,5.6916989474552055,0.8812688966775892
+361237,concrete_compressive_strength,regression,0,ET ze srodka,700,5.706823123770605,0.8806370656659894
+361237,concrete_compressive_strength,regression,1,ET ze srodka,1,10.310804933641583,0.6642546988815436
+361237,concrete_compressive_strength,regression,1,ET ze srodka,2,7.925258247846069,0.8016411199832483
+361237,concrete_compressive_strength,regression,1,ET ze srodka,5,6.136966880749611,0.8810587876181503
+361237,concrete_compressive_strength,regression,1,ET ze srodka,10,5.661681491977785,0.8987685006387685
+361237,concrete_compressive_strength,regression,1,ET ze srodka,20,5.513006708669809,0.9040153371289827
+361237,concrete_compressive_strength,regression,1,ET ze srodka,50,5.155678555690171,0.9160546843434698
+361237,concrete_compressive_strength,regression,1,ET ze srodka,100,5.169319358226597,0.9156098946691589
+361237,concrete_compressive_strength,regression,1,ET ze srodka,200,5.080874857532967,0.9184729367459596
+361237,concrete_compressive_strength,regression,1,ET ze srodka,300,5.105905847273892,0.9176676699699995
+361237,concrete_compressive_strength,regression,1,ET ze srodka,400,5.058093207557408,0.9192024005246603
+361237,concrete_compressive_strength,regression,1,ET ze srodka,500,5.069781764686028,0.9188285447983127
+361237,concrete_compressive_strength,regression,1,ET ze srodka,700,5.076640962828474,0.9186087531921442
+361237,concrete_compressive_strength,regression,2,ET ze srodka,1,6.630595244315144,0.8383947080946155
+361237,concrete_compressive_strength,regression,2,ET ze srodka,2,5.6371481011446845,0.8831928487622718
+361237,concrete_compressive_strength,regression,2,ET ze srodka,5,5.355911894134213,0.8945570881252671
+361237,concrete_compressive_strength,regression,2,ET ze srodka,10,5.3007425405683355,0.8967181605446877
+361237,concrete_compressive_strength,regression,2,ET ze srodka,20,4.809466672453567,0.914975442255819
+361237,concrete_compressive_strength,regression,2,ET ze srodka,50,4.582847271432416,0.9227992871205241
+361237,concrete_compressive_strength,regression,2,ET ze srodka,100,4.553593963191068,0.9237817193353624
+361237,concrete_compressive_strength,regression,2,ET ze srodka,200,4.552272592486803,0.9238259472535847
+361237,concrete_compressive_strength,regression,2,ET ze srodka,300,4.537525651025878,0.9243186746863756
+361237,concrete_compressive_strength,regression,2,ET ze srodka,400,4.516224985203491,0.9250275539135763
+361237,concrete_compressive_strength,regression,2,ET ze srodka,500,4.538108213704639,0.9242992403297465
+361237,concrete_compressive_strength,regression,2,ET ze srodka,700,4.52707166587745,0.9246669967118265
+361237,concrete_compressive_strength,regression,3,ET ze srodka,1,7.934976279653813,0.7391787816687778
+361237,concrete_compressive_strength,regression,3,ET ze srodka,2,6.104442919260269,0.8456368160781503
+361237,concrete_compressive_strength,regression,3,ET ze srodka,5,5.254006178024459,0.8856508839348592
+361237,concrete_compressive_strength,regression,3,ET ze srodka,10,4.793644176415211,0.9048117721396755
+361237,concrete_compressive_strength,regression,3,ET ze srodka,20,4.39670348617043,0.9199233291797477
+361237,concrete_compressive_strength,regression,3,ET ze srodka,50,4.561996411786497,0.9137892283735567
+361237,concrete_compressive_strength,regression,3,ET ze srodka,100,4.591144436617671,0.9126840536853799
+361237,concrete_compressive_strength,regression,3,ET ze srodka,200,4.615278907890476,0.9117636456872682
+361237,concrete_compressive_strength,regression,3,ET ze srodka,300,4.615590400557967,0.9117517348556907
+361237,concrete_compressive_strength,regression,3,ET ze srodka,400,4.660833475219138,0.9100131962062702
+361237,concrete_compressive_strength,regression,3,ET ze srodka,500,4.676220748649206,0.9094180506356591
+361237,concrete_compressive_strength,regression,3,ET ze srodka,700,4.670269059303773,0.9096484813918108
+361237,concrete_compressive_strength,regression,4,ET ze srodka,1,9.344735832521906,0.7017263512888217
+361237,concrete_compressive_strength,regression,4,ET ze srodka,2,7.324796018644921,0.8167382205437612
+361237,concrete_compressive_strength,regression,4,ET ze srodka,5,5.94178470196755,0.879409067936033
+361237,concrete_compressive_strength,regression,4,ET ze srodka,10,5.313309940776803,0.9035702302115031
+361237,concrete_compressive_strength,regression,4,ET ze srodka,20,5.338216467960923,0.9026640681945513
+361237,concrete_compressive_strength,regression,4,ET ze srodka,50,5.315692901127252,0.9034837154591842
+361237,concrete_compressive_strength,regression,4,ET ze srodka,100,5.273023148134261,0.9050269937975675
+361237,concrete_compressive_strength,regression,4,ET ze srodka,200,5.181931752872246,0.9082799659645133
+361237,concrete_compressive_strength,regression,4,ET ze srodka,300,5.192760597447194,0.9078962249876343
+361237,concrete_compressive_strength,regression,4,ET ze srodka,400,5.1946287201325045,0.9078299434411536
+361237,concrete_compressive_strength,regression,4,ET ze srodka,500,5.217957827863485,0.9070002119331176
+361237,concrete_compressive_strength,regression,4,ET ze srodka,700,5.190508254702482,0.9079761070755141
+361237,concrete_compressive_strength,regression,5,ET ze srodka,1,9.209329461789299,0.664758220468761
+361237,concrete_compressive_strength,regression,5,ET ze srodka,2,7.400840900712862,0.7834968330915039
+361237,concrete_compressive_strength,regression,5,ET ze srodka,5,6.73861786395017,0.8205085462244256
+361237,concrete_compressive_strength,regression,5,ET ze srodka,10,6.422925818402641,0.8369323060668183
+361237,concrete_compressive_strength,regression,5,ET ze srodka,20,6.099490547427505,0.8529418011648622
+361237,concrete_compressive_strength,regression,5,ET ze srodka,50,5.920178028332776,0.8614611268635273
+361237,concrete_compressive_strength,regression,5,ET ze srodka,100,5.772622424820755,0.8682810010391144
+361237,concrete_compressive_strength,regression,5,ET ze srodka,200,5.8208269199775415,0.8660719674225911
+361237,concrete_compressive_strength,regression,5,ET ze srodka,300,5.851488312297793,0.86465731092946
+361237,concrete_compressive_strength,regression,5,ET ze srodka,400,5.886027723122071,0.8630548286308675
+361237,concrete_compressive_strength,regression,5,ET ze srodka,500,5.920531658084606,0.8614445756955407
+361237,concrete_compressive_strength,regression,5,ET ze srodka,700,5.91492839366419,0.8617067127279736
+361237,concrete_compressive_strength,regression,6,ET ze srodka,1,8.898538489572832,0.7304558404584479
+361237,concrete_compressive_strength,regression,6,ET ze srodka,2,6.829306309304935,0.8412382988062059
+361237,concrete_compressive_strength,regression,6,ET ze srodka,5,5.457250221628511,0.8986227995751519
+361237,concrete_compressive_strength,regression,6,ET ze srodka,10,4.722477489520845,0.9240841686376344
+361237,concrete_compressive_strength,regression,6,ET ze srodka,20,4.787070340907218,0.9219932512069015
+361237,concrete_compressive_strength,regression,6,ET ze srodka,50,4.567219731297512,0.9289937835545785
+361237,concrete_compressive_strength,regression,6,ET ze srodka,100,4.6554881798915915,0.9262226560593338
+361237,concrete_compressive_strength,regression,6,ET ze srodka,200,4.530758008525329,0.9301229932908472
+361237,concrete_compressive_strength,regression,6,ET ze srodka,300,4.509087870308586,0.9307898235011637
+361237,concrete_compressive_strength,regression,6,ET ze srodka,400,4.471385912676392,0.931942362712836
+361237,concrete_compressive_strength,regression,6,ET ze srodka,500,4.484822919288159,0.9315327067300996
+361237,concrete_compressive_strength,regression,6,ET ze srodka,700,4.47141335895015,0.9319415272071053
+361237,concrete_compressive_strength,regression,7,ET ze srodka,1,7.9256056274863935,0.7882054479695273
+361237,concrete_compressive_strength,regression,7,ET ze srodka,2,6.447540246352211,0.859835513151887
+361237,concrete_compressive_strength,regression,7,ET ze srodka,5,5.204266961470473,0.9086793486355286
+361237,concrete_compressive_strength,regression,7,ET ze srodka,10,4.32414827206413,0.9369549458193734
+361237,concrete_compressive_strength,regression,7,ET ze srodka,20,4.2110389831868185,0.9402100222728803
+361237,concrete_compressive_strength,regression,7,ET ze srodka,50,4.017086626468617,0.9455908097838215
+361237,concrete_compressive_strength,regression,7,ET ze srodka,100,3.905274006264498,0.9485775352205779
+361237,concrete_compressive_strength,regression,7,ET ze srodka,200,3.8559504921390486,0.9498682614175992
+361237,concrete_compressive_strength,regression,7,ET ze srodka,300,3.8746787366492583,0.9493801018753306
+361237,concrete_compressive_strength,regression,7,ET ze srodka,400,3.8410522762597172,0.950254900519821
+361237,concrete_compressive_strength,regression,7,ET ze srodka,500,3.8570641133290096,0.9498393005540287
+361237,concrete_compressive_strength,regression,7,ET ze srodka,700,3.8413888702195536,0.9502461817456666
+361237,concrete_compressive_strength,regression,8,ET ze srodka,1,8.290059690701014,0.7363949220125591
+361237,concrete_compressive_strength,regression,8,ET ze srodka,2,6.435588074619367,0.8411398627684126
+361237,concrete_compressive_strength,regression,8,ET ze srodka,5,4.885188012263119,0.9084620836868286
+361237,concrete_compressive_strength,regression,8,ET ze srodka,10,4.85407613231196,0.9096243104073944
+361237,concrete_compressive_strength,regression,8,ET ze srodka,20,4.316206802066682,0.9285433015281177
+361237,concrete_compressive_strength,regression,8,ET ze srodka,50,4.401467728677932,0.9256923544476923
+361237,concrete_compressive_strength,regression,8,ET ze srodka,100,4.372588088223568,0.9266642747000475
+361237,concrete_compressive_strength,regression,8,ET ze srodka,200,4.303518651678345,0.9289627998306178
+361237,concrete_compressive_strength,regression,8,ET ze srodka,300,4.301313623178649,0.9290355769854909
+361237,concrete_compressive_strength,regression,8,ET ze srodka,400,4.291323744790133,0.9293648264991081
+361237,concrete_compressive_strength,regression,8,ET ze srodka,500,4.278503425654386,0.9297862408844879
+361237,concrete_compressive_strength,regression,8,ET ze srodka,700,4.266996117024962,0.9301634217678597
+361237,concrete_compressive_strength,regression,9,ET ze srodka,1,7.504921307660031,0.7901294462726587
+361237,concrete_compressive_strength,regression,9,ET ze srodka,2,6.1369415227084,0.8596659067822823
+361237,concrete_compressive_strength,regression,9,ET ze srodka,5,5.242224851251922,0.8976022267538266
+361237,concrete_compressive_strength,regression,9,ET ze srodka,10,5.04036661455337,0.9053362999729277
+361237,concrete_compressive_strength,regression,9,ET ze srodka,20,4.625493670320596,0.9202785104443589
+361237,concrete_compressive_strength,regression,9,ET ze srodka,50,4.5354119917877895,0.9233534324430679
+361237,concrete_compressive_strength,regression,9,ET ze srodka,100,4.324151078822362,0.9303275727311298
+361237,concrete_compressive_strength,regression,9,ET ze srodka,200,4.337293335312556,0.929903422718652
+361237,concrete_compressive_strength,regression,9,ET ze srodka,300,4.34394414412684,0.9296882856122309
+361237,concrete_compressive_strength,regression,9,ET ze srodka,400,4.367770612477346,0.928914852886505
+361237,concrete_compressive_strength,regression,9,ET ze srodka,500,4.367070992516585,0.9289376235900139
+361237,concrete_compressive_strength,regression,9,ET ze srodka,700,4.354251592003547,0.9293542140204443

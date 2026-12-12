@@ -1,0 +1,204 @@
+- RF domyslny: punkt odniesienia: HDRF bez losowania = RF ze scikit-learn
+- 1a: glebokosc jednostajna: D jednostajnie na {d_min, ..., D_full}
+- 1a: glebokosc log: D_full + 1 - D ~ LogUnif{1..m}: masa przy pelnym drzewie (A_p)
+- 1a: glebokosc waska: D = D_full / D_full-1 / D_full-2 z prawd. 0,8 / 0,17 / 0,03 (promotor)
+- 1a: glebokosc jednostajna od 1: kontrola: D jednostajnie na {1, ..., D_full} (Horn i in.), z plytkimi drzewami
+- 1b: lisc jednostajny: L jednostajnie na {1, ..., 5}
+- 1b: lisc log: L ~ LogUnif{1..5}, P(L=1) = 0,39 (A_p)
+- 1b: lisc waski: L = 1 / 2 / 3 z prawd. 0,8 / 0,17 / 0,03 (promotor)
+- 1c: naraz (D log_full, L log): kazde drzewo: max_depth i min_samples_leaf jednoczesnie
+- 1c: tryb 50/50 (D log_full, L log): kazde drzewo: max_depth (prawd. 0,5) albo min_samples_leaf
+
+=== credit (classification, X=(16714, 10)) ===
+  RF domyslny                                       5s  log_loss 0.49376  liscie 2650
+  1a: glebokosc jednostajna                         6s  log_loss 0.48578  liscie 2486
+  1a: glebokosc log                                 6s  log_loss 0.49708  liscie 2621
+  1a: glebokosc waska                               6s  log_loss 0.49547  liscie 2650
+  1a: glebokosc jednostajna od 1                    5s  log_loss 0.4804  liscie 1550
+  1b: lisc jednostajny                              5s  log_loss 0.48136  liscie 1585
+  1b: lisc log                                      6s  log_loss 0.4864  liscie 2021
+  1b: lisc waski                                    6s  log_loss 0.49205  liscie 2639
+  1c: naraz (D log_full, L log)                     6s  log_loss 0.48304  liscie 1960
+  1c: tryb 50/50 (D log_full, L log)                6s  log_loss 0.49079  liscie 2594
+
+=== Ailerons (regression, X=(13750, 33)) ===
+  RF domyslny                                      20s  rmse 0.00016195  liscie 4141
+  1a: glebokosc jednostajna                        21s  rmse 0.00016201  liscie 4028
+  1a: glebokosc log                                33s  rmse 0.00016199  liscie 4116
+  1a: glebokosc waska                              31s  rmse 0.00016194  liscie 4139
+  1a: glebokosc jednostajna od 1                   15s  rmse 0.00016757  liscie 2651
+  1b: lisc jednostajny                             17s  rmse 0.0001617  liscie 2096
+  1b: lisc log                                     19s  rmse 0.00016171  liscie 2995
+  1b: lisc waski                                   21s  rmse 0.00016184  liscie 4130
+  1c: naraz (D log_full, L log)                    20s  rmse 0.00016179  liscie 2966
+  1c: tryb 50/50 (D log_full, L log)               21s  rmse 0.0001619  liscie 4090
+
+=== eye_movements (classification, X=(7608, 19)) ===
+  RF domyslny                                       4s  log_loss 0.63427  liscie 1278
+  1a: glebokosc jednostajna                         5s  log_loss 0.6344  liscie 1180
+  1a: glebokosc log                                 5s  log_loss 0.63502  liscie 1258
+  1a: glebokosc waska                               5s  log_loss 0.63426  liscie 1278
+  1a: glebokosc jednostajna od 1                    4s  log_loss 0.64359  liscie 782
+  1b: lisc jednostajny                              5s  log_loss 0.63837  liscie 881
+  1b: lisc log                                      5s  log_loss 0.63643  liscie 1072
+  1b: lisc waski                                    5s  log_loss 0.63499  liscie 1274
+  1c: naraz (D log_full, L log)                     7s  log_loss 0.63672  liscie 1000
+  1c: tryb 50/50 (D log_full, L log)               10s  log_loss 0.63639  liscie 1237
+
+=== heloc (classification, X=(10000, 22)) ===
+  RF domyslny                                       9s  log_loss 0.5579  liscie 1494
+  1a: glebokosc jednostajna                        10s  log_loss 0.55509  liscie 1429
+  1a: glebokosc log                                 6s  log_loss 0.55641  liscie 1476
+  1a: glebokosc waska                               6s  log_loss 0.55743  liscie 1493
+  1a: glebokosc jednostajna od 1                    5s  log_loss 0.55638  liscie 983
+  1b: lisc jednostajny                              6s  log_loss 0.55488  liscie 973
+  1b: lisc log                                      5s  log_loss 0.55435  liscie 1212
+  1b: lisc waski                                    4s  log_loss 0.55734  liscie 1486
+  1c: naraz (D log_full, L log)                     4s  log_loss 0.55415  liscie 1188
+  1c: tryb 50/50 (D log_full, L log)                4s  log_loss 0.55529  liscie 1456
+
+=== default-of-credit-card-clients (classification, X=(13272, 20)) ===
+  RF domyslny                                       6s  log_loss 0.5844  liscie 2186
+  1a: glebokosc jednostajna                         6s  log_loss 0.57121  liscie 2041
+  1a: glebokosc log                                 6s  log_loss 0.57477  liscie 2153
+  1a: glebokosc waska                               7s  log_loss 0.58221  liscie 2184
+  1a: glebokosc jednostajna od 1                    5s  log_loss 0.56429  liscie 1612
+  1b: lisc jednostajny                              6s  log_loss 0.56692  liscie 1328
+  1b: lisc log                                      6s  log_loss 0.57093  liscie 1668
+  1b: lisc waski                                    7s  log_loss 0.57961  liscie 2175
+  1c: naraz (D log_full, L log)                     6s  log_loss 0.56766  liscie 1630
+  1c: tryb 50/50 (D log_full, L log)                6s  log_loss 0.57188  liscie 2126
+
+=== MagicTelescope (classification, X=(13376, 10)) ===
+  RF domyslny                                       7s  log_loss 0.32747  liscie 1189
+  1a: glebokosc jednostajna                         7s  log_loss 0.32745  liscie 1123
+  1a: glebokosc log                                 7s  log_loss 0.3304  liscie 1172
+  1a: glebokosc waska                               7s  log_loss 0.32726  liscie 1188
+  1a: glebokosc jednostajna od 1                    6s  log_loss 0.35641  liscie 769
+  1b: lisc jednostajny                              7s  log_loss 0.33071  liscie 845
+  1b: lisc log                                      7s  log_loss 0.32986  liscie 1011
+  1b: lisc waski                                    7s  log_loss 0.32757  liscie 1183
+  1c: naraz (D log_full, L log)                     7s  log_loss 0.32977  liscie 973
+  1c: tryb 50/50 (D log_full, L log)                7s  log_loss 0.32859  liscie 1150
+
+=== Bike_Sharing_Demand (regression, X=(17379, 6)) ===
+  RF domyslny                                       7s  rmse 102.51  liscie 9519
+  1a: glebokosc jednostajna                         7s  rmse 102.03  liscie 9096
+  1a: glebokosc log                                 7s  rmse 102.33  liscie 9478
+  1a: glebokosc waska                               8s  rmse 102.5  liscie 9517
+  1a: glebokosc jednostajna od 1                    5s  rmse 100.97  liscie 5350
+  1b: lisc jednostajny                              6s  rmse 100.76  liscie 2706
+  1b: lisc log                                      6s  rmse 101.17  liscie 4250
+  1b: lisc waski                                    7s  rmse 102.21  liscie 9508
+  1c: naraz (D log_full, L log)                     6s  rmse 101.09  liscie 4229
+  1c: tryb 50/50 (D log_full, L log)                7s  rmse 101.67  liscie 9442
+
+=== sulfur (regression, X=(10081, 6)) ===
+  RF domyslny                                      10s  rmse 0.018845  liscie 5697
+  1a: glebokosc jednostajna                        10s  rmse 0.018912  liscie 5369
+  1a: glebokosc log                                10s  rmse 0.018816  liscie 5664
+  1a: glebokosc waska                              10s  rmse 0.018846  liscie 5696
+  1a: glebokosc jednostajna od 1                    8s  rmse 0.01958  liscie 3258
+  1b: lisc jednostajny                              9s  rmse 0.020358  liscie 1596
+  1b: lisc log                                      9s  rmse 0.01987  liscie 2492
+  1b: lisc waski                                   10s  rmse 0.018975  liscie 5689
+  1c: naraz (D log_full, L log)                    10s  rmse 0.019911  liscie 2472
+  1c: tryb 50/50 (D log_full, L log)               10s  rmse 0.019288  liscie 5622
+
+=== Mercedes_Benz_Greener_Manufacturing (regression, X=(4209, 359)) ===
+  RF domyslny                                      12s  rmse 9.0659  liscie 1986
+  1a: glebokosc jednostajna                        11s  rmse 8.9076  liscie 1565
+  1a: glebokosc log                                12s  rmse 8.9901  liscie 1940
+  1a: glebokosc waska                              13s  rmse 9.0685  liscie 1986
+  1a: glebokosc jednostajna od 1                   10s  rmse 8.6444  liscie 960
+  1b: lisc jednostajny                             11s  rmse 8.6566  liscie 609
+  1b: lisc log                                     12s  rmse 8.76  liscie 929
+  1b: lisc waski                                   13s  rmse 8.988  liscie 1980
+  1c: naraz (D log_full, L log)                    12s  rmse 8.7332  liscie 908
+  1c: tryb 50/50 (D log_full, L log)               13s  rmse 8.8515  liscie 1906
+
+=== elevators (regression, X=(16599, 16)) ===
+  RF domyslny                                      17s  rmse 0.0026676  liscie 6071
+  1a: glebokosc jednostajna                        17s  rmse 0.0026689  liscie 5842
+  1a: glebokosc log                                17s  rmse 0.002669  liscie 6036
+  1a: glebokosc waska                              17s  rmse 0.0026677  liscie 6070
+  1a: glebokosc jednostajna od 1                   12s  rmse 0.0028967  liscie 4106
+  1b: lisc jednostajny                             14s  rmse 0.0026983  liscie 2602
+  1b: lisc log                                     15s  rmse 0.002686  liscie 3915
+  1b: lisc waski                                   17s  rmse 0.0026675  liscie 6060
+  1c: naraz (D log_full, L log)                    15s  rmse 0.0026865  liscie 3883
+  1c: tryb 50/50 (D log_full, L log)               16s  rmse 0.0026748  liscie 5995
+
+=== albert (classification, X=(50000, 31)) ===
+  RF domyslny                                      18s  log_loss 0.62169  liscie 8297
+  1a: glebokosc jednostajna                        18s  log_loss 0.62144  liscie 7968
+  1a: glebokosc log                                19s  log_loss 0.62069  liscie 8241
+  1a: glebokosc waska                              20s  log_loss 0.62158  liscie 8294
+  1a: glebokosc jednostajna od 1                   14s  log_loss 0.62107  liscie 4838
+  1b: lisc jednostajny                             18s  log_loss 0.61949  liscie 5599
+  1b: lisc log                                     18s  log_loss 0.62039  liscie 6911
+  1b: lisc waski                                   19s  log_loss 0.62148  liscie 8276
+  1c: naraz (D log_full, L log)                    18s  log_loss 0.62062  liscie 6783
+  1c: tryb 50/50 (D log_full, L log)               19s  log_loss 0.62062  liscie 8174
+
+=== yprop_4_1 (regression, X=(8885, 42)) ===
+  RF domyslny                                      20s  rmse 0.028319  liscie 4982
+  1a: glebokosc jednostajna                        20s  rmse 0.028259  liscie 4483
+  1a: glebokosc log                                21s  rmse 0.028317  liscie 4951
+  1a: glebokosc waska                              22s  rmse 0.02832  liscie 4981
+  1a: glebokosc jednostajna od 1                   16s  rmse 0.028202  liscie 3287
+  1b: lisc jednostajny                             17s  rmse 0.028172  liscie 1404
+  1b: lisc log                                     18s  rmse 0.028211  liscie 2199
+  1b: lisc waski                                   21s  rmse 0.028287  liscie 4976
+  1c: naraz (D log_full, L log)                    18s  rmse 0.028217  liscie 2177
+  1c: tryb 50/50 (D log_full, L log)               20s  rmse 0.028255  liscie 4914
+
+=== house_16H (regression, X=(22784, 16)) ===
+  RF domyslny                                      51s  rmse 0.55928  liscie 11633
+  1a: glebokosc jednostajna                        51s  rmse 0.55911  liscie 11100
+  1a: glebokosc log                                52s  rmse 0.55921  liscie 11582
+  1a: glebokosc waska                              54s  rmse 0.55924  liscie 11630
+  1a: glebokosc jednostajna od 1                   41s  rmse 0.56655  liscie 7319
+  1b: lisc jednostajny                             46s  rmse 0.55728  liscie 3476
+  1b: lisc log                                     48s  rmse 0.5572  liscie 5335
+  1b: lisc waski                                   53s  rmse 0.55861  liscie 11616
+  1c: naraz (D log_full, L log)                    48s  rmse 0.55717  liscie 5297
+  1c: tryb 50/50 (D log_full, L log)               50s  rmse 0.55773  liscie 11530
+
+=== MiniBooNE (classification, X=(50000, 50)) ===
+  RF domyslny                                      62s  log_loss 0.205  liscie 2403
+  1a: glebokosc jednostajna                        66s  log_loss 0.19772  liscie 2330
+  1a: glebokosc log                                67s  log_loss 0.19749  liscie 2375
+  1a: glebokosc waska                              68s  log_loss 0.20173  liscie 2404
+  1a: glebokosc jednostajna od 1                   54s  log_loss 0.22598  liscie 1884
+  1b: lisc jednostajny                             66s  log_loss 0.20113  liscie 1809
+  1b: lisc log                                     67s  log_loss 0.19909  liscie 2100
+  1b: lisc waski                                   69s  log_loss 0.20127  liscie 2389
+  1c: naraz (D log_full, L log)                    67s  log_loss 0.19776  liscie 2063
+  1c: tryb 50/50 (D log_full, L log)               68s  log_loss 0.19727  liscie 2342
+
+=== jannis (classification, X=(50000, 54)) ===
+  RF domyslny                                      64s  log_loss 0.47258  liscie 4959
+  1a: glebokosc jednostajna                        68s  log_loss 0.47086  liscie 4815
+  1a: glebokosc log                                69s  log_loss 0.4711  liscie 4926
+  1a: glebokosc waska                              69s  log_loss 0.47262  liscie 4959
+  1a: glebokosc jednostajna od 1                   55s  log_loss 0.48498  liscie 3646
+  1b: lisc jednostajny                             65s  log_loss 0.4704  liscie 3712
+  1b: lisc log                                     66s  log_loss 0.47071  liscie 4340
+  1b: lisc waski                                   69s  log_loss 0.47162  liscie 4943
+  1c: naraz (D log_full, L log)                    66s  log_loss 0.47032  liscie 4290
+  1c: tryb 50/50 (D log_full, L log)               67s  log_loss 0.47084  liscie 4885
+
+=== Allstate_Claims_Severity (regression, X=(50000, 124)) ===
+  RF domyslny                                     179s  rmse 0.5707  liscie 28448
+  1a: glebokosc jednostajna                       181s  rmse 0.56962  liscie 26803
+  1a: glebokosc log                               188s  rmse 0.57028  liscie 28377
+  1a: glebokosc waska                             192s  rmse 0.57068  liscie 28446
+  1a: glebokosc jednostajna od 1                  149s  rmse 0.57239  liscie 20169
+  1b: lisc jednostajny                            159s  rmse 0.56867  liscie 7873
+  1b: lisc log                                    169s  rmse 0.56912  liscie 12367
+  1b: lisc waski                                  187s  rmse 0.5702  liscie 28425
+  1c: naraz (D log_full, L log)                   166s  rmse 0.56879  liscie 12334
+  1c: tryb 50/50 (D log_full, L log)              178s  rmse 0.56961  liscie 28274
+
+Gotowe w 82.3 min. Analiza: python wyniki.py e0

@@ -4,6 +4,5 @@ __pycache__/
 .pytest_cache/
 .vscode/
 .DS_Store
-results/
 .idea/
 data/e0/raw/

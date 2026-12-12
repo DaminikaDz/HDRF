@@ -1,0 +1,50 @@
+
+=== credit (classification), B=500 ===
+  fold 1/10 gotowy
+  fold 2/10 gotowy
+  fold 3/10 gotowy
+  fold 4/10 gotowy
+  fold 5/10 gotowy
+  fold 6/10 gotowy
+  fold 7/10 gotowy
+  fold 8/10 gotowy
+  fold 9/10 gotowy
+  fold 10/10 gotowy
+
+roznica accuracy vs RF domyslny (srednia po foldach), wygrane foldy:
+  RF domyslny                    0.771928  +0.0000%  0/10  liscie=2652
+  tylko complexity               0.774322  +0.2394%  6/10  liscie=2064
+  tylko criterion                0.771689  -0.0239%  4/10  liscie=2608
+  tylko max_features             0.771569  -0.0359%  5/10  liscie=2645
+  tylko max_samples              0.772467  +0.0539%  5/10  liscie=2395
+  HDRF pelny                     0.775818  +0.3890%  8/10  liscie=1820
+  HDRF pelny, tylko tryb depth   0.775818  +0.3890%  8/10  liscie=2040
+  HDRF pelny, tylko tryb leaf    0.775937  +0.4009%  9/10  liscie=1464
+  RF ze srodka (leaf)            0.776296  +0.4368%  9/10  liscie=1823
+  RF ze srodka (depth)           0.775159  +0.3231%  8/10  liscie=1818
+
+=== Ailerons (regression), B=500 ===
+  fold 1/10 gotowy
+  fold 2/10 gotowy
+  fold 3/10 gotowy
+  fold 4/10 gotowy
+  fold 5/10 gotowy
+  fold 6/10 gotowy
+  fold 7/10 gotowy
+  fold 8/10 gotowy
+  fold 9/10 gotowy
+  fold 10/10 gotowy
+
+wzgl. zmiana RMSE vs RF domyslny (srednia po foldach), wygrane foldy:
+  RF domyslny                    0.000161277  +0.0000%  0/10  liscie=4141
+  tylko complexity               0.000161474  +0.1227%  3/10  liscie=3648
+  tylko criterion                0.000161372  +0.0586%  3/10  liscie=4141
+  tylko max_features             0.000160963  -0.1943%  9/10  liscie=4160
+  tylko max_samples              0.000161112  -0.1025%  7/10  liscie=3751
+  HDRF pelny                     0.000161143  -0.0847%  7/10  liscie=3293
+  HDRF pelny, tylko tryb depth   0.000160961  -0.1969%  7/10  liscie=3551
+  HDRF pelny, tylko tryb leaf    0.000161419  +0.0863%  3/10  liscie=1979
+  tylko max_features, K0=p/3     0.000164439  +1.9616%  0/10  liscie=4893
+  HDRF pelny, K0=p/3             0.000165557  +2.6566%  0/10  liscie=3644
+  RF ze srodka (leaf)            0.000161133  -0.0898%  5/10  liscie=3748
+  RF ze srodka (depth)           0.000161113  -0.1021%  7/10  liscie=3299

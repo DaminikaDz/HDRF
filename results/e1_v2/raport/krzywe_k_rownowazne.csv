@@ -1,0 +1,19 @@
+zadanie,miara,model,k_mediana,k_q25,k_q75,nigdy,n
+klasyfikacja,log-loss,HDRF klasyczny/asymetryczny,100.0,50.0,200.0,3,45
+klasyfikacja,log-loss,RF ze środka,200.0,50.0,inf,17,45
+klasyfikacja,log-loss,ET ze środka,100.0,20.0,inf,12,45
+klasyfikacja,log-loss,RF domyślny,400.0,400.0,500.0,0,45
+klasyfikacja,accuracy,HDRF klasyczny/asymetryczny,300.0,20.0,inf,18,45
+klasyfikacja,accuracy,RF ze środka,inf,200.0,inf,29,45
+klasyfikacja,accuracy,ET ze środka,700.0,50.0,inf,22,45
+klasyfikacja,accuracy,RF domyślny,200.0,100.0,500.0,0,45
+regresja,RMSE,HDRF klasyczny,50.0,50.0,inf,9,29
+regresja,RMSE,HDRF asymetryczny,50.0,50.0,100.0,2,29
+regresja,RMSE,RF ze środka,500.0,200.0,700.0,7,29
+regresja,RMSE,ET ze środka,100.0,50.0,300.0,7,29
+regresja,RMSE,RF domyślny,300.0,200.0,500.0,0,29
+regresja,R2,HDRF klasyczny,50.0,50.0,700.0,7,29
+regresja,R2,HDRF asymetryczny,50.0,50.0,100.0,2,29
+regresja,R2,RF ze środka,500.0,200.0,inf,8,29
+regresja,R2,ET ze środka,100.0,50.0,200.0,6,29
+regresja,R2,RF domyślny,300.0,200.0,500.0,0,29

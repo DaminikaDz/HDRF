@@ -1,0 +1,601 @@
+task_id,dataset,task_type,fold,model,k,rmse,r2
+361243,geographical_origin_of_music,regression,0,RF domyslny,1,22.7833300943624,-0.5371799225307805
+361243,geographical_origin_of_music,regression,0,RF domyslny,2,20.191385025433075,-0.2073203451341598
+361243,geographical_origin_of_music,regression,0,RF domyslny,5,16.10825478876041,0.2316001361935261
+361243,geographical_origin_of_music,regression,0,RF domyslny,10,16.03285303063328,0.2387769654244705
+361243,geographical_origin_of_music,regression,0,RF domyslny,20,15.751171862364268,0.2652898513972896
+361243,geographical_origin_of_music,regression,0,RF domyslny,50,15.946492012138831,0.246955540015315
+361243,geographical_origin_of_music,regression,0,RF domyslny,100,15.845221296647042,0.2564898245871753
+361243,geographical_origin_of_music,regression,0,RF domyslny,200,15.811069201907248,0.2596914289840015
+361243,geographical_origin_of_music,regression,0,RF domyslny,300,15.853431560824363,0.2557191194821159
+361243,geographical_origin_of_music,regression,0,RF domyslny,400,15.770098277953588,0.263523153144124
+361243,geographical_origin_of_music,regression,0,RF domyslny,500,15.781963016588936,0.2624145497314166
+361243,geographical_origin_of_music,regression,0,RF domyslny,700,15.731228036485048,0.2671492247538662
+361243,geographical_origin_of_music,regression,1,RF domyslny,1,20.763414281892786,-0.3517100415624985
+361243,geographical_origin_of_music,regression,1,RF domyslny,2,17.426547581583897,0.0478426716636847
+361243,geographical_origin_of_music,regression,1,RF domyslny,5,16.6954946538235,0.1260540317723607
+361243,geographical_origin_of_music,regression,1,RF domyslny,10,15.991576753002494,0.1981953415228012
+361243,geographical_origin_of_music,regression,1,RF domyslny,20,16.013252419686758,0.1960202678134026
+361243,geographical_origin_of_music,regression,1,RF domyslny,50,15.747930162848776,0.2224416996089574
+361243,geographical_origin_of_music,regression,1,RF domyslny,100,15.564392528293912,0.2404605224616605
+361243,geographical_origin_of_music,regression,1,RF domyslny,200,15.463231539256302,0.2503017118370375
+361243,geographical_origin_of_music,regression,1,RF domyslny,300,15.50471599899449,0.2462737637689001
+361243,geographical_origin_of_music,regression,1,RF domyslny,400,15.48264997366955,0.2484176156425773
+361243,geographical_origin_of_music,regression,1,RF domyslny,500,15.47824945320624,0.2488447884657533
+361243,geographical_origin_of_music,regression,1,RF domyslny,700,15.411780193415368,0.2552824059677465
+361243,geographical_origin_of_music,regression,2,RF domyslny,1,20.08909203692204,-0.4756012595263059
+361243,geographical_origin_of_music,regression,2,RF domyslny,2,17.725204771683547,-0.1487642786795344
+361243,geographical_origin_of_music,regression,2,RF domyslny,5,16.135399203976892,0.0480638277241347
+361243,geographical_origin_of_music,regression,2,RF domyslny,10,15.495186715222976,0.1221061069163453
+361243,geographical_origin_of_music,regression,2,RF domyslny,20,14.750176171157708,0.2044951804481798
+361243,geographical_origin_of_music,regression,2,RF domyslny,50,14.125009542584854,0.2704989856302786
+361243,geographical_origin_of_music,regression,2,RF domyslny,100,13.70540938700056,0.3131966171236281
+361243,geographical_origin_of_music,regression,2,RF domyslny,200,13.682460723349958,0.3154946913952178
+361243,geographical_origin_of_music,regression,2,RF domyslny,300,13.663384135880206,0.31740208549172
+361243,geographical_origin_of_music,regression,2,RF domyslny,400,13.598575483311423,0.3238621739176689
+361243,geographical_origin_of_music,regression,2,RF domyslny,500,13.578881055298044,0.325819217883228
+361243,geographical_origin_of_music,regression,2,RF domyslny,700,13.536598299767274,0.3300112921587013
+361243,geographical_origin_of_music,regression,3,RF domyslny,1,18.83222211059124,-0.1099223598009111
+361243,geographical_origin_of_music,regression,3,RF domyslny,2,16.274275619331334,0.1711178276074881
+361243,geographical_origin_of_music,regression,3,RF domyslny,5,15.191388941181913,0.2777551875832651
+361243,geographical_origin_of_music,regression,3,RF domyslny,10,14.135617137184234,0.3746559632910387
+361243,geographical_origin_of_music,regression,3,RF domyslny,20,13.9652119637833,0.3896421581226491
+361243,geographical_origin_of_music,regression,3,RF domyslny,50,14.313841630143536,0.3587876465147269
+361243,geographical_origin_of_music,regression,3,RF domyslny,100,14.286638934118407,0.3612225107143699
+361243,geographical_origin_of_music,regression,3,RF domyslny,200,14.340513146532546,0.3563958302946274
+361243,geographical_origin_of_music,regression,3,RF domyslny,300,14.345467204742691,0.3559510758805959
+361243,geographical_origin_of_music,regression,3,RF domyslny,400,14.356577776178655,0.3549530571274827
+361243,geographical_origin_of_music,regression,3,RF domyslny,500,14.370049052400615,0.3537419492215949
+361243,geographical_origin_of_music,regression,3,RF domyslny,700,14.383338555923055,0.3525460702188029
+361243,geographical_origin_of_music,regression,4,RF domyslny,1,24.159014646281527,-0.3994744876043783
+361243,geographical_origin_of_music,regression,4,RF domyslny,2,22.888899148829392,-0.2561929817200836
+361243,geographical_origin_of_music,regression,4,RF domyslny,5,20.09454514266412,0.0318048305582631
+361243,geographical_origin_of_music,regression,4,RF domyslny,10,19.46870456219901,0.0911741716086933
+361243,geographical_origin_of_music,regression,4,RF domyslny,20,18.486564494809592,0.1805565804753494
+361243,geographical_origin_of_music,regression,4,RF domyslny,50,18.125199757462664,0.212279487600227
+361243,geographical_origin_of_music,regression,4,RF domyslny,100,17.93787837108528,0.228477312787762
+361243,geographical_origin_of_music,regression,4,RF domyslny,200,18.022362830163303,0.2211927083282151
+361243,geographical_origin_of_music,regression,4,RF domyslny,300,18.029167558251007,0.2206044866409947
+361243,geographical_origin_of_music,regression,4,RF domyslny,400,17.950809872449103,0.2273645231155987
+361243,geographical_origin_of_music,regression,4,RF domyslny,500,18.006661894462997,0.2225490983705481
+361243,geographical_origin_of_music,regression,4,RF domyslny,700,18.03874652359062,0.2197760750253328
+361243,geographical_origin_of_music,regression,5,RF domyslny,1,19.48998124339592,-0.1582082281486181
+361243,geographical_origin_of_music,regression,5,RF domyslny,2,17.689755523231465,0.0458701886699887
+361243,geographical_origin_of_music,regression,5,RF domyslny,5,16.00059192065471,0.2193867802932251
+361243,geographical_origin_of_music,regression,5,RF domyslny,10,16.14389363470533,0.205341782725651
+361243,geographical_origin_of_music,regression,5,RF domyslny,20,15.606927057762547,0.2573253421446334
+361243,geographical_origin_of_music,regression,5,RF domyslny,50,15.80723485402139,0.238139223119938
+361243,geographical_origin_of_music,regression,5,RF domyslny,100,15.700128181591264,0.2484286784849021
+361243,geographical_origin_of_music,regression,5,RF domyslny,200,15.827659978437827,0.2361690930064214
+361243,geographical_origin_of_music,regression,5,RF domyslny,300,15.829336287900396,0.2360072895833629
+361243,geographical_origin_of_music,regression,5,RF domyslny,400,15.836301798307067,0.2353347699108633
+361243,geographical_origin_of_music,regression,5,RF domyslny,500,15.79131721352556,0.2396728145674743
+361243,geographical_origin_of_music,regression,5,RF domyslny,700,15.757903958359918,0.2428870022579955
+361243,geographical_origin_of_music,regression,6,RF domyslny,1,19.55636119546648,-0.5158029950729766
+361243,geographical_origin_of_music,regression,6,RF domyslny,2,19.168801106200057,-0.456319160792398
+361243,geographical_origin_of_music,regression,6,RF domyslny,5,16.24422595239468,-0.045838691215021
+361243,geographical_origin_of_music,regression,6,RF domyslny,10,15.363374515692636,0.0645083912934303
+361243,geographical_origin_of_music,regression,6,RF domyslny,20,14.55650575133604,0.1601902086714175
+361243,geographical_origin_of_music,regression,6,RF domyslny,50,14.04562394766588,0.2181044627741365
+361243,geographical_origin_of_music,regression,6,RF domyslny,100,13.955143769802197,0.2281457651590537
+361243,geographical_origin_of_music,regression,6,RF domyslny,200,14.209661155025367,0.1997344811444441
+361243,geographical_origin_of_music,regression,6,RF domyslny,300,14.202795072793586,0.2005076679626229
+361243,geographical_origin_of_music,regression,6,RF domyslny,400,14.283455248942946,0.1914009662091167
+361243,geographical_origin_of_music,regression,6,RF domyslny,500,14.228109846579889,0.1976551302490053
+361243,geographical_origin_of_music,regression,6,RF domyslny,700,14.182276014730204,0.202816083919893
+361243,geographical_origin_of_music,regression,7,RF domyslny,1,22.01617015089608,-0.3610530929210089
+361243,geographical_origin_of_music,regression,7,RF domyslny,2,18.61349174024452,0.0271469996897142
+361243,geographical_origin_of_music,regression,7,RF domyslny,5,16.700164755711977,0.216871494743526
+361243,geographical_origin_of_music,regression,7,RF domyslny,10,15.883962145617074,0.29154999516602
+361243,geographical_origin_of_music,regression,7,RF domyslny,20,15.52191609922916,0.3234775950874786
+361243,geographical_origin_of_music,regression,7,RF domyslny,50,15.607613457467988,0.3159867379823794
+361243,geographical_origin_of_music,regression,7,RF domyslny,100,15.58547212426452,0.3179260765092141
+361243,geographical_origin_of_music,regression,7,RF domyslny,200,15.603284566872055,0.3163661179503633
+361243,geographical_origin_of_music,regression,7,RF domyslny,300,15.650600594829864,0.3122136736792202
+361243,geographical_origin_of_music,regression,7,RF domyslny,400,15.644018928194866,0.3127920321195591
+361243,geographical_origin_of_music,regression,7,RF domyslny,500,15.635577787821678,0.3135334341796231
+361243,geographical_origin_of_music,regression,7,RF domyslny,700,15.598669816961843,0.3167704344721046
+361243,geographical_origin_of_music,regression,8,RF domyslny,1,26.27082333103716,-0.6545889498325665
+361243,geographical_origin_of_music,regression,8,RF domyslny,2,22.397738856773607,-0.2026828148263892
+361243,geographical_origin_of_music,regression,8,RF domyslny,5,20.182960283648203,0.0234095274452555
+361243,geographical_origin_of_music,regression,8,RF domyslny,10,19.67061318264207,0.0723619629069165
+361243,geographical_origin_of_music,regression,8,RF domyslny,20,18.980911488864628,0.1362722361654995
+361243,geographical_origin_of_music,regression,8,RF domyslny,50,18.564762618649137,0.1737308220408304
+361243,geographical_origin_of_music,regression,8,RF domyslny,100,18.485611556350094,0.1807614173193042
+361243,geographical_origin_of_music,regression,8,RF domyslny,200,18.630508942153345,0.1678680641747595
+361243,geographical_origin_of_music,regression,8,RF domyslny,300,18.574943010430022,0.1728243681849528
+361243,geographical_origin_of_music,regression,8,RF domyslny,400,18.49636686542205,0.1798078402746042
+361243,geographical_origin_of_music,regression,8,RF domyslny,500,18.508869744568617,0.1786986246702229
+361243,geographical_origin_of_music,regression,8,RF domyslny,700,18.49409086514689,0.1800096791266792
+361243,geographical_origin_of_music,regression,9,RF domyslny,1,21.20078576710913,-0.2381697808900928
+361243,geographical_origin_of_music,regression,9,RF domyslny,2,18.46941030847648,0.0603148920718853
+361243,geographical_origin_of_music,regression,9,RF domyslny,5,16.33165665990878,0.2652547830213042
+361243,geographical_origin_of_music,regression,9,RF domyslny,10,16.74344627408985,0.2277356427108027
+361243,geographical_origin_of_music,regression,9,RF domyslny,20,16.08847910425641,0.2869725217024229
+361243,geographical_origin_of_music,regression,9,RF domyslny,50,15.70974479552648,0.3201477405865652
+361243,geographical_origin_of_music,regression,9,RF domyslny,100,15.56745940492845,0.3324070080756529
+361243,geographical_origin_of_music,regression,9,RF domyslny,200,15.56202284571245,0.3328732081146837
+361243,geographical_origin_of_music,regression,9,RF domyslny,300,15.436577412809529,0.3435852737123073
+361243,geographical_origin_of_music,regression,9,RF domyslny,400,15.45714493411888,0.3418349092782757
+361243,geographical_origin_of_music,regression,9,RF domyslny,500,15.440946536791,0.3432136416963678
+361243,geographical_origin_of_music,regression,9,RF domyslny,700,15.440749031687316,0.3432304434938313
+361243,geographical_origin_of_music,regression,0,HDRF A_p,1,20.870736113079445,-0.2899290766450844
+361243,geographical_origin_of_music,regression,0,HDRF A_p,2,19.21062376493053,-0.09288189558223903
+361243,geographical_origin_of_music,regression,0,HDRF A_p,5,17.409800507532353,0.1024102428795356
+361243,geographical_origin_of_music,regression,0,HDRF A_p,10,15.910906439739813,0.25031271951028955
+361243,geographical_origin_of_music,regression,0,HDRF A_p,20,15.588758653550343,0.28036319761835904
+361243,geographical_origin_of_music,regression,0,HDRF A_p,50,15.194055747644386,0.3163438427665707
+361243,geographical_origin_of_music,regression,0,HDRF A_p,100,15.27302264452302,0.30921914935447614
+361243,geographical_origin_of_music,regression,0,HDRF A_p,200,15.228060531283614,0.3132803297044807
+361243,geographical_origin_of_music,regression,0,HDRF A_p,300,15.204988321087706,0.3153596670864285
+361243,geographical_origin_of_music,regression,0,HDRF A_p,400,15.22099699010056,0.31391725226849065
+361243,geographical_origin_of_music,regression,0,HDRF A_p,500,15.209579810973228,0.31494611941039874
+361243,geographical_origin_of_music,regression,0,HDRF A_p,700,15.189332283531641,0.31676884099400693
+361243,geographical_origin_of_music,regression,0,HDRF A_p asymetryczny,1,20.870736113079445,-0.2899290766450844
+361243,geographical_origin_of_music,regression,0,HDRF A_p asymetryczny,2,19.21062376493053,-0.09288189558223903
+361243,geographical_origin_of_music,regression,0,HDRF A_p asymetryczny,5,17.345294069322584,0.10904938301679357
+361243,geographical_origin_of_music,regression,0,HDRF A_p asymetryczny,10,15.788266788277067,0.2618252062054689
+361243,geographical_origin_of_music,regression,0,HDRF A_p asymetryczny,20,15.127357174789976,0.3223328698179859
+361243,geographical_origin_of_music,regression,0,HDRF A_p asymetryczny,50,15.083900297616694,0.32622079246017543
+361243,geographical_origin_of_music,regression,0,HDRF A_p asymetryczny,100,15.215746432725865,0.3143905058293037
+361243,geographical_origin_of_music,regression,0,HDRF A_p asymetryczny,200,15.247639476963826,0.31151334296674227
+361243,geographical_origin_of_music,regression,0,HDRF A_p asymetryczny,300,15.192832281837662,0.3164539379603808
+361243,geographical_origin_of_music,regression,0,HDRF A_p asymetryczny,400,15.19099460354574,0.31661928722076316
+361243,geographical_origin_of_music,regression,0,HDRF A_p asymetryczny,500,15.216932481063798,0.3142836168643406
+361243,geographical_origin_of_music,regression,0,HDRF A_p asymetryczny,700,15.177253236017446,0.31785506388249196
+361243,geographical_origin_of_music,regression,0,RF ze srodka,1,20.669912962729,-0.2652245036180789
+361243,geographical_origin_of_music,regression,0,RF ze srodka,2,19.721827494352066,-0.1518199859862377
+361243,geographical_origin_of_music,regression,0,RF ze srodka,5,17.5964360059987,0.08306251492488137
+361243,geographical_origin_of_music,regression,0,RF ze srodka,10,16.512958842838643,0.1925045285247976
+361243,geographical_origin_of_music,regression,0,RF ze srodka,20,16.13462014436132,0.22908270452937407
+361243,geographical_origin_of_music,regression,0,RF ze srodka,50,16.024165981852605,0.23960164586363597
+361243,geographical_origin_of_music,regression,0,RF ze srodka,100,15.702376989370773,0.2698348540781007
+361243,geographical_origin_of_music,regression,0,RF ze srodka,200,15.680099160045154,0.271905235578223
+361243,geographical_origin_of_music,regression,0,RF ze srodka,300,15.57762634473983,0.28139065064281554
+361243,geographical_origin_of_music,regression,0,RF ze srodka,400,15.60276372014087,0.279069561749992
+361243,geographical_origin_of_music,regression,0,RF ze srodka,500,15.607394269254664,0.27864158639529857
+361243,geographical_origin_of_music,regression,0,RF ze srodka,700,15.579724500325943,0.2811970581496883
+361243,geographical_origin_of_music,regression,0,ET ze srodka,1,21.505512672545475,-0.3695878637014762
+361243,geographical_origin_of_music,regression,0,ET ze srodka,2,19.51701591872929,-0.1280208607168023
+361243,geographical_origin_of_music,regression,0,ET ze srodka,5,17.501273142018412,0.09295343228080355
+361243,geographical_origin_of_music,regression,0,ET ze srodka,10,15.952288049600067,0.24640802560197783
+361243,geographical_origin_of_music,regression,0,ET ze srodka,20,15.021868967742893,0.33175112338329227
+361243,geographical_origin_of_music,regression,0,ET ze srodka,50,15.5530567673571,0.28365569460430295
+361243,geographical_origin_of_music,regression,0,ET ze srodka,100,15.27521414633815,0.30902089703297153
+361243,geographical_origin_of_music,regression,0,ET ze srodka,200,15.168658904664667,0.31862739332006973
+361243,geographical_origin_of_music,regression,0,ET ze srodka,300,15.122881136573566,0.32273384074515665
+361243,geographical_origin_of_music,regression,0,ET ze srodka,400,15.061670729300578,0.328205263851606
+361243,geographical_origin_of_music,regression,0,ET ze srodka,500,15.01424762463763,0.33242902332032365
+361243,geographical_origin_of_music,regression,0,ET ze srodka,700,14.995247492089812,0.33411754102241153
+361243,geographical_origin_of_music,regression,1,HDRF A_p,1,22.0510283420841,-0.5245571053354476
+361243,geographical_origin_of_music,regression,1,HDRF A_p,2,18.306645433742293,-0.05076002393406531
+361243,geographical_origin_of_music,regression,1,HDRF A_p,5,17.419875881269153,0.048571593132293533
+361243,geographical_origin_of_music,regression,1,HDRF A_p,10,16.016344786672686,0.19570971997779862
+361243,geographical_origin_of_music,regression,1,HDRF A_p,20,15.785693943502629,0.2187080345608
+361243,geographical_origin_of_music,regression,1,HDRF A_p,50,15.318499873527266,0.26426998136111146
+361243,geographical_origin_of_music,regression,1,HDRF A_p,100,15.141695839020928,0.28115536226176063
+361243,geographical_origin_of_music,regression,1,HDRF A_p,200,15.17798443790843,0.2777056663096241
+361243,geographical_origin_of_music,regression,1,HDRF A_p,300,15.03850289803989,0.29092004386240533
+361243,geographical_origin_of_music,regression,1,HDRF A_p,400,14.972031446353109,0.2971745769337125
+361243,geographical_origin_of_music,regression,1,HDRF A_p,500,14.97735835726413,0.2966743703386886
+361243,geographical_origin_of_music,regression,1,HDRF A_p,700,14.963113532046664,0.2980115869634993
+361243,geographical_origin_of_music,regression,1,HDRF A_p asymetryczny,1,22.0510283420841,-0.5245571053354476
+361243,geographical_origin_of_music,regression,1,HDRF A_p asymetryczny,2,18.610571085593772,-0.08593892810684034
+361243,geographical_origin_of_music,regression,1,HDRF A_p asymetryczny,5,17.481824104056315,0.04179265868871618
+361243,geographical_origin_of_music,regression,1,HDRF A_p asymetryczny,10,16.080135621187143,0.18929021268060875
+361243,geographical_origin_of_music,regression,1,HDRF A_p asymetryczny,20,15.810178942842217,0.2162824497964415
+361243,geographical_origin_of_music,regression,1,HDRF A_p asymetryczny,50,15.125705317749436,0.28267284498667455
+361243,geographical_origin_of_music,regression,1,HDRF A_p asymetryczny,100,15.070934844887335,0.28785835068287147
+361243,geographical_origin_of_music,regression,1,HDRF A_p asymetryczny,200,15.113590215933204,0.28382148711121014
+361243,geographical_origin_of_music,regression,1,HDRF A_p asymetryczny,300,14.985234697319756,0.2959344416681807
+361243,geographical_origin_of_music,regression,1,HDRF A_p asymetryczny,400,14.958807998851313,0.29841551353482854
+361243,geographical_origin_of_music,regression,1,HDRF A_p asymetryczny,500,14.973695146470186,0.2970183715838992
+361243,geographical_origin_of_music,regression,1,HDRF A_p asymetryczny,700,14.94441997721187,0.2997644924313895
+361243,geographical_origin_of_music,regression,1,RF ze srodka,1,21.411165620011143,-0.4373635359733281
+361243,geographical_origin_of_music,regression,1,RF ze srodka,2,18.505850579218922,-0.07375229223318236
+361243,geographical_origin_of_music,regression,1,RF ze srodka,5,15.572976836403816,0.23962246611958482
+361243,geographical_origin_of_music,regression,1,RF ze srodka,10,15.6172250228744,0.2352953389123269
+361243,geographical_origin_of_music,regression,1,RF ze srodka,20,15.48951261771764,0.24775119413392177
+361243,geographical_origin_of_music,regression,1,RF ze srodka,50,15.60363862266723,0.2366252889228494
+361243,geographical_origin_of_music,regression,1,RF ze srodka,100,15.502413702604446,0.2464975888754507
+361243,geographical_origin_of_music,regression,1,RF ze srodka,200,15.215889294279785,0.27409350686958234
+361243,geographical_origin_of_music,regression,1,RF ze srodka,300,15.176254587437247,0.2778702981811866
+361243,geographical_origin_of_music,regression,1,RF ze srodka,400,15.225228638704548,0.27320212665294785
+361243,geographical_origin_of_music,regression,1,RF ze srodka,500,15.256854345204266,0.2701795948532626
+361243,geographical_origin_of_music,regression,1,RF ze srodka,700,15.295637437975875,0.26646445577424815
+361243,geographical_origin_of_music,regression,1,ET ze srodka,1,25.15308465776352,-0.9836658032752439
+361243,geographical_origin_of_music,regression,1,ET ze srodka,2,20.072937418618704,-0.26330397507252523
+361243,geographical_origin_of_music,regression,1,ET ze srodka,5,16.783991004371174,0.1167645788042988
+361243,geographical_origin_of_music,regression,1,ET ze srodka,10,16.261201064495094,0.17092992256447936
+361243,geographical_origin_of_music,regression,1,ET ze srodka,20,15.824287703092303,0.21488307073385737
+361243,geographical_origin_of_music,regression,1,ET ze srodka,50,15.617812107984548,0.23523784404266024
+361243,geographical_origin_of_music,regression,1,ET ze srodka,100,15.257884464723166,0.2700810388065321
+361243,geographical_origin_of_music,regression,1,ET ze srodka,200,15.092787348470388,0.2857916759306507
+361243,geographical_origin_of_music,regression,1,ET ze srodka,300,15.066500013099313,0.2882774041497186
+361243,geographical_origin_of_music,regression,1,ET ze srodka,400,15.040302046662191,0.29075037051830155
+361243,geographical_origin_of_music,regression,1,ET ze srodka,500,15.00347818106793,0.2942190961910305
+361243,geographical_origin_of_music,regression,1,ET ze srodka,700,15.02880418860239,0.29183435599601515
+361243,geographical_origin_of_music,regression,2,HDRF A_p,1,18.73381427178703,-0.2832191168311917
+361243,geographical_origin_of_music,regression,2,HDRF A_p,2,16.886504818688312,-0.04262452629580715
+361243,geographical_origin_of_music,regression,2,HDRF A_p,5,14.815147908746113,0.19747164908964987
+361243,geographical_origin_of_music,regression,2,HDRF A_p,10,13.69487176032515,0.3142523309946448
+361243,geographical_origin_of_music,regression,2,HDRF A_p,20,13.567372546713194,0.3269615104436989
+361243,geographical_origin_of_music,regression,2,HDRF A_p,50,13.38847002729415,0.344594167803172
+361243,geographical_origin_of_music,regression,2,HDRF A_p,100,13.277975844070934,0.35536757196573765
+361243,geographical_origin_of_music,regression,2,HDRF A_p,200,13.185280013702055,0.3643367341109848
+361243,geographical_origin_of_music,regression,2,HDRF A_p,300,13.262981795914433,0.35682264197848523
+361243,geographical_origin_of_music,regression,2,HDRF A_p,400,13.313486362533297,0.3519149611047009
+361243,geographical_origin_of_music,regression,2,HDRF A_p,500,13.285236246500698,0.3546624086947354
+361243,geographical_origin_of_music,regression,2,HDRF A_p,700,13.255487151603353,0.3575493297851944
+361243,geographical_origin_of_music,regression,2,HDRF A_p asymetryczny,1,18.73381427178703,-0.2832191168311917
+361243,geographical_origin_of_music,regression,2,HDRF A_p asymetryczny,2,16.85035912446268,-0.03816581163318
+361243,geographical_origin_of_music,regression,2,HDRF A_p asymetryczny,5,15.144578033399528,0.16138475149032705
+361243,geographical_origin_of_music,regression,2,HDRF A_p asymetryczny,10,14.032735032280273,0.2799990820794708
+361243,geographical_origin_of_music,regression,2,HDRF A_p asymetryczny,20,13.775667635372475,0.30613702731073245
+361243,geographical_origin_of_music,regression,2,HDRF A_p asymetryczny,50,13.392067593922551,0.34424189709084396
+361243,geographical_origin_of_music,regression,2,HDRF A_p asymetryczny,100,13.32086358995459,0.3511965324037556
+361243,geographical_origin_of_music,regression,2,HDRF A_p asymetryczny,200,13.240965328494243,0.3589562104927889
+361243,geographical_origin_of_music,regression,2,HDRF A_p asymetryczny,300,13.340001998244457,0.3493308897554761
+361243,geographical_origin_of_music,regression,2,HDRF A_p asymetryczny,400,13.369277253104242,0.34647190885751933
+361243,geographical_origin_of_music,regression,2,HDRF A_p asymetryczny,500,13.363804263566344,0.3470068697576698
+361243,geographical_origin_of_music,regression,2,HDRF A_p asymetryczny,700,13.326856947556399,0.3506125783781219
+361243,geographical_origin_of_music,regression,2,RF ze srodka,1,19.436425472331823,-0.38127831931198086
+361243,geographical_origin_of_music,regression,2,RF ze srodka,2,17.942156188458448,-0.1770574655396775
+361243,geographical_origin_of_music,regression,2,RF ze srodka,5,15.835137643800676,0.08316309628293228
+361243,geographical_origin_of_music,regression,2,RF ze srodka,10,14.58014976313913,0.22272916864985004
+361243,geographical_origin_of_music,regression,2,RF ze srodka,20,14.305126268893465,0.2517757294502767
+361243,geographical_origin_of_music,regression,2,RF ze srodka,50,13.744258192358274,0.3092975280370477
+361243,geographical_origin_of_music,regression,2,RF ze srodka,100,13.847916738854618,0.2988397492752429
+361243,geographical_origin_of_music,regression,2,RF ze srodka,200,13.702021716062884,0.3135361000598499
+361243,geographical_origin_of_music,regression,2,RF ze srodka,300,13.721612705990427,0.31157170066138695
+361243,geographical_origin_of_music,regression,2,RF ze srodka,400,13.672559184718617,0.3164850400630851
+361243,geographical_origin_of_music,regression,2,RF ze srodka,500,13.594931770966035,0.3242244650534888
+361243,geographical_origin_of_music,regression,2,RF ze srodka,700,13.594265385094658,0.32429071271686793
+361243,geographical_origin_of_music,regression,2,ET ze srodka,1,21.143320311394408,-0.6345370859970405
+361243,geographical_origin_of_music,regression,2,ET ze srodka,2,17.516010646004407,-0.12180869354995005
+361243,geographical_origin_of_music,regression,2,ET ze srodka,5,15.785665422532208,0.08888292081485383
+361243,geographical_origin_of_music,regression,2,ET ze srodka,10,14.708828861478766,0.20894880632591095
+361243,geographical_origin_of_music,regression,2,ET ze srodka,20,14.147914712496297,0.2681311440223618
+361243,geographical_origin_of_music,regression,2,ET ze srodka,50,13.852350999821097,0.29839063835426693
+361243,geographical_origin_of_music,regression,2,ET ze srodka,100,13.624226979682572,0.32130892041282877
+361243,geographical_origin_of_music,regression,2,ET ze srodka,200,13.566387463307782,0.3270592412277349
+361243,geographical_origin_of_music,regression,2,ET ze srodka,300,13.461209168943352,0.33745322304715253
+361243,geographical_origin_of_music,regression,2,ET ze srodka,400,13.449288112067759,0.3386261875882848
+361243,geographical_origin_of_music,regression,2,ET ze srodka,500,13.431945391599593,0.3403307574986322
+361243,geographical_origin_of_music,regression,2,ET ze srodka,700,13.461176782647092,0.33745641108325286
+361243,geographical_origin_of_music,regression,3,HDRF A_p,1,22.25414724770804,-0.5499274850804052
+361243,geographical_origin_of_music,regression,3,HDRF A_p,2,18.392561780119646,-0.05870243549896359
+361243,geographical_origin_of_music,regression,3,HDRF A_p,5,16.432557441277698,0.15491618678010521
+361243,geographical_origin_of_music,regression,3,HDRF A_p,10,15.360659957156669,0.2615701986612715
+361243,geographical_origin_of_music,regression,3,HDRF A_p,20,14.99163467256495,0.29662416120367097
+361243,geographical_origin_of_music,regression,3,HDRF A_p,50,14.62338182864296,0.330755046524718
+361243,geographical_origin_of_music,regression,3,HDRF A_p,100,14.52396886327557,0.33982346556064946
+361243,geographical_origin_of_music,regression,3,HDRF A_p,200,14.453413675037455,0.34622195671804645
+361243,geographical_origin_of_music,regression,3,HDRF A_p,300,14.298805209595963,0.3601341018869615
+361243,geographical_origin_of_music,regression,3,HDRF A_p,400,14.284205277293703,0.36144011722031844
+361243,geographical_origin_of_music,regression,3,HDRF A_p,500,14.223001603153874,0.36690048162441613
+361243,geographical_origin_of_music,regression,3,HDRF A_p,700,14.261889921079538,0.3634337262805898
+361243,geographical_origin_of_music,regression,3,HDRF A_p asymetryczny,1,22.25414724770804,-0.5499274850804052
+361243,geographical_origin_of_music,regression,3,HDRF A_p asymetryczny,2,18.392561780119646,-0.05870243549896359
+361243,geographical_origin_of_music,regression,3,HDRF A_p asymetryczny,5,16.17769232993815,0.1809270029070843
+361243,geographical_origin_of_music,regression,3,HDRF A_p asymetryczny,10,15.104133574008396,0.286028131169091
+361243,geographical_origin_of_music,regression,3,HDRF A_p asymetryczny,20,14.429159617573454,0.3484143060248769
+361243,geographical_origin_of_music,regression,3,HDRF A_p asymetryczny,50,14.285560337762876,0.3613189584606995
+361243,geographical_origin_of_music,regression,3,HDRF A_p asymetryczny,100,14.28664696613268,0.36122179246686925
+361243,geographical_origin_of_music,regression,3,HDRF A_p asymetryczny,200,14.319423354354884,0.3582874637622492
+361243,geographical_origin_of_music,regression,3,HDRF A_p asymetryczny,300,14.166770366756776,0.3718965572325851
+361243,geographical_origin_of_music,regression,3,HDRF A_p asymetryczny,400,14.158294320487927,0.3726479269614854
+361243,geographical_origin_of_music,regression,3,HDRF A_p asymetryczny,500,14.118540865165,0.37616592140084204
+361243,geographical_origin_of_music,regression,3,HDRF A_p asymetryczny,700,14.119872450825556,0.37604824242896784
+361243,geographical_origin_of_music,regression,3,RF ze srodka,1,22.91227344739718,-0.6429556214279664
+361243,geographical_origin_of_music,regression,3,RF ze srodka,2,18.891743860345596,-0.11694956279620428
+361243,geographical_origin_of_music,regression,3,RF ze srodka,5,15.696917077434314,0.22888670109463716
+361243,geographical_origin_of_music,regression,3,RF ze srodka,10,14.968893750166494,0.29875645483724744
+361243,geographical_origin_of_music,regression,3,RF ze srodka,20,14.687387286413292,0.32488375441989703
+361243,geographical_origin_of_music,regression,3,RF ze srodka,50,14.368472913964592,0.353883707442322
+361243,geographical_origin_of_music,regression,3,RF ze srodka,100,14.447335818215626,0.3467716862089054
+361243,geographical_origin_of_music,regression,3,RF ze srodka,200,14.448169302457893,0.3466963129749546
+361243,geographical_origin_of_music,regression,3,RF ze srodka,300,14.412228062714004,0.34994258437033066
+361243,geographical_origin_of_music,regression,3,RF ze srodka,400,14.322184336990867,0.35803997782156216
+361243,geographical_origin_of_music,regression,3,RF ze srodka,500,14.306508754300879,0.3594444549825181
+361243,geographical_origin_of_music,regression,3,RF ze srodka,700,14.414189014711448,0.3497656765246965
+361243,geographical_origin_of_music,regression,3,ET ze srodka,1,19.908957167935757,-0.24047064004124286
+361243,geographical_origin_of_music,regression,3,ET ze srodka,2,17.25979413639582,0.06768925830112049
+361243,geographical_origin_of_music,regression,3,ET ze srodka,5,15.712053841379998,0.22739879264235174
+361243,geographical_origin_of_music,regression,3,ET ze srodka,10,14.199909047103029,0.36895462153824077
+361243,geographical_origin_of_music,regression,3,ET ze srodka,20,14.423123442425949,0.34895934992341004
+361243,geographical_origin_of_music,regression,3,ET ze srodka,50,13.949087441193084,0.3910508080025291
+361243,geographical_origin_of_music,regression,3,ET ze srodka,100,14.47130979893484,0.3446019468550383
+361243,geographical_origin_of_music,regression,3,ET ze srodka,200,14.265147718756461,0.3631428754893674
+361243,geographical_origin_of_music,regression,3,ET ze srodka,300,14.214930051458083,0.36761884553161395
+361243,geographical_origin_of_music,regression,3,ET ze srodka,400,14.088969483703957,0.3787764342481098
+361243,geographical_origin_of_music,regression,3,ET ze srodka,500,14.040188546295195,0.3830707733934746
+361243,geographical_origin_of_music,regression,3,ET ze srodka,700,14.090553570281521,0.3786367324430714
+361243,geographical_origin_of_music,regression,4,HDRF A_p,1,23.162132075095133,-0.2863632342056255
+361243,geographical_origin_of_music,regression,4,HDRF A_p,2,20.326461649500846,0.009327468607287726
+361243,geographical_origin_of_music,regression,4,HDRF A_p,5,18.44763122310807,0.18400449188272605
+361243,geographical_origin_of_music,regression,4,HDRF A_p,10,18.25281143116358,0.20114844337126536
+361243,geographical_origin_of_music,regression,4,HDRF A_p,20,17.756458604634815,0.24400441723234934
+361243,geographical_origin_of_music,regression,4,HDRF A_p,50,17.66007571891911,0.2521893013994513
+361243,geographical_origin_of_music,regression,4,HDRF A_p,100,17.821596470092004,0.2384476490740186
+361243,geographical_origin_of_music,regression,4,HDRF A_p,200,17.698060929489333,0.2489688966413206
+361243,geographical_origin_of_music,regression,4,HDRF A_p,300,17.6069034622325,0.2566856492853753
+361243,geographical_origin_of_music,regression,4,HDRF A_p,400,17.61466954709824,0.2560297797912616
+361243,geographical_origin_of_music,regression,4,HDRF A_p,500,17.561043797232376,0.2605527407920112
+361243,geographical_origin_of_music,regression,4,HDRF A_p,700,17.641064469124213,0.25379848631389623
+361243,geographical_origin_of_music,regression,4,HDRF A_p asymetryczny,1,23.162132075095133,-0.2863632342056255
+361243,geographical_origin_of_music,regression,4,HDRF A_p asymetryczny,2,20.326461649500846,0.009327468607287726
+361243,geographical_origin_of_music,regression,4,HDRF A_p asymetryczny,5,18.44763122310807,0.18400449188272605
+361243,geographical_origin_of_music,regression,4,HDRF A_p asymetryczny,10,18.481327469881723,0.1810207919580572
+361243,geographical_origin_of_music,regression,4,HDRF A_p asymetryczny,20,17.944312404433862,0.2279237475499294
+361243,geographical_origin_of_music,regression,4,HDRF A_p asymetryczny,50,18.043201308711197,0.21939066475260227
+361243,geographical_origin_of_music,regression,4,HDRF A_p asymetryczny,100,17.882117502845368,0.2332664977527371
+361243,geographical_origin_of_music,regression,4,HDRF A_p asymetryczny,200,17.685291165113206,0.2500522955889991
+361243,geographical_origin_of_music,regression,4,HDRF A_p asymetryczny,300,17.62503948281332,0.25515355622499847
+361243,geographical_origin_of_music,regression,4,HDRF A_p asymetryczny,400,17.607582005857058,0.2566283557432534
+361243,geographical_origin_of_music,regression,4,HDRF A_p asymetryczny,500,17.57538633615427,0.2593443978112222
+361243,geographical_origin_of_music,regression,4,HDRF A_p asymetryczny,700,17.612367474333173,0.25622422700040937
+361243,geographical_origin_of_music,regression,4,RF ze srodka,1,22.54250243512765,-0.21845866851317086
+361243,geographical_origin_of_music,regression,4,RF ze srodka,2,21.451026913888704,-0.10332314077109706
+361243,geographical_origin_of_music,regression,4,RF ze srodka,5,19.513002464464485,0.0870336928091976
+361243,geographical_origin_of_music,regression,4,RF ze srodka,10,19.20604580337836,0.11553129287386754
+361243,geographical_origin_of_music,regression,4,RF ze srodka,20,17.90969422057293,0.23089985444521421
+361243,geographical_origin_of_music,regression,4,RF ze srodka,50,18.16416875962839,0.20888866360399228
+361243,geographical_origin_of_music,regression,4,RF ze srodka,100,18.191431127060536,0.20651214382365535
+361243,geographical_origin_of_music,regression,4,RF ze srodka,200,18.10439254502163,0.21408701088104087
+361243,geographical_origin_of_music,regression,4,RF ze srodka,300,18.057008451898753,0.21819552111009055
+361243,geographical_origin_of_music,regression,4,RF ze srodka,400,18.028459973451206,0.2206656627984035
+361243,geographical_origin_of_music,regression,4,RF ze srodka,500,17.99901927393953,0.22320890986829067
+361243,geographical_origin_of_music,regression,4,RF ze srodka,700,18.049259278785662,0.21886640059651064
+361243,geographical_origin_of_music,regression,4,ET ze srodka,1,23.856201923237812,-0.3646119045289071
+361243,geographical_origin_of_music,regression,4,ET ze srodka,2,20.885520043645116,-0.04591679926349146
+361243,geographical_origin_of_music,regression,4,ET ze srodka,5,18.02966380959108,0.22056158045692487
+361243,geographical_origin_of_music,regression,4,ET ze srodka,10,17.55169553935135,0.2613397901124932
+361243,geographical_origin_of_music,regression,4,ET ze srodka,20,17.09644998534117,0.2991607249582676
+361243,geographical_origin_of_music,regression,4,ET ze srodka,50,16.9972315478266,0.30727169570613055
+361243,geographical_origin_of_music,regression,4,ET ze srodka,100,16.963769684515256,0.30999651156237795
+361243,geographical_origin_of_music,regression,4,ET ze srodka,200,17.13727494324526,0.29580963216484724
+361243,geographical_origin_of_music,regression,4,ET ze srodka,300,17.2110479134303,0.2897337498000775
+361243,geographical_origin_of_music,regression,4,ET ze srodka,400,17.277297992690436,0.28425520371346635
+361243,geographical_origin_of_music,regression,4,ET ze srodka,500,17.298802730524926,0.2824723458593813
+361243,geographical_origin_of_music,regression,4,ET ze srodka,700,17.267247650582814,0.2850876704354153
+361243,geographical_origin_of_music,regression,5,HDRF A_p,1,23.185433984650874,-0.6390577757559368
+361243,geographical_origin_of_music,regression,5,HDRF A_p,2,19.588432112895337,-0.16993882966052287
+361243,geographical_origin_of_music,regression,5,HDRF A_p,5,17.67884468763518,0.04704681804768096
+361243,geographical_origin_of_music,regression,5,HDRF A_p,10,17.520312438559348,0.06406110247395169
+361243,geographical_origin_of_music,regression,5,HDRF A_p,20,16.0657592507529,0.213015256982802
+361243,geographical_origin_of_music,regression,5,HDRF A_p,50,15.64530004652818,0.2536688015297893
+361243,geographical_origin_of_music,regression,5,HDRF A_p,100,15.464369484475982,0.2708309294078022
+361243,geographical_origin_of_music,regression,5,HDRF A_p,200,15.318326003716948,0.2845382517258692
+361243,geographical_origin_of_music,regression,5,HDRF A_p,300,15.185506762605455,0.2968914442341868
+361243,geographical_origin_of_music,regression,5,HDRF A_p,400,15.151235289100978,0.3000614899097873
+361243,geographical_origin_of_music,regression,5,HDRF A_p,500,15.142508963768348,0.3008675142531744
+361243,geographical_origin_of_music,regression,5,HDRF A_p,700,15.207143788609944,0.29488637234955384
+361243,geographical_origin_of_music,regression,5,HDRF A_p asymetryczny,1,23.185433984650874,-0.6390577757559368
+361243,geographical_origin_of_music,regression,5,HDRF A_p asymetryczny,2,19.588432112895337,-0.16993882966052287
+361243,geographical_origin_of_music,regression,5,HDRF A_p asymetryczny,5,17.67884468763518,0.04704681804768096
+361243,geographical_origin_of_music,regression,5,HDRF A_p asymetryczny,10,17.216608010201018,0.09622778273309252
+361243,geographical_origin_of_music,regression,5,HDRF A_p asymetryczny,20,15.767122165325237,0.24200093699018732
+361243,geographical_origin_of_music,regression,5,HDRF A_p asymetryczny,50,15.618395553798932,0.25623345637358985
+361243,geographical_origin_of_music,regression,5,HDRF A_p asymetryczny,100,15.43534048393336,0.2735658850699967
+361243,geographical_origin_of_music,regression,5,HDRF A_p asymetryczny,200,15.274341802501123,0.28864102826828064
+361243,geographical_origin_of_music,regression,5,HDRF A_p asymetryczny,300,15.262832465111407,0.28971265360312926
+361243,geographical_origin_of_music,regression,5,HDRF A_p asymetryczny,400,15.21295405065378,0.29434745752585534
+361243,geographical_origin_of_music,regression,5,HDRF A_p asymetryczny,500,15.162784687831534,0.2989939927917301
+361243,geographical_origin_of_music,regression,5,HDRF A_p asymetryczny,700,15.241348712403395,0.2917108276784294
+361243,geographical_origin_of_music,regression,5,RF ze srodka,1,22.42151714608259,-0.5328293056553579
+361243,geographical_origin_of_music,regression,5,RF ze srodka,2,18.485976664886195,-0.04195413995285002
+361243,geographical_origin_of_music,regression,5,RF ze srodka,5,17.185076159382408,0.09953523032422085
+361243,geographical_origin_of_music,regression,5,RF ze srodka,10,17.017369596141997,0.11702447387011716
+361243,geographical_origin_of_music,regression,5,RF ze srodka,20,16.649032872217795,0.15483437446675763
+361243,geographical_origin_of_music,regression,5,RF ze srodka,50,15.95316875984204,0.22400714522216603
+361243,geographical_origin_of_music,regression,5,RF ze srodka,100,15.58521733710239,0.2593900721617999
+361243,geographical_origin_of_music,regression,5,RF ze srodka,200,15.514927380952994,0.26605536885378256
+361243,geographical_origin_of_music,regression,5,RF ze srodka,300,15.598142331219409,0.2581611706978857
+361243,geographical_origin_of_music,regression,5,RF ze srodka,400,15.571612023076293,0.2606825575130505
+361243,geographical_origin_of_music,regression,5,RF ze srodka,500,15.685874195105233,0.24979274688938913
+361243,geographical_origin_of_music,regression,5,RF ze srodka,700,15.704358737937202,0.2480235871162677
+361243,geographical_origin_of_music,regression,5,ET ze srodka,1,22.950128997008367,-0.6059575648521844
+361243,geographical_origin_of_music,regression,5,ET ze srodka,2,19.49598477299754,-0.15892186745072112
+361243,geographical_origin_of_music,regression,5,ET ze srodka,5,17.989012535644214,0.013315166919075638
+361243,geographical_origin_of_music,regression,5,ET ze srodka,10,16.441519561067196,0.17577134208649303
+361243,geographical_origin_of_music,regression,5,ET ze srodka,20,14.914868500653592,0.3217299181619364
+361243,geographical_origin_of_music,regression,5,ET ze srodka,50,14.623715803350198,0.3479524305043642
+361243,geographical_origin_of_music,regression,5,ET ze srodka,100,14.74575026245462,0.33702438901166254
+361243,geographical_origin_of_music,regression,5,ET ze srodka,200,14.730202485449151,0.3384217221490673
+361243,geographical_origin_of_music,regression,5,ET ze srodka,300,14.718987523818736,0.33942873485395164
+361243,geographical_origin_of_music,regression,5,ET ze srodka,400,14.757400388828533,0.3359763852611526
+361243,geographical_origin_of_music,regression,5,ET ze srodka,500,14.775680868922775,0.33433027030354945
+361243,geographical_origin_of_music,regression,5,ET ze srodka,700,14.81983028899694,0.33034631321342445
+361243,geographical_origin_of_music,regression,6,HDRF A_p,1,21.05817849201273,-0.7575523358105383
+361243,geographical_origin_of_music,regression,6,HDRF A_p,2,18.827268822233037,-0.40488672390046854
+361243,geographical_origin_of_music,regression,6,HDRF A_p,5,16.440057972706448,-0.07120687293577621
+361243,geographical_origin_of_music,regression,6,HDRF A_p,10,15.086904282722832,0.09787455781884458
+361243,geographical_origin_of_music,regression,6,HDRF A_p,20,14.59900824540235,0.1552788485592418
+361243,geographical_origin_of_music,regression,6,HDRF A_p,50,14.137316288720937,0.2078624332842488
+361243,geographical_origin_of_music,regression,6,HDRF A_p,100,14.170759229287638,0.2041102722961735
+361243,geographical_origin_of_music,regression,6,HDRF A_p,200,14.083188401756765,0.21391657399982822
+361243,geographical_origin_of_music,regression,6,HDRF A_p,300,14.194724073452925,0.201416062207333
+361243,geographical_origin_of_music,regression,6,HDRF A_p,400,14.227903737337828,0.19767837571125924
+361243,geographical_origin_of_music,regression,6,HDRF A_p,500,14.160417086074213,0.20527156531542856
+361243,geographical_origin_of_music,regression,6,HDRF A_p,700,14.120179616194472,0.20978166243819696
+361243,geographical_origin_of_music,regression,6,HDRF A_p asymetryczny,1,22.749652018902005,-1.0512385848084063
+361243,geographical_origin_of_music,regression,6,HDRF A_p asymetryczny,2,19.822916613798547,-0.5574057339844942
+361243,geographical_origin_of_music,regression,6,HDRF A_p asymetryczny,5,15.313406830290758,0.07058366270255245
+361243,geographical_origin_of_music,regression,6,HDRF A_p asymetryczny,10,14.360526128799357,0.18265132265674078
+361243,geographical_origin_of_music,regression,6,HDRF A_p asymetryczny,20,14.201354012858225,0.20066989770877663
+361243,geographical_origin_of_music,regression,6,HDRF A_p asymetryczny,50,14.274603879187252,0.1924028234303803
+361243,geographical_origin_of_music,regression,6,HDRF A_p asymetryczny,100,14.302503805696288,0.18924281681506883
+361243,geographical_origin_of_music,regression,6,HDRF A_p asymetryczny,200,14.195272386154308,0.20135436573883891
+361243,geographical_origin_of_music,regression,6,HDRF A_p asymetryczny,300,14.276550183563897,0.19218258095079244
+361243,geographical_origin_of_music,regression,6,HDRF A_p asymetryczny,400,14.266853205204054,0.19327958654628763
+361243,geographical_origin_of_music,regression,6,HDRF A_p asymetryczny,500,14.237601220570669,0.19658430701819563
+361243,geographical_origin_of_music,regression,6,HDRF A_p asymetryczny,700,14.16802335129771,0.20441755957101782
+361243,geographical_origin_of_music,regression,6,RF ze srodka,1,21.27634251800333,-0.7941576763089468
+361243,geographical_origin_of_music,regression,6,RF ze srodka,2,18.260227226106924,-0.32153605440719235
+361243,geographical_origin_of_music,regression,6,RF ze srodka,5,15.522372574436634,0.04504508604115698
+361243,geographical_origin_of_music,regression,6,RF ze srodka,10,14.844767067718216,0.1265995005921129
+361243,geographical_origin_of_music,regression,6,RF ze srodka,20,14.647506258743316,0.14965718661959748
+361243,geographical_origin_of_music,regression,6,RF ze srodka,50,14.339261161898271,0.1850701788549537
+361243,geographical_origin_of_music,regression,6,RF ze srodka,100,14.482010370844813,0.16876395093216467
+361243,geographical_origin_of_music,regression,6,RF ze srodka,200,14.39412592985552,0.17882209238142643
+361243,geographical_origin_of_music,regression,6,RF ze srodka,300,14.369124104245886,0.18167229896754955
+361243,geographical_origin_of_music,regression,6,RF ze srodka,400,14.349216988444573,0.18393816564881982
+361243,geographical_origin_of_music,regression,6,RF ze srodka,500,14.312678484053068,0.18808887511658234
+361243,geographical_origin_of_music,regression,6,RF ze srodka,700,14.319379698001235,0.1873284215294807
+361243,geographical_origin_of_music,regression,6,ET ze srodka,1,21.832565571849496,-0.8891924771682611
+361243,geographical_origin_of_music,regression,6,ET ze srodka,2,18.02794304543272,-0.28812798604008605
+361243,geographical_origin_of_music,regression,6,ET ze srodka,5,15.443906590465664,0.054675326052783246
+361243,geographical_origin_of_music,regression,6,ET ze srodka,10,15.11272420088539,0.09478409784737174
+361243,geographical_origin_of_music,regression,6,ET ze srodka,20,14.578512795418115,0.15764898042830822
+361243,geographical_origin_of_music,regression,6,ET ze srodka,50,14.197546978544823,0.20109840181300132
+361243,geographical_origin_of_music,regression,6,ET ze srodka,100,14.15623422575211,0.20574100728751477
+361243,geographical_origin_of_music,regression,6,ET ze srodka,200,14.08429807515879,0.21379269150807378
+361243,geographical_origin_of_music,regression,6,ET ze srodka,300,14.115231437902814,0.21033540271748596
+361243,geographical_origin_of_music,regression,6,ET ze srodka,400,14.089487308797228,0.213213242681357
+361243,geographical_origin_of_music,regression,6,ET ze srodka,500,14.035957826795936,0.21918028484472973
+361243,geographical_origin_of_music,regression,6,ET ze srodka,700,14.045797191574497,0.21808517427902896
+361243,geographical_origin_of_music,regression,7,HDRF A_p,1,22.120519394939322,-0.3739855362495501
+361243,geographical_origin_of_music,regression,7,HDRF A_p,2,17.88487812602912,0.10181977118268681
+361243,geographical_origin_of_music,regression,7,HDRF A_p,5,16.94017385770318,0.19420002938465108
+361243,geographical_origin_of_music,regression,7,HDRF A_p,10,16.175017515942262,0.26534905750937743
+361243,geographical_origin_of_music,regression,7,HDRF A_p,20,15.942379500813274,0.2863293986162627
+361243,geographical_origin_of_music,regression,7,HDRF A_p,50,15.87796937622375,0.292084468438105
+361243,geographical_origin_of_music,regression,7,HDRF A_p,100,15.79370508376716,0.2995783379073944
+361243,geographical_origin_of_music,regression,7,HDRF A_p,200,15.653243254764192,0.3119813837028923
+361243,geographical_origin_of_music,regression,7,HDRF A_p,300,15.611830814242115,0.3156170315291317
+361243,geographical_origin_of_music,regression,7,HDRF A_p,400,15.565531240993533,0.31967032337707524
+361243,geographical_origin_of_music,regression,7,HDRF A_p,500,15.61823050094181,0.31505582453987135
+361243,geographical_origin_of_music,regression,7,HDRF A_p,700,15.643590206421694,0.3128296972467698
+361243,geographical_origin_of_music,regression,7,HDRF A_p asymetryczny,1,22.120519394939322,-0.3739855362495501
+361243,geographical_origin_of_music,regression,7,HDRF A_p asymetryczny,2,20.13222400521677,-0.13808586342827356
+361243,geographical_origin_of_music,regression,7,HDRF A_p asymetryczny,5,17.01484296870105,0.18708074319583357
+361243,geographical_origin_of_music,regression,7,HDRF A_p asymetryczny,10,16.303278741950656,0.2536519051519498
+361243,geographical_origin_of_music,regression,7,HDRF A_p asymetryczny,20,16.19556801467965,0.2634811109718378
+361243,geographical_origin_of_music,regression,7,HDRF A_p asymetryczny,50,15.905546011339807,0.2896233374773489
+361243,geographical_origin_of_music,regression,7,HDRF A_p asymetryczny,100,15.831150557981221,0.29625312538383164
+361243,geographical_origin_of_music,regression,7,HDRF A_p asymetryczny,200,15.636474913806733,0.31345465683346785
+361243,geographical_origin_of_music,regression,7,HDRF A_p asymetryczny,300,15.658332634056727,0.3115339164423667
+361243,geographical_origin_of_music,regression,7,HDRF A_p asymetryczny,400,15.635736053882114,0.313519537039354
+361243,geographical_origin_of_music,regression,7,HDRF A_p asymetryczny,500,15.679233131858641,0.30969478228954683
+361243,geographical_origin_of_music,regression,7,HDRF A_p asymetryczny,700,15.645117020902074,0.31269555505115487
+361243,geographical_origin_of_music,regression,7,RF ze srodka,1,22.28177756196203,-0.3940912121162905
+361243,geographical_origin_of_music,regression,7,RF ze srodka,2,19.59155807681866,-0.07777839283916288
+361243,geographical_origin_of_music,regression,7,RF ze srodka,5,17.98064845305788,0.09217482735211258
+361243,geographical_origin_of_music,regression,7,RF ze srodka,10,17.00765367665116,0.18776756460936206
+361243,geographical_origin_of_music,regression,7,RF ze srodka,20,16.196351485693103,0.263409850098831
+361243,geographical_origin_of_music,regression,7,RF ze srodka,50,16.033730608232087,0.27812718703344286
+361243,geographical_origin_of_music,regression,7,RF ze srodka,100,15.987739009560737,0.28226252764664617
+361243,geographical_origin_of_music,regression,7,RF ze srodka,200,15.801982012028459,0.2988440125656793
+361243,geographical_origin_of_music,regression,7,RF ze srodka,300,15.730247619125292,0.3051954734615703
+361243,geographical_origin_of_music,regression,7,RF ze srodka,400,15.70676796362866,0.3072681166889858
+361243,geographical_origin_of_music,regression,7,RF ze srodka,500,15.73663212816625,0.304631351889432
+361243,geographical_origin_of_music,regression,7,RF ze srodka,700,15.712761986238599,0.3067392946076375
+361243,geographical_origin_of_music,regression,7,ET ze srodka,1,20.450662384544223,-0.17437359814992726
+361243,geographical_origin_of_music,regression,7,ET ze srodka,2,16.847389474852573,0.20300287888645896
+361243,geographical_origin_of_music,regression,7,ET ze srodka,5,16.09608179039801,0.2725019036895663
+361243,geographical_origin_of_music,regression,7,ET ze srodka,10,15.981459567411486,0.2828262228429007
+361243,geographical_origin_of_music,regression,7,ET ze srodka,20,15.834870800308478,0.29592233242947563
+361243,geographical_origin_of_music,regression,7,ET ze srodka,50,15.536146442305455,0.32223656802658884
+361243,geographical_origin_of_music,regression,7,ET ze srodka,100,15.268198147898937,0.3454134223314681
+361243,geographical_origin_of_music,regression,7,ET ze srodka,200,15.400328478402303,0.3340348714918957
+361243,geographical_origin_of_music,regression,7,ET ze srodka,300,15.29463766919904,0.34314440006881497
+361243,geographical_origin_of_music,regression,7,ET ze srodka,400,15.382456817719365,0.33557964333276136
+361243,geographical_origin_of_music,regression,7,ET ze srodka,500,15.462621959301735,0.32863639068419437
+361243,geographical_origin_of_music,regression,7,ET ze srodka,700,15.518894211910629,0.32374098724322975
+361243,geographical_origin_of_music,regression,8,HDRF A_p,1,26.239969155546625,-0.650704716866285
+361243,geographical_origin_of_music,regression,8,HDRF A_p,2,23.243557480049187,-0.2952331436649698
+361243,geographical_origin_of_music,regression,8,HDRF A_p,5,20.884269079067323,-0.04563789028591403
+361243,geographical_origin_of_music,regression,8,HDRF A_p,10,18.710306072396186,0.16072451863478643
+361243,geographical_origin_of_music,regression,8,HDRF A_p,20,18.51267231696922,0.17836112391568526
+361243,geographical_origin_of_music,regression,8,HDRF A_p,50,18.761393688592285,0.15613505657441507
+361243,geographical_origin_of_music,regression,8,HDRF A_p,100,18.73191741417382,0.15878458838699328
+361243,geographical_origin_of_music,regression,8,HDRF A_p,200,18.518847375773927,0.17781290327290378
+361243,geographical_origin_of_music,regression,8,HDRF A_p,300,18.47031952459355,0.1821162700520188
+361243,geographical_origin_of_music,regression,8,HDRF A_p,400,18.475251163911928,0.18167945616416492
+361243,geographical_origin_of_music,regression,8,HDRF A_p,500,18.38286392365575,0.1898431717861595
+361243,geographical_origin_of_music,regression,8,HDRF A_p,700,18.42978902604141,0.1857017916385727
+361243,geographical_origin_of_music,regression,8,HDRF A_p asymetryczny,1,24.695187555387545,-0.46206745385947934
+361243,geographical_origin_of_music,regression,8,HDRF A_p asymetryczny,2,22.481700569204634,-0.21171663545445485
+361243,geographical_origin_of_music,regression,8,HDRF A_p asymetryczny,5,21.059886426792893,-0.06329752111950482
+361243,geographical_origin_of_music,regression,8,HDRF A_p asymetryczny,10,19.15187038779351,0.12064317275588632
+361243,geographical_origin_of_music,regression,8,HDRF A_p asymetryczny,20,18.846125312240048,0.14849559124914946
+361243,geographical_origin_of_music,regression,8,HDRF A_p asymetryczny,50,18.96762666319291,0.13748086697961392
+361243,geographical_origin_of_music,regression,8,HDRF A_p asymetryczny,100,18.745788422483372,0.1575382849810839
+361243,geographical_origin_of_music,regression,8,HDRF A_p asymetryczny,200,18.5162604453843,0.17804259275468137
+361243,geographical_origin_of_music,regression,8,HDRF A_p asymetryczny,300,18.45310082189427,0.18364048109513276
+361243,geographical_origin_of_music,regression,8,HDRF A_p asymetryczny,400,18.498588391112445,0.1796108083506115
+361243,geographical_origin_of_music,regression,8,HDRF A_p asymetryczny,500,18.426659680995655,0.1859783009050553
+361243,geographical_origin_of_music,regression,8,HDRF A_p asymetryczny,700,18.471661690431578,0.18199740091340666
+361243,geographical_origin_of_music,regression,8,RF ze srodka,1,25.779228035633793,-0.5932450146481791
+361243,geographical_origin_of_music,regression,8,RF ze srodka,2,22.10321385802919,-0.17126078594111238
+361243,geographical_origin_of_music,regression,8,RF ze srodka,5,20.88503464341402,-0.04571455255812773
+361243,geographical_origin_of_music,regression,8,RF ze srodka,10,19.953170014259,0.045520603787841285
+361243,geographical_origin_of_music,regression,8,RF ze srodka,20,19.446184828051628,0.09340865147463484
+361243,geographical_origin_of_music,regression,8,RF ze srodka,50,18.780304265458735,0.15443304918895706
+361243,geographical_origin_of_music,regression,8,RF ze srodka,100,18.747252205715316,0.157406710949489
+361243,geographical_origin_of_music,regression,8,RF ze srodka,200,18.63415723771424,0.16754212992315143
+361243,geographical_origin_of_music,regression,8,RF ze srodka,300,18.68403392791138,0.1630798073333236
+361243,geographical_origin_of_music,regression,8,RF ze srodka,400,18.68856677698268,0.16267367521958465
+361243,geographical_origin_of_music,regression,8,RF ze srodka,500,18.609451141561202,0.16974809498876176
+361243,geographical_origin_of_music,regression,8,RF ze srodka,700,18.56390199254346,0.1738074287130158
+361243,geographical_origin_of_music,regression,8,ET ze srodka,1,24.879911135940162,-0.4840222130217626
+361243,geographical_origin_of_music,regression,8,ET ze srodka,2,20.437596443021782,-0.001388018209361297
+361243,geographical_origin_of_music,regression,8,ET ze srodka,5,20.080383249737626,0.03331106696995856
+361243,geographical_origin_of_music,regression,8,ET ze srodka,10,18.190700533661246,0.20669242636550733
+361243,geographical_origin_of_music,regression,8,ET ze srodka,20,18.55869421055089,0.17427091179782228
+361243,geographical_origin_of_music,regression,8,ET ze srodka,50,18.576462467415013,0.17268903434330918
+361243,geographical_origin_of_music,regression,8,ET ze srodka,100,18.51415320534949,0.17822966756949865
+361243,geographical_origin_of_music,regression,8,ET ze srodka,200,18.505164685360608,0.17902740386615712
+361243,geographical_origin_of_music,regression,8,ET ze srodka,300,18.47366606921606,0.18181986669484307
+361243,geographical_origin_of_music,regression,8,ET ze srodka,400,18.484916877228798,0.18082298923361517
+361243,geographical_origin_of_music,regression,8,ET ze srodka,500,18.516399947068248,0.17803020743803255
+361243,geographical_origin_of_music,regression,8,ET ze srodka,700,18.46043272189421,0.1829916302049085
+361243,geographical_origin_of_music,regression,9,HDRF A_p,1,23.161075289166988,-0.47772534416210743
+361243,geographical_origin_of_music,regression,9,HDRF A_p,2,18.189240806717738,0.08860754185354158
+361243,geographical_origin_of_music,regression,9,HDRF A_p,5,15.781469797888207,0.3139256508856637
+361243,geographical_origin_of_music,regression,9,HDRF A_p,10,15.840214125711165,0.3088085118477314
+361243,geographical_origin_of_music,regression,9,HDRF A_p,20,15.694803968059405,0.32144027910294615
+361243,geographical_origin_of_music,regression,9,HDRF A_p,50,15.31127538037167,0.3541985432507754
+361243,geographical_origin_of_music,regression,9,HDRF A_p,100,15.290686360843832,0.35593418951793776
+361243,geographical_origin_of_music,regression,9,HDRF A_p,200,15.455460532942253,0.34197834503614977
+361243,geographical_origin_of_music,regression,9,HDRF A_p,300,15.409145249900853,0.3459162147390574
+361243,geographical_origin_of_music,regression,9,HDRF A_p,400,15.468708231959672,0.34084981071225706
+361243,geographical_origin_of_music,regression,9,HDRF A_p,500,15.473606784948165,0.3404322718545476
+361243,geographical_origin_of_music,regression,9,HDRF A_p,700,15.467113073137112,0.3409857490220982
+361243,geographical_origin_of_music,regression,9,HDRF A_p asymetryczny,1,23.161075289166988,-0.47772534416210743
+361243,geographical_origin_of_music,regression,9,HDRF A_p asymetryczny,2,18.189240806717738,0.08860754185354158
+361243,geographical_origin_of_music,regression,9,HDRF A_p asymetryczny,5,16.105085517846,0.28549979825375094
+361243,geographical_origin_of_music,regression,9,HDRF A_p asymetryczny,10,16.073661689130414,0.28828530693368914
+361243,geographical_origin_of_music,regression,9,HDRF A_p asymetryczny,20,15.916927866477186,0.30209745594154813
+361243,geographical_origin_of_music,regression,9,HDRF A_p asymetryczny,50,15.57065635674485,0.3321327845533717
+361243,geographical_origin_of_music,regression,9,HDRF A_p asymetryczny,100,15.502674525668576,0.3379518997260169
+361243,geographical_origin_of_music,regression,9,HDRF A_p asymetryczny,200,15.517124399997874,0.3367171488765567
+361243,geographical_origin_of_music,regression,9,HDRF A_p asymetryczny,300,15.436630767486383,0.34358073606705164
+361243,geographical_origin_of_music,regression,9,HDRF A_p asymetryczny,400,15.433845092411786,0.34381762788868886
+361243,geographical_origin_of_music,regression,9,HDRF A_p asymetryczny,500,15.426867484785099,0.3444108110019083
+361243,geographical_origin_of_music,regression,9,HDRF A_p asymetryczny,700,15.445646904116309,0.3428137171182326
+361243,geographical_origin_of_music,regression,9,RF ze srodka,1,22.906668606907175,-0.4454402733451206
+361243,geographical_origin_of_music,regression,9,RF ze srodka,2,17.570028762477474,0.14960395812083638
+361243,geographical_origin_of_music,regression,9,RF ze srodka,5,15.41130165881674,0.34573313244908443
+361243,geographical_origin_of_music,regression,9,RF ze srodka,10,14.907890250276385,0.38777838453690994
+361243,geographical_origin_of_music,regression,9,RF ze srodka,20,15.471227189552588,0.3406351183748627
+361243,geographical_origin_of_music,regression,9,RF ze srodka,50,15.508307631283056,0.3374706841233788
+361243,geographical_origin_of_music,regression,9,RF ze srodka,100,15.59236402581299,0.3302692861665396
+361243,geographical_origin_of_music,regression,9,RF ze srodka,200,15.561956970628781,0.33287885608739953
+361243,geographical_origin_of_music,regression,9,RF ze srodka,300,15.552390081788213,0.33369884447980813
+361243,geographical_origin_of_music,regression,9,RF ze srodka,400,15.568038931407083,0.3323573024676919
+361243,geographical_origin_of_music,regression,9,RF ze srodka,500,15.535145022505453,0.3351756634609534
+361243,geographical_origin_of_music,regression,9,RF ze srodka,700,15.533404446042699,0.3353246305629124
+361243,geographical_origin_of_music,regression,9,ET ze srodka,1,24.358056825903155,-0.634412081314343
+361243,geographical_origin_of_music,regression,9,ET ze srodka,2,20.636721538488153,-0.1731612060457841
+361243,geographical_origin_of_music,regression,9,ET ze srodka,5,17.747543357201863,0.13233360604777022
+361243,geographical_origin_of_music,regression,9,ET ze srodka,10,17.03215400075249,0.200873678354489
+361243,geographical_origin_of_music,regression,9,ET ze srodka,20,16.07923507798521,0.28779166080425167
+361243,geographical_origin_of_music,regression,9,ET ze srodka,50,15.81270883569675,0.31120682745939476
+361243,geographical_origin_of_music,regression,9,ET ze srodka,100,15.332566419590389,0.3524012607046886
+361243,geographical_origin_of_music,regression,9,ET ze srodka,200,15.469589569869315,0.3407746977046586
+361243,geographical_origin_of_music,regression,9,ET ze srodka,300,15.545746077277546,0.3342680125971971
+361243,geographical_origin_of_music,regression,9,ET ze srodka,400,15.6508801830674,0.3252330254210267
+361243,geographical_origin_of_music,regression,9,ET ze srodka,500,15.59722866810443,0.3298513240693568
+361243,geographical_origin_of_music,regression,9,ET ze srodka,700,15.638979309831992,0.32625881605032836

@@ -1,0 +1,164 @@
+
+==== E1: dane ==============================================================
+zbiory z kompletem 10 foldow i 4 modeli: 74 z 74
+modele: HDRF A_p, RF ze srodka, ET ze srodka, RF domyslny
+testy przy k = 500 drzewach; wynik zbioru = srednia po foldach
+
+==== E1: testy (Wilcoxon, bez poprawki), k = 500 ===========================
+zysk: dla straty wzgledny spadek (0.05 = 5% mniej), dla accuracy / R^2 roznica
+     task_type   metric        model           vs  n    median      mean  wins  ties  losses         p
+classification log_loss     HDRF A_p RF ze srodka 45   0.04247    0.0373    35     0      10  0.000387
+classification log_loss     HDRF A_p ET ze srodka 45   0.01853   0.02291    30     0      15  0.001286
+classification log_loss     HDRF A_p  RF domyslny 45   0.04783   0.08994    38     0       7 2.997e-07
+classification log_loss ET ze srodka RF ze srodka 45   0.02599   0.01129    30     0      15   0.04754
+classification    brier     HDRF A_p RF ze srodka 45   0.02974   0.02606    37     0       8 0.0001723
+classification    brier     HDRF A_p ET ze srodka 45   0.01117   0.01817    32     0      13  0.003341
+classification    brier     HDRF A_p  RF domyslny 45   0.01715   0.04361    31     0      14  0.005711
+classification    brier ET ze srodka RF ze srodka 45   0.02725   0.00422    33     0      12   0.02026
+classification accuracy     HDRF A_p RF ze srodka 45  0.004134  0.005664    37     0       8 1.736e-05
+classification accuracy     HDRF A_p ET ze srodka 45   0.00125  0.001903    29     0      16   0.04573
+classification accuracy     HDRF A_p  RF domyslny 45   -0.0005  0.001442    20     0      25    0.8318
+classification accuracy ET ze srodka RF ze srodka 45  0.002094  0.003761    28     1      16   0.02286
+    regression     rmse     HDRF A_p RF ze srodka 29  0.008085 -0.004557    20     0       9    0.1689
+    regression     rmse     HDRF A_p ET ze srodka 29 -0.001516 -0.006174    14     0      15    0.8815
+    regression     rmse     HDRF A_p  RF domyslny 29    0.0075 -0.009176    19     0      10    0.3692
+    regression     rmse ET ze srodka RF ze srodka 29   0.00535 -0.001028    19     0      10   0.07976
+    regression       r2     HDRF A_p RF ze srodka 29  0.001819  0.006388    21     0       8   0.04083
+    regression       r2     HDRF A_p ET ze srodka 29  6.96e-05  0.001888    15     0      14    0.2843
+    regression       r2     HDRF A_p  RF domyslny 29  0.002577  0.006468    20     0       9   0.08774
+    regression       r2 ET ze srodka RF ze srodka 29  0.001518    0.0045    19     0      10    0.1316
+
+srednie rangi (1 = najlepszy):
+     task_type   metric  HDRF A_p  RF ze srodka  ET ze srodka  RF domyslny
+classification log_loss      1.71          2.87          2.40         3.02
+classification    brier      1.78          3.16          2.42         2.64
+classification accuracy      2.09          3.19          2.61         2.11
+    regression     rmse      2.17          2.90          2.17         2.76
+    regression       r2      2.07          2.90          2.21         2.83
+
+==== E1: krzywe - najmniejsze k, przy ktorym model dorownuje RF domyslnemu przy k = 500 ====
+(never = zbiory, na ktorych model nie dorownuje w calym zakresie k; w kwantylach jako inf)
+     task_type   metric        model  k_median  k_q25  k_q75  never  n
+classification log_loss     HDRF A_p       100     50    200      6 45
+classification log_loss RF ze srodka       200     50    inf     16 45
+classification log_loss ET ze srodka        50     20    inf     18 45
+classification log_loss  RF domyslny       400    400    500      0 45
+    regression     rmse     HDRF A_p       100     50    inf     10 29
+    regression     rmse RF ze srodka       700    100    inf     14 29
+    regression     rmse ET ze srodka        50     50    inf     10 29
+    regression     rmse  RF domyslny       300    200    500      0 29
+
+==== E1: diagnostyka drzew (mediany po foldach) i czas =====================
+tree_score: accuracy (klasyfikacja) / RMSE (regresja) pojedynczego drzewa; tree_corr: srednia korelacja bledow drzew; amb_share: ambiguity / sredni blad^2 drzewa
+     task_type        model  fit_seconds  median_leaves  median_depth  tree_score  tree_corr  amb_share
+classification ET ze srodka         1.03            147            16       0.821     0.3742      0.469
+classification     HDRF A_p        1.636            147            16      0.8182     0.3688     0.4853
+classification  RF domyslny        1.202          264.5            19      0.8014     0.3082     0.5311
+classification RF ze srodka        2.503          146.5            18      0.8226     0.3773     0.4956
+    regression ET ze srodka        1.379           3904            25       8.117     0.4163     0.5858
+    regression     HDRF A_p        2.616           3904            24       8.134     0.4505     0.5511
+    regression  RF domyslny        4.395           4662            26        7.42     0.4603     0.5442
+    regression RF ze srodka        4.613           3904            26        7.69     0.4505     0.5522
+
+czas uczenia, suma po zbiorach i foldach [h]: HDRF A_p 2.28, RF ze srodka 3.84, ET ze srodka 0.90, RF domyslny 1.68
+
+==== E1: zyski HDRF A_p na zbiorach (miara glowna, k = 500, w %) ===========
+
+classification (rosnaco wg zysku wzgledem RF domyslnego):
+ task_id                                dataset     n    p  gain_vs_RF ze srodka  gain_vs_ET ze srodka  gain_vs_RF domyslny  d_accuracy_vs_RF_pp  gain_brier_vs_RF  tree_strength_vs_RF  d_tree_corr_vs_RF  leaves_ratio_vs_RF
+    9981                                 cnae-9  1080  856                    13                 -9.57                -24.8                -4.91               -23                 1.44               0.19               0.418
+    3022                                  vowel   990   12                  -8.5                  9.33                -3.65                -1.62             -9.45               -0.139             0.0384               0.712
+      15                               breast-w   699    9                  6.82                  1.26                -2.47               -0.286             -4.18              -0.0445             0.0411                0.75
+       6                                 letter 20000   16                  -7.1                  3.72                   -2               -0.435             -3.32                0.352             0.0406               0.661
+    2074                               satimage  6430   36                  1.88                  3.65               -0.841               -0.435             -1.55                0.182              0.028               0.701
+  146822                                segment  2310   16                  12.5                   3.1                -0.57                0.303             0.224               -0.137             0.0155               0.768
+      31                               credit-g  1000   20                  1.64                 0.684                -0.17                 -0.5           -0.0296                0.907             0.0561               0.598
+   14969      GesturePhaseSegmentationProcessed  9873   32                -0.489                  2.24                 0.15               -0.578            -0.238                 1.96             0.0293               0.704
+      37                               diabetes   768    8                  3.23                 -1.74                0.252               -0.778             0.817                 1.91             0.0397               0.676
+  146195                              connect-4 67557   42                  6.63                -0.366                0.822               -0.389            -0.426                 2.65             0.0986               0.544
+   14965                         bank-marketing 45211   16                  4.37                  1.85                  1.4              -0.0243             0.769                0.494             0.0478               0.636
+      53                                vehicle   846   18                -0.166                  1.73                 1.51                0.469               1.7                 1.06             0.0286               0.715
+    9952                                phoneme  5404    5                  1.55                  7.16                 1.53               -0.407             -3.48               -0.679             0.0222               0.793
+    9910                            Bioresponse  3751 1776                  1.26                   2.2                 1.59                -0.16              1.41                 3.47             0.0826               0.465
+    9971                                   ilpd   583   10                  4.61                 -0.66                 1.71                 1.38              1.61                0.584             0.0233               0.722
+    9957                            qsar-biodeg  1055   41                  2.89                 -1.27                 1.82               -0.097              2.36                 1.06             0.0343                0.66
+    9978                        ozone-level-8hr  2534   72                  7.55                  3.12                 2.11               0.0787              1.71                0.366             0.0253               0.716
+     219                            electricity 45312    8                 -15.6                  20.7                 2.14                0.733              4.48                0.576             0.0219               0.629
+    9977                                  nomao 34465  118                  6.21                  3.71                 3.28              -0.0638              -1.8                0.199             0.0511               0.577
+    9964                                semeion  1593  256                 -1.42                -0.743                  3.3                -5.71             -2.71                 8.51              0.158               0.518
+      43                               spambase  4601   57                  9.67                  4.36                 3.65               -0.391             -2.26                0.307             0.0565               0.572
+    2079                             eucalyptus   736   19                  7.86                   1.9                 4.04                0.544              2.04                 5.01             0.0604               0.626
+    7592                                  adult 48842   14                  6.03                -0.258                 4.78                0.506              2.97                0.635             0.0382               0.604
+    3902                                    pc4  1458   37                  5.28                  4.99                 5.18                0.275              5.36                0.785             0.0372                0.67
+  167141                                  churn  5000   19                  15.1                 -2.45                 7.84                 0.18              9.86                 2.34             0.0796               0.658
+  125922                                texture  5500   40                -0.961                  10.9                 7.88                0.109              6.47                 1.22             0.0283               0.694
+   14952                       PhishingWebsites 11055   30                 0.278                 -2.15                 8.56               -0.235             -4.65                0.318              0.081               0.477
+  167125                Internet-Advertisements  3279 1558                  42.5                  15.1                  9.2               -0.397             -14.2                0.282               0.12               0.307
+      23                                    cmc  1473    9                  9.28                  2.42                 10.7                  1.3              4.89                0.336             0.0128               0.711
+      49                            tic-tac-toe   958    9                   -20                 0.187                 11.5               -0.525              13.7                 2.71             0.0342               0.545
+    3904                                    jm1 10885   21                  2.71                  -2.1                 11.9                0.202              1.42                 0.55             0.0254               0.704
+  146817                     steel-plates-fault  1941   27                  2.67                  5.12                 12.5                 1.29              7.41                 4.55             0.0438               0.689
+      29                        credit-approval   690   15                  5.29                  3.06                 13.1               -0.435              2.26                 2.98              0.124               0.579
+      14                          mfeat-fourier  2000   76                  3.87                  1.81                   17                -0.05              11.8                 10.3             0.0895               0.585
+    9985            first-order-theorem-proving  6118   51                  4.25                 -1.22                 17.9                0.539              1.31                 -1.9          -0.000263               0.714
+  146819       climate-model-simulation-crashes   540   18                  15.8                -0.513                 18.1                 1.85              18.2                 1.99             0.0251               0.704
+    3481                                 isolet  7797  617                  2.59                 0.408                 22.6               -0.885              21.7                 11.5              0.086               0.523
+   14970                                    har 10299  561                  10.6                  7.92                 22.7              -0.0194              15.2                    3             0.0589               0.558
+  167119 jungle_chess_2pcs_raw_endgame_complete 44819    6                  10.9                 0.816                 22.9                 2.23              20.7                  5.2             0.0462                0.67
+    9976                                madelon  2600  500                 -3.08                  3.84                 24.1                 10.4              30.6                 17.9             0.0882               0.548
+      11                          balance-scale   625    4                  4.13                  4.22                 24.8                 2.24              4.59               -0.564            -0.0105               0.782
+   10101       blood-transfusion-service-center   748    4                  8.74                -0.656                 30.5                 1.34              8.26                 1.09             0.0116                 0.8
+    9946                                   wdbc   569   30                  10.4                  -2.8                 33.8                0.877              2.26                0.338             0.0338               0.787
+      45                                 splice  3190   60                  16.1                 -5.53                 36.1                -0.47              31.9                 13.5              0.215               0.334
+  146821                                    car  1728    6                   -43                  3.64                 36.4               -0.577              29.7                 4.02              0.113               0.434
+
+regression (rosnaco wg zysku wzgledem RF domyslnego):
+ task_id                       dataset     n   p  gain_vs_RF ze srodka  gain_vs_ET ze srodka  gain_vs_RF domyslny  d_accuracy_vs_RF_pp  gain_brier_vs_RF  tree_strength_vs_RF  d_tree_corr_vs_RF  leaves_ratio_vs_RF
+  361252             video_transcoding 68784  18                 -21.6                  11.3                -25.7                  NaN               NaN                -32.4            -0.0272               0.837
+  361267              brazilian_houses 10692   9                 -6.85                 -17.9                -13.2                  NaN               NaN                -6.42            -0.0187                0.83
+  361235            airfoil_self_noise  1503   5                 -7.35                 -12.5                -9.61                  NaN               NaN                  -14            -0.0166               0.827
+  361255            california_housing 20640   8                 -3.21                  5.25                 -3.3                  NaN               NaN                -5.21            -0.0178               0.835
+  361237 concrete_compressive_strength  1030   8                  -1.7                 -2.18                -2.79                  NaN               NaN                -9.62            -0.0556               0.827
+  361258                        kin8nm  8192   8                -0.867                -0.422                -1.58                  NaN               NaN               -0.905             0.0079               0.836
+  361249                    white_wine  4898  11                -0.732                 0.469                -1.41                  NaN               NaN                0.771             0.0204               0.934
+  361241        physiochemical_protein 45730   9                -0.457                -0.671                -0.95                  NaN               NaN               -0.135            0.00861               0.842
+  361250                      red_wine  1599  11                -0.204                 0.417               -0.812                  NaN               NaN                0.839             0.0139               0.937
+  361253                   wave_energy 72000  36                0.0441                  0.81               -0.159                  NaN               NaN                0.463            0.00547               0.838
+  361623                      space_ga  3107   6                 0.143                 0.463                 0.47                  NaN               NaN                -0.53            -0.0126               0.826
+  361260                 miami_housing 13932  15                  1.08                -0.879                0.582                  NaN               NaN                -2.02             -0.016                0.85
+  361264                        socmob  1156   5                0.0806                  2.02                0.686                  NaN               NaN                -3.74            -0.0149               0.843
+  361266                  kings_county 21613  21                 0.614                  1.93                0.707                  NaN               NaN                -3.93            -0.0461               0.837
+  361272                          fifa 19178  28                 0.374                 0.589                 0.75                  NaN               NaN                 1.16             0.0108               0.883
+  361259                   pumadyn32nh  8192  32                 0.809                -0.422                 1.01                  NaN               NaN               -0.871            -0.0142               0.832
+  361242             superconductivity 21263  81                  1.26                 -1.01                 1.01                  NaN               NaN                -1.02             -0.019               0.861
+  361243  geographical_origin_of_music  1059 116                  1.02                -0.958                 1.02                  NaN               NaN                 2.16            0.00687               0.863
+  361234                       abalone  4177   8                  1.02                 0.492                 1.32                  NaN               NaN                 2.99             0.0208               0.877
+  361616                     Moneyball  1232  10                  1.28                 0.667                 1.82                  NaN               NaN                 -2.5            -0.0406               0.837
+  361619       student_performance_por   649  30                  1.34                 0.463                 1.98                  NaN               NaN                 4.02             0.0134               0.837
+  361257                      diamonds 53940   9                  1.73                -0.152                 2.15                  NaN               NaN                0.564            -0.0112               0.858
+  361254                        sarcos 48933  21                  3.92                 -5.15                 2.19                  NaN               NaN                -5.33            -0.0427               0.848
+  361261                    cps88wages 28155   6                  1.89                  1.58                 2.25                  NaN               NaN                 1.54            -0.0073               0.908
+  361251                grid_stability 10000  12                  2.52                 -2.18                  2.3                  NaN               NaN                 -7.2            -0.0478               0.838
+  361621            QSAR_fish_toxicity   908   6                  2.28                -0.307                 2.58                  NaN               NaN                 2.15           -0.00063               0.827
+  361256                  cpu_activity  8192  21                  2.87                 -1.32                 2.78                  NaN               NaN                   -1            -0.0203               0.872
+  361269              health_insurance 22272  11                  2.23                  1.89                 2.93                  NaN               NaN                 5.26             0.0338               0.881
+  361622                          cars   804  17                  3.23                -0.302                 4.29                  NaN               NaN                 2.02            -0.0243               0.822
+
+==== E1: od czego zalezy zysk HDRF A_p wzgledem RF domyslnego (korelacja Spearmana) ====
+klasyfikacja: log-loss lepszy na 38 zbiorach, z tego accuracy lepsza na 19, gorsza na 19
+     task_type             feature    rho     p
+classification               log_n -0.092 0.550
+classification               log_p  0.010 0.950
+classification        log_n_over_p -0.126 0.410
+classification tree_strength_vs_RF  0.384 0.009
+classification   d_tree_corr_vs_RF  0.069 0.650
+classification  leaves_ratio_vs_RF -0.134 0.382
+classification d_accuracy_vs_RF_pp  0.420 0.004
+    regression               log_n -0.110 0.568
+    regression               log_p  0.227 0.237
+    regression        log_n_over_p -0.179 0.353
+    regression tree_strength_vs_RF  0.523 0.004
+    regression   d_tree_corr_vs_RF  0.021 0.915
+    regression  leaves_ratio_vs_RF  0.239 0.212
+
+wykresy: krzywe_zbiorcze.png, krzywe_klasyfikacja.png, krzywe_regresja.png

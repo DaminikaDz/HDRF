@@ -1,0 +1,104 @@
+- RF domyslny: punkt odniesienia: HDRF bez losowania = RF ze scikit-learn
+- 2: pi=0.5, K=p: P(random) = 0.5, K stale: p
+- 3: K = p (0,65), reszta jednostajnie: K = p z prawd. 0,65, reszta jednostajnie na {ceil(p/2), ..., p-1} (A_p)
+- 3: K = p (0,65), reszta log: K = p z prawd. 0,65, reszta log-jednostajnie na [p/2, p) (A_p sprzed 25.11)
+- 3: K jednostajnie na [p/2, p]: K jednostajnie na {ceil(p/2), ..., p}, bez osobnej masy w p
+- 3: K odwrocony log na [p/2, p]: p + 1 - K ~ LogUnif: masa przy p, malejaca w dol do p/2
+
+=== credit (classification, X=(16714, 10)) ===
+  3: K = p (0,65), reszta jednostajnie             11s  log_loss 0.49864  liscie 3170
+  3: K = p (0,65), reszta log                       8s  log_loss 0.49532  liscie 3175
+  3: K jednostajnie na [p/2, p]                     6s  log_loss 0.49568  liscie 3209
+  3: K odwrocony log na [p/2, p]                    6s  log_loss 0.49681  liscie 3217
+
+=== Ailerons (regression, X=(13750, 33)) ===
+  3: K = p (0,65), reszta jednostajnie             13s  rmse 0.00016152  liscie 5086
+  3: K = p (0,65), reszta log                      13s  rmse 0.00016168  liscie 5084
+  3: K jednostajnie na [p/2, p]                    11s  rmse 0.00016204  liscie 5152
+  3: K odwrocony log na [p/2, p]                   12s  rmse 0.00016168  liscie 5103
+
+=== eye_movements (classification, X=(7608, 19)) ===
+  3: K = p (0,65), reszta jednostajnie              6s  log_loss 0.61854  liscie 1425
+  3: K = p (0,65), reszta log                       7s  log_loss 0.61797  liscie 1420
+  3: K jednostajnie na [p/2, p]                     6s  log_loss 0.62103  liscie 1456
+  3: K odwrocony log na [p/2, p]                    6s  log_loss 0.61967  liscie 1438
+
+=== heloc (classification, X=(10000, 22)) ===
+  3: K = p (0,65), reszta jednostajnie              6s  log_loss 0.56111  liscie 1502
+  3: K = p (0,65), reszta log                       6s  log_loss 0.55939  liscie 1498
+  3: K jednostajnie na [p/2, p]                     6s  log_loss 0.55957  liscie 1538
+  3: K odwrocony log na [p/2, p]                    6s  log_loss 0.55885  liscie 1524
+
+=== default-of-credit-card-clients (classification, X=(13272, 20)) ===
+  3: K = p (0,65), reszta jednostajnie             11s  log_loss 0.59098  liscie 2518
+  3: K = p (0,65), reszta log                      11s  log_loss 0.595  liscie 2515
+  3: K jednostajnie na [p/2, p]                    10s  log_loss 0.59616  liscie 2546
+  3: K odwrocony log na [p/2, p]                   11s  log_loss 0.5925  liscie 2536
+
+=== MagicTelescope (classification, X=(13376, 10)) ===
+  3: K = p (0,65), reszta jednostajnie              9s  log_loss 0.3326  liscie 1629
+  3: K = p (0,65), reszta log                       9s  log_loss 0.33624  liscie 1630
+  3: K jednostajnie na [p/2, p]                     8s  log_loss 0.32937  liscie 1648
+  3: K odwrocony log na [p/2, p]                    9s  log_loss 0.33275  liscie 1630
+
+=== Bike_Sharing_Demand (regression, X=(17379, 6)) ===
+  3: K = p (0,65), reszta jednostajnie              5s  rmse 101.95  liscie 9594
+  3: K = p (0,65), reszta log                       5s  rmse 101.98  liscie 9587
+  3: K jednostajnie na [p/2, p]                     5s  rmse 101.49  liscie 9609
+  3: K odwrocony log na [p/2, p]                    5s  rmse 101.79  liscie 9600
+
+=== sulfur (regression, X=(10081, 6)) ===
+  3: K = p (0,65), reszta jednostajnie              6s  rmse 0.017105  liscie 5703
+  3: K = p (0,65), reszta log                       6s  rmse 0.016958  liscie 5703
+  3: K jednostajnie na [p/2, p]                     5s  rmse 0.016978  liscie 5703
+  3: K odwrocony log na [p/2, p]                    5s  rmse 0.017092  liscie 5703
+
+=== Mercedes_Benz_Greener_Manufacturing (regression, X=(4209, 359)) ===
+  3: K = p (0,65), reszta jednostajnie             10s  rmse 9.0455  liscie 1986
+  3: K = p (0,65), reszta log                      10s  rmse 9.0407  liscie 1987
+  3: K jednostajnie na [p/2, p]                     9s  rmse 9.0281  liscie 1986
+  3: K odwrocony log na [p/2, p]                   10s  rmse 9.0382  liscie 1987
+
+=== elevators (regression, X=(16599, 16)) ===
+  3: K = p (0,65), reszta jednostajnie             10s  rmse 0.0025826  liscie 7239
+  3: K = p (0,65), reszta log                      10s  rmse 0.0025879  liscie 7235
+  3: K jednostajnie na [p/2, p]                     9s  rmse 0.0026155  liscie 7288
+  3: K odwrocony log na [p/2, p]                    9s  rmse 0.0025968  liscie 7252
+
+=== albert (classification, X=(50000, 31)) ===
+  3: K = p (0,65), reszta jednostajnie             47s  log_loss 0.62396  liscie 8310
+  3: K = p (0,65), reszta log                      48s  log_loss 0.62398  liscie 8326
+  3: K jednostajnie na [p/2, p]                    41s  log_loss 0.6232  liscie 8411
+  3: K odwrocony log na [p/2, p]                   46s  log_loss 0.62364  liscie 8350
+
+=== yprop_4_1 (regression, X=(8885, 42)) ===
+  3: K = p (0,65), reszta jednostajnie             14s  rmse 0.028063  liscie 4990
+  3: K = p (0,65), reszta log                      14s  rmse 0.028055  liscie 4991
+  3: K jednostajnie na [p/2, p]                    12s  rmse 0.028087  liscie 4992
+  3: K odwrocony log na [p/2, p]                   13s  rmse 0.028059  liscie 4991
+
+=== house_16H (regression, X=(22784, 16)) ===
+  3: K = p (0,65), reszta jednostajnie             30s  rmse 0.55922  liscie 11963
+  3: K = p (0,65), reszta log                      30s  rmse 0.55983  liscie 11963
+  3: K jednostajnie na [p/2, p]                    26s  rmse 0.56146  liscie 12000
+  3: K odwrocony log na [p/2, p]                   29s  rmse 0.56132  liscie 11981
+
+=== MiniBooNE (classification, X=(50000, 50)) ===
+  3: K = p (0,65), reszta jednostajnie            240s  log_loss 0.19731  liscie 2713
+  3: K = p (0,65), reszta log                     261s  log_loss 0.19961  liscie 2701
+  3: K jednostajnie na [p/2, p]                   213s  log_loss 0.19918  liscie 2785
+  3: K odwrocony log na [p/2, p]                  243s  log_loss 0.19644  liscie 2723
+
+=== jannis (classification, X=(50000, 54)) ===
+  3: K = p (0,65), reszta jednostajnie            598s  log_loss 0.47012  liscie 5556
+  3: K = p (0,65), reszta log                     235s  log_loss 0.47143  liscie 5540
+  3: K jednostajnie na [p/2, p]                   209s  log_loss 0.47159  liscie 5612
+  3: K odwrocony log na [p/2, p]                  244s  log_loss 0.47092  liscie 5568
+
+=== Allstate_Claims_Severity (regression, X=(50000, 124)) ===
+  3: K = p (0,65), reszta jednostajnie            129s  rmse 0.56411  liscie 28448
+  3: K = p (0,65), reszta log                     129s  rmse 0.56432  liscie 28448
+  3: K jednostajnie na [p/2, p]                   110s  rmse 0.56395  liscie 28449
+  3: K odwrocony log na [p/2, p]                  127s  rmse 0.56368  liscie 28448
+
+Gotowe w 57.7 min. Analiza: python wyniki.py e0

@@ -1,0 +1,9 @@
+task_type,metric,model,k_median,k_q25,k_q75,never,n
+classification,log_loss,HDRF A_p,100.0,50.0,200.0,6,45
+classification,log_loss,RF ze srodka,200.0,50.0,inf,16,45
+classification,log_loss,ET ze srodka,50.0,20.0,inf,18,45
+classification,log_loss,RF domyslny,400.0,400.0,500.0,0,45
+regression,rmse,HDRF A_p,100.0,50.0,inf,10,29
+regression,rmse,RF ze srodka,700.0,100.0,inf,14,29
+regression,rmse,ET ze srodka,50.0,50.0,inf,10,29
+regression,rmse,RF domyslny,300.0,200.0,500.0,0,29

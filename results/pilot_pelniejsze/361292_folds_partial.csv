@@ -1,0 +1,3 @@
+task_id,dataset,task_type,fold,model,fit_seconds,median_leaves,rmse,r2,tree_score,tree_corr,d_full,center_leaves
+361292,Allstate_Claims_Severity,regression,0,HDRF pelniejszy,48.77668469998753,23687.5,0.5601938812281639,0.515349150507959,0.7985352174396221,0.4925916083384881,51.0,
+361292,Allstate_Claims_Severity,regression,0,RF ze srodka (max_leaf_nodes),67.99212529999204,23688.0,0.5616212283407958,0.5128762699362197,0.8183679781246853,0.46987279418365957,,23688.0

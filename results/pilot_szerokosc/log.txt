@@ -1,0 +1,24 @@
+
+=== credit (classification), B=500 ===
+  fold 1/10 gotowy
+  fold 2/10 gotowy
+  fold 3/10 gotowy
+  fold 4/10 gotowy
+  fold 5/10 gotowy
+  fold 6/10 gotowy
+  fold 7/10 gotowy
+  fold 8/10 gotowy
+  fold 9/10 gotowy
+  fold 10/10 gotowy
+
+=== Ailerons (regression), B=500 ===
+  fold 1/10 gotowy
+  fold 2/10 gotowy
+  fold 3/10 gotowy
+  fold 4/10 gotowy
+  fold 5/10 gotowy
+  fold 6/10 gotowy
+  fold 7/10 gotowy
+  fold 8/10 gotowy
+  fold 9/10 gotowy
+  fold 10/10 gotowy

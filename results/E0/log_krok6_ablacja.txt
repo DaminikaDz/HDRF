@@ -1,0 +1,121 @@
+- RF domyslny: punkt odniesienia: HDRF bez losowania = RF ze scikit-learn
+- A_p: pelny HDRF A_p (domyslny SamplingConfig)
+- 6: A_p bez zlozonosci: jak A_p, ale bez losowania complexity
+- 6: A_p bez splittera: jak A_p, ale bez losowania splitter
+- 6: A_p bez losowania K: jak A_p, ale bez losowania max_features (K = p stale)
+- 6: A_p bez kryterium: jak A_p, ale bez losowania criterion
+- 6: A_p bez BR: jak A_p, ale bez losowania max_samples
+
+=== credit (classification, X=(16714, 10)) ===
+  6: A_p bez zlozonosci                             6s  log_loss 0.49603  liscie 2614
+  6: A_p bez splittera                              9s  log_loss 0.49543  liscie 1618
+  6: A_p bez losowania K                            7s  log_loss 0.4834  liscie 1757
+  6: A_p bez kryterium                              6s  log_loss 0.48481  liscie 1850
+  6: A_p bez BR                                     7s  log_loss 0.48386  liscie 1966
+
+=== Ailerons (regression, X=(13750, 33)) ===
+  6: A_p bez zlozonosci                            11s  rmse 0.00016164  liscie 4240
+  6: A_p bez splittera                             16s  rmse 0.00016156  liscie 3501
+  6: A_p bez losowania K                           13s  rmse 0.00016136  liscie 3630
+  6: A_p bez kryterium                             12s  rmse 0.0001615  liscie 3691
+  6: A_p bez BR                                    13s  rmse 0.0001613  liscie 4131
+
+=== eye_movements (classification, X=(7608, 19)) ===
+  6: A_p bez zlozonosci                             7s  log_loss 0.62024  liscie 1175
+  6: A_p bez splittera                             11s  log_loss 0.62621  liscie 770
+  6: A_p bez losowania K                            8s  log_loss 0.62149  liscie 852
+  6: A_p bez kryterium                              6s  log_loss 0.6234  liscie 907
+  6: A_p bez BR                                     8s  log_loss 0.62035  liscie 958
+
+=== heloc (classification, X=(10000, 22)) ===
+  6: A_p bez zlozonosci                             6s  log_loss 0.55689  liscie 1202
+  6: A_p bez splittera                              9s  log_loss 0.55912  liscie 870
+  6: A_p bez losowania K                            7s  log_loss 0.55603  liscie 966
+  6: A_p bez kryterium                              6s  log_loss 0.55703  liscie 1020
+  6: A_p bez BR                                     7s  log_loss 0.55701  liscie 1078
+
+=== default-of-credit-card-clients (classification, X=(13272, 20)) ===
+  6: A_p bez zlozonosci                            12s  log_loss 0.58074  liscie 2030
+  6: A_p bez splittera                             19s  log_loss 0.5777  liscie 1324
+  6: A_p bez losowania K                           13s  log_loss 0.57199  liscie 1455
+  6: A_p bez kryterium                             10s  log_loss 0.57412  liscie 1542
+  6: A_p bez BR                                    13s  log_loss 0.57308  liscie 1620
+
+=== MagicTelescope (classification, X=(13376, 10)) ===
+  6: A_p bez zlozonosci                             9s  log_loss 0.33167  liscie 1336
+  6: A_p bez splittera                             16s  log_loss 0.32752  liscie 764
+  6: A_p bez losowania K                           11s  log_loss 0.32963  liscie 880
+  6: A_p bez kryterium                              9s  log_loss 0.3314  liscie 921
+  6: A_p bez BR                                    11s  log_loss 0.32813  liscie 962
+
+=== Bike_Sharing_Demand (regression, X=(17379, 6)) ===
+  6: A_p bez zlozonosci                             5s  rmse 101.34  liscie 8704
+  6: A_p bez splittera                              6s  rmse 100.58  liscie 7950
+  6: A_p bez losowania K                            5s  rmse 100.93  liscie 8009
+  6: A_p bez kryterium                              5s  rmse 100.52  liscie 8034
+  6: A_p bez BR                                     5s  rmse 100.97  liscie 9483
+
+=== sulfur (regression, X=(10081, 6)) ===
+  6: A_p bez zlozonosci                             5s  rmse 0.017355  liscie 5164
+  6: A_p bez splittera                              9s  rmse 0.019079  liscie 4742
+  6: A_p bez losowania K                            7s  rmse 0.018437  liscie 4737
+  6: A_p bez kryterium                              6s  rmse 0.018324  liscie 4719
+  6: A_p bez BR                                     7s  rmse 0.018051  liscie 5616
+
+=== Mercedes_Benz_Greener_Manufacturing (regression, X=(4209, 359)) ===
+  6: A_p bez zlozonosci                            10s  rmse 8.9799  liscie 1810
+  6: A_p bez splittera                             11s  rmse 8.8059  liscie 1648
+  6: A_p bez losowania K                           11s  rmse 8.7699  liscie 1643
+  6: A_p bez kryterium                             10s  rmse 8.7859  liscie 1646
+  6: A_p bez BR                                    11s  rmse 8.8298  liscie 1896
+
+=== elevators (regression, X=(16599, 16)) ===
+  6: A_p bez zlozonosci                            10s  rmse 0.0026134  liscie 6085
+  6: A_p bez splittera                             14s  rmse 0.0026896  liscie 5148
+  6: A_p bez losowania K                           11s  rmse 0.0026222  liscie 5345
+  6: A_p bez kryterium                             10s  rmse 0.0026383  liscie 5390
+  6: A_p bez BR                                    11s  rmse 0.0026181  liscie 6054
+
+=== albert (classification, X=(50000, 31)) ===
+  6: A_p bez zlozonosci                            47s  log_loss 0.62227  liscie 6526
+  6: A_p bez splittera                             71s  log_loss 0.62246  liscie 4746
+  6: A_p bez losowania K                           51s  log_loss 0.62147  liscie 5210
+  6: A_p bez kryterium                             43s  log_loss 0.62255  liscie 5558
+  6: A_p bez BR                                    53s  log_loss 0.62118  liscie 5872
+
+=== yprop_4_1 (regression, X=(8885, 42)) ===
+  6: A_p bez zlozonosci                            13s  rmse 0.028097  liscie 4518
+  6: A_p bez splittera                             17s  rmse 0.028176  liscie 4115
+  6: A_p bez losowania K                           13s  rmse 0.02799  liscie 4129
+  6: A_p bez kryterium                             12s  rmse 0.028029  liscie 4140
+  6: A_p bez BR                                    13s  rmse 0.028049  liscie 4920
+
+=== house_16H (regression, X=(22784, 16)) ===
+  6: A_p bez zlozonosci                            25s  rmse 0.56432  liscie 10746
+  6: A_p bez splittera                             41s  rmse 0.55737  liscie 9689
+  6: A_p bez losowania K                           29s  rmse 0.56188  liscie 9844
+  6: A_p bez kryterium                             26s  rmse 0.56211  liscie 9840
+  6: A_p bez BR                                    29s  rmse 0.55958  liscie 11585
+
+=== MiniBooNE (classification, X=(50000, 50)) ===
+  6: A_p bez zlozonosci                           200s  log_loss 0.19703  liscie 2124
+  6: A_p bez splittera                            370s  log_loss 0.18738  liscie 1308
+  6: A_p bez losowania K                          220s  log_loss 0.18787  liscie 1644
+  6: A_p bez kryterium                            212s  log_loss 0.19159  liscie 1701
+  6: A_p bez BR                                   230s  log_loss 0.18709  liscie 1770
+
+=== jannis (classification, X=(50000, 54)) ===
+  6: A_p bez zlozonosci                           248s  log_loss 0.46793  liscie 4280
+  6: A_p bez splittera                            450s  log_loss 0.46194  liscie 2817
+  6: A_p bez losowania K                          270s  log_loss 0.46273  liscie 3425
+  6: A_p bez kryterium                            225s  log_loss 0.46525  liscie 3520
+  6: A_p bez BR                                   275s  log_loss 0.46173  liscie 3692
+
+=== Allstate_Claims_Severity (regression, X=(50000, 124)) ===
+  6: A_p bez zlozonosci                           115s  rmse 0.56399  liscie 25813
+  6: A_p bez splittera                            148s  rmse 0.56774  liscie 23647
+  6: A_p bez losowania K                          127s  rmse 0.56334  liscie 23631
+  6: A_p bez kryterium                            119s  rmse 0.56296  liscie 23650
+  6: A_p bez BR                                   132s  rmse 0.56327  liscie 28261
+
+Gotowe w 72.3 min. Analiza: python wyniki.py e0

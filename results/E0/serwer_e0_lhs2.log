@@ -1,0 +1,125 @@
+
+##### krok7_lhs.py --folds 10 --tylko "7: LHS21" "7: LHS28" "7: LHS18" "7: LHS19" "7: LHS13"
+- RF domyslny: punkt odniesienia: HDRF bez losowania = RF ze scikit-learn
+- 6: A_p bez BR: jak A_p, ale bez losowania max_samples
+- 7: LHS13: pi=0.381, w=0.669, a=2.27, p_depth=0.789, c=0.803, leaf_max=4
+- 7: LHS18: pi=0.439, w=0.448, a=3.15, p_depth=0.727, c=1.14, leaf_max=4
+- 7: LHS19: pi=0.31, w=0.423, a=3.83, p_depth=0.749, c=0.705, leaf_max=7
+- 7: LHS21: pi=0.509, w=0.864, a=3.73, p_depth=0.374, c=1.13, leaf_max=8
+- 7: LHS28: pi=0.322, w=0.622, a=3.04, p_depth=0.628, c=0.93, leaf_max=11
+
+=== credit (classification, X=(16714, 10)) ===
+  7: LHS13                                          8s  log_loss 0.48677  liscie 1952
+  7: LHS18                                          8s  log_loss 0.48579  liscie 2039
+  7: LHS19                                          8s  log_loss 0.48433  liscie 1959
+  7: LHS21                                          8s  log_loss 0.4834  liscie 1866
+  7: LHS28                                          8s  log_loss 0.48471  liscie 1877
+
+=== Ailerons (regression, X=(13750, 33)) ===
+  7: LHS13                                         15s  rmse 0.00016111  liscie 4148
+  7: LHS18                                         13s  rmse 0.00016157  liscie 4238
+  7: LHS19                                         14s  rmse 0.00016175  liscie 4157
+  7: LHS21                                         13s  rmse 0.00016168  liscie 3854
+  7: LHS28                                         14s  rmse 0.00016134  liscie 4124
+
+=== eye_movements (classification, X=(7608, 19)) ===
+  7: LHS13                                          9s  log_loss 0.62061  liscie 946
+  7: LHS18                                          8s  log_loss 0.62009  liscie 987
+  7: LHS19                                          9s  log_loss 0.6229  liscie 938
+  7: LHS21                                          8s  log_loss 0.62289  liscie 902
+  7: LHS28                                          9s  log_loss 0.62205  liscie 909
+
+=== heloc (classification, X=(10000, 22)) ===
+  7: LHS13                                          8s  log_loss 0.55641  liscie 1066
+  7: LHS18                                          7s  log_loss 0.55583  liscie 1106
+  7: LHS19                                          7s  log_loss 0.55513  liscie 1062
+  7: LHS21                                          7s  log_loss 0.55603  liscie 1034
+  7: LHS28                                          8s  log_loss 0.55593  liscie 1036
+
+=== default-of-credit-card-clients (classification, X=(13272, 20)) ===
+  7: LHS13                                         16s  log_loss 0.57367  liscie 1622
+  7: LHS18                                         14s  log_loss 0.57491  liscie 1668
+  7: LHS19                                         15s  log_loss 0.57221  liscie 1611
+  7: LHS21                                         14s  log_loss 0.57334  liscie 1551
+  7: LHS28                                         16s  log_loss 0.5722  liscie 1558
+
+=== MagicTelescope (classification, X=(13376, 10)) ===
+  7: LHS13                                         13s  log_loss 0.32765  liscie 939
+  7: LHS18                                         19s  log_loss 0.32667  liscie 998
+  7: LHS19                                         23s  log_loss 0.32733  liscie 931
+  7: LHS21                                         20s  log_loss 0.32913  liscie 924
+  7: LHS28                                         12s  log_loss 0.3278  liscie 908
+
+=== Bike_Sharing_Demand (regression, X=(17379, 6)) ===
+  7: LHS13                                          6s  rmse 101.29  liscie 9501
+  7: LHS18                                          5s  rmse 100.73  liscie 9538
+  7: LHS19                                          5s  rmse 100.44  liscie 9498
+  7: LHS21                                          5s  rmse 100.7  liscie 8612
+  7: LHS28                                          5s  rmse 100.3  liscie 9466
+
+=== sulfur (regression, X=(10081, 6)) ===
+  7: LHS13                                          7s  rmse 0.017632  liscie 5647
+  7: LHS18                                          6s  rmse 0.017513  liscie 5649
+  7: LHS19                                          7s  rmse 0.01773  liscie 5609
+  7: LHS21                                          6s  rmse 0.018482  liscie 4509
+  7: LHS28                                          7s  rmse 0.018245  liscie 5598
+
+=== Mercedes_Benz_Greener_Manufacturing (regression, X=(4209, 359)) ===
+  7: LHS13                                         11s  rmse 8.9039  liscie 1934
+  7: LHS18                                         10s  rmse 8.923  liscie 1937
+  7: LHS19                                         10s  rmse 8.8583  liscie 1926
+  7: LHS21                                         11s  rmse 8.7349  liscie 1385
+  7: LHS28                                         10s  rmse 8.8046  liscie 1887
+
+=== elevators (regression, X=(16599, 16)) ===
+  7: LHS13                                         12s  rmse 0.0026111  liscie 6079
+  7: LHS18                                         11s  rmse 0.0026298  liscie 6171
+  7: LHS19                                         11s  rmse 0.0026593  liscie 6091
+  7: LHS21                                         10s  rmse 0.0026365  liscie 5346
+  7: LHS28                                         12s  rmse 0.0026519  liscie 6045
+
+=== albert (classification, X=(50000, 31)) ===
+  7: LHS13                                         56s  log_loss 0.62139  liscie 5854
+  7: LHS18                                         49s  log_loss 0.6212  liscie 6051
+  7: LHS19                                         55s  log_loss 0.62069  liscie 5785
+  7: LHS21                                         79s  log_loss 0.62046  liscie 5746
+  7: LHS28                                         55s  log_loss 0.62105  liscie 5591
+
+=== yprop_4_1 (regression, X=(8885, 42)) ===
+  7: LHS13                                         15s  rmse 0.028057  liscie 4946
+  7: LHS18                                         13s  rmse 0.028004  liscie 4955
+  7: LHS19                                         14s  rmse 0.028058  liscie 4945
+  7: LHS21                                         13s  rmse 0.027999  liscie 4081
+  7: LHS28                                         14s  rmse 0.028053  liscie 4909
+
+=== house_16H (regression, X=(22784, 16)) ===
+  7: LHS13                                         36s  rmse 0.55817  liscie 11609
+  7: LHS18                                         32s  rmse 0.56031  liscie 11638
+  7: LHS19                                         33s  rmse 0.55909  liscie 11611
+  7: LHS21                                         31s  rmse 0.56265  liscie 9333
+  7: LHS28                                         35s  rmse 0.55908  liscie 11578
+
+=== MiniBooNE (classification, X=(50000, 50)) ===
+  7: LHS13                                        283s  log_loss 0.18601  liscie 1697
+  7: LHS18                                        236s  log_loss 0.18729  liscie 1770
+  7: LHS19                                        267s  log_loss 0.18668  liscie 1670
+  7: LHS21                                        241s  log_loss 0.18739  liscie 1698
+  7: LHS28                                        287s  log_loss 0.18683  liscie 1608
+
+=== jannis (classification, X=(50000, 54)) ===
+  7: LHS13                                        334s  log_loss 0.46085  liscie 3590
+  7: LHS18                                        283s  log_loss 0.46201  liscie 3741
+  7: LHS19                                        318s  log_loss 0.46127  liscie 3518
+  7: LHS21                                        286s  log_loss 0.46108  liscie 3590
+  7: LHS28                                        340s  log_loss 0.46083  liscie 3363
+
+=== Allstate_Claims_Severity (regression, X=(50000, 124)) ===
+  7: LHS13                                        147s  rmse 0.56419  liscie 28339
+  7: LHS18                                        132s  rmse 0.56315  liscie 28334
+  7: LHS19                                        134s  rmse 0.56335  liscie 28316
+  7: LHS21                                        136s  rmse 0.56312  liscie 23860
+  7: LHS28                                        141s  rmse 0.56341  liscie 28206
+
+Gotowe w 77.7 min. Analiza: python wyniki.py e0
+
+##### Kolejka gotowa w 77.7 min

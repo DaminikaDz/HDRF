@@ -1,0 +1,7 @@
+task_type,parameter,datasets,variants,friedman_chi2,friedman_p_asymptotic,friedman_p_permutation,n_permutations,comment
+classification,q,3,7,,,,0,za malo zbiorow lub wariantow dla testu Friedmana
+classification,a,3,7,,,,0,za malo zbiorow lub wariantow dla testu Friedmana
+classification,b,3,7,,,,0,za malo zbiorow lub wariantow dla testu Friedmana
+regression,q,3,7,,,,0,za malo zbiorow lub wariantow dla testu Friedmana
+regression,a,3,7,,,,0,za malo zbiorow lub wariantow dla testu Friedmana
+regression,b,3,7,,,,0,za malo zbiorow lub wariantow dla testu Friedmana

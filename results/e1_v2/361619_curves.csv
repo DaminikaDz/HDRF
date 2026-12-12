@@ -1,0 +1,601 @@
+task_id,dataset,task_type,fold,model,k,rmse,r2
+361619,student_performance_por,regression,0,RF domyslny,1,3.3535285664735057,-0.4631705364291432
+361619,student_performance_por,regression,0,RF domyslny,2,2.8889710704944496,-0.0858686949559648
+361619,student_performance_por,regression,0,RF domyslny,5,2.43815819515785,0.2265812650120097
+361619,student_performance_por,regression,0,RF domyslny,10,2.2074349890244176,0.3660328262610087
+361619,student_performance_por,regression,0,RF domyslny,20,2.269361143582043,0.3299639711769416
+361619,student_performance_por,regression,0,RF domyslny,50,2.2693719903905643,0.3299575660528422
+361619,student_performance_por,regression,0,RF domyslny,100,2.193038636581321,0.3742750200160127
+361619,student_performance_por,regression,0,RF domyslny,200,2.186479520212273,0.3780123598879104
+361619,student_performance_por,regression,0,RF domyslny,300,2.184831312309457,0.378949737567832
+361619,student_performance_por,regression,0,RF domyslny,400,2.164770129029515,0.3903023794035227
+361619,student_performance_por,regression,0,RF domyslny,500,2.171440202687182,0.3865393995196157
+361619,student_performance_por,regression,0,RF domyslny,700,2.169337346102052,0.3877269938399698
+361619,student_performance_por,regression,1,RF domyslny,1,4.415009364917326,-0.4869817997977754
+361619,student_performance_por,regression,1,RF domyslny,2,3.779499356345412,-0.0897100245558284
+361619,student_performance_por,regression,1,RF domyslny,5,3.582607559177662,0.0208688429871443
+361619,student_performance_por,regression,1,RF domyslny,10,3.5687748382538578,0.0284152462805141
+361619,student_performance_por,regression,1,RF domyslny,20,3.5217510941619325,0.0538506157012855
+361619,student_performance_por,regression,1,RF domyslny,50,3.283096099720506,0.1777392026578073
+361619,student_performance_por,regression,1,RF domyslny,100,3.3298389889464164,0.1541587462082911
+361619,student_performance_por,regression,1,RF domyslny,200,3.3292520527543767,0.1544569054239492
+361619,student_performance_por,regression,1,RF domyslny,300,3.345944604912834,0.1459567043028873
+361619,student_performance_por,regression,1,RF domyslny,400,3.34038288051857,0.1487935747463167
+361619,student_performance_por,regression,1,RF domyslny,500,3.328394512489352,0.1548924349992777
+361619,student_performance_por,regression,1,RF domyslny,700,3.327406252696935,0.1553942155621456
+361619,student_performance_por,regression,2,RF domyslny,1,3.898717737923585,-0.2287616715138529
+361619,student_performance_por,regression,2,RF domyslny,2,3.133565185093613,0.2062174728302463
+361619,student_performance_por,regression,2,RF domyslny,5,2.9850911595409,0.2796571253635388
+361619,student_performance_por,regression,2,RF domyslny,10,2.734199362490993,0.3956557094749731
+361619,student_performance_por,regression,2,RF domyslny,20,2.7651818691056778,0.381881888106536
+361619,student_performance_por,regression,2,RF domyslny,50,2.714044384875996,0.404532641971529
+361619,student_performance_por,regression,2,RF domyslny,100,2.755120268211116,0.3863719673197611
+361619,student_performance_por,regression,2,RF domyslny,200,2.7368718106064645,0.3944737414855349
+361619,student_performance_por,regression,2,RF domyslny,300,2.726085449934004,0.3992372484990729
+361619,student_performance_por,regression,2,RF domyslny,400,2.7085316594051467,0.4069491936371116
+361619,student_performance_por,regression,2,RF domyslny,500,2.7201372929151377,0.4018560458441756
+361619,student_performance_por,regression,2,RF domyslny,700,2.717470410457333,0.4030283378811496
+361619,student_performance_por,regression,3,RF domyslny,1,4.285934060298964,-0.0292557424009336
+361619,student_performance_por,regression,3,RF domyslny,2,4.068169121361598,0.0726785051190918
+361619,student_performance_por,regression,3,RF domyslny,5,3.6882349332813553,0.2377990557530104
+361619,student_performance_por,regression,3,RF domyslny,10,3.5441609617901,0.2961838894488356
+361619,student_performance_por,regression,3,RF domyslny,20,3.3252125438140734,0.3804574359450428
+361619,student_performance_por,regression,3,RF domyslny,50,3.1948660739957835,0.4280768924725479
+361619,student_performance_por,regression,3,RF domyslny,100,3.150830415571791,0.4437341652962707
+361619,student_performance_por,regression,3,RF domyslny,200,3.1289976891109297,0.4514164086122753
+361619,student_performance_por,regression,3,RF domyslny,300,3.1383426678510906,0.4481347460199576
+361619,student_performance_por,regression,3,RF domyslny,400,3.143311748777076,0.4463857757048697
+361619,student_performance_por,regression,3,RF domyslny,500,3.13607554854054,0.4489317861121426
+361619,student_performance_por,regression,3,RF domyslny,700,3.162343833983397,0.4396614468024757
+361619,student_performance_por,regression,4,RF domyslny,1,3.996151995261288,-1.5910138248847925
+361619,student_performance_por,regression,4,RF domyslny,2,3.3581130232502714,-0.82968509984639
+361619,student_performance_por,regression,4,RF domyslny,5,2.598342667044633,-0.0954147465437786
+361619,student_performance_por,regression,4,RF domyslny,10,2.509949432527706,-0.0221524577572962
+361619,student_performance_por,regression,4,RF domyslny,20,2.459213445236255,0.0187533602150535
+361619,student_performance_por,regression,4,RF domyslny,50,2.306731287074685,0.1366642089093703
+361619,student_performance_por,regression,4,RF domyslny,100,2.315740120931601,0.1299076036866361
+361619,student_performance_por,regression,4,RF domyslny,200,2.342186601644514,0.1099206653225807
+361619,student_performance_por,regression,4,RF domyslny,300,2.3669422013677024,0.0910059523809524
+361619,student_performance_por,regression,4,RF domyslny,400,2.374648395026093,0.0850773857526883
+361619,student_performance_por,regression,4,RF domyslny,500,2.371422072545047,0.0875618210445469
+361619,student_performance_por,regression,4,RF domyslny,700,2.382535382919511,0.078989775541553
+361619,student_performance_por,regression,5,RF domyslny,1,4.0,-0.500421716162827
+361619,student_performance_por,regression,5,RF domyslny,2,2.712506646571084,0.3100224175433923
+361619,student_performance_por,regression,5,RF domyslny,5,2.855494029733936,0.2353620100324054
+361619,student_performance_por,regression,5,RF domyslny,10,2.9270883406289863,0.1965385981266925
+361619,student_performance_por,regression,5,RF domyslny,20,2.8046115869842216,0.2623696009233363
+361619,student_performance_por,regression,5,RF domyslny,50,2.770057483435761,0.2804335242153858
+361619,student_performance_por,regression,5,RF domyslny,100,2.657235405454323,0.3378545190216184
+361619,student_performance_por,regression,5,RF domyslny,200,2.6150030151475483,0.3587346905935099
+361619,student_performance_por,regression,5,RF domyslny,300,2.631962350028171,0.3503899974351765
+361619,student_performance_por,regression,5,RF domyslny,400,2.639621294224434,0.3466037990522482
+361619,student_performance_por,regression,5,RF domyslny,500,2.658061514597549,0.3374427455941757
+361619,student_performance_por,regression,5,RF domyslny,700,2.64708805384996,0.3429020159935061
+361619,student_performance_por,regression,6,RF domyslny,1,3.007682470965618,-0.6519709543568464
+361619,student_performance_por,regression,6,RF domyslny,2,2.679695734737291,-0.311322181881051
+361619,student_performance_por,regression,6,RF domyslny,5,2.405122737952345,-0.0563623789764868
+361619,student_performance_por,regression,6,RF domyslny,10,2.108590488016544,0.1880618948824344
+361619,student_performance_por,regression,6,RF domyslny,20,1.945537299723494,0.3087779866874136
+361619,student_performance_por,regression,6,RF domyslny,50,1.89328367576628,0.3454093188105118
+361619,student_performance_por,regression,6,RF domyslny,100,1.850630246076268,0.3745713822614109
+361619,student_performance_por,regression,6,RF domyslny,200,1.8715854036289448,0.3603274172285616
+361619,student_performance_por,regression,6,RF domyslny,300,1.8960808883174616,0.3434736533732905
+361619,student_performance_por,regression,6,RF domyslny,400,1.8867370592558013,0.34992839352092
+361619,student_performance_por,regression,6,RF domyslny,500,1.883504638453785,0.3521539341286307
+361619,student_performance_por,regression,6,RF domyslny,700,1.8752634142545,0.3578107975555368
+361619,student_performance_por,regression,7,RF domyslny,1,4.2444533941821785,-0.6502254791431792
+361619,student_performance_por,regression,7,RF domyslny,2,3.523001342823823,-0.1369081172491544
+361619,student_performance_por,regression,7,RF domyslny,5,3.4916163327869536,-0.1167418263810597
+361619,student_performance_por,regression,7,RF domyslny,10,3.4801856714394286,-0.1094419391206313
+361619,student_performance_por,regression,7,RF domyslny,20,3.471094928117063,-0.1036534667418263
+361619,student_performance_por,regression,7,RF domyslny,50,3.545009059335283,-0.1511567080045095
+361619,student_performance_por,regression,7,RF domyslny,100,3.5072369137585744,-0.1267562006764375
+361619,student_performance_por,regression,7,RF domyslny,200,3.5112206402639217,-0.1293173266629088
+361619,student_performance_por,regression,7,RF domyslny,300,3.516088298532465,-0.1324506764374295
+361619,student_performance_por,regression,7,RF domyslny,400,3.512831930661773,-0.1303540462936863
+361619,student_performance_por,regression,7,RF domyslny,500,3.5081908377176623,-0.1273692108229986
+361619,student_performance_por,regression,7,RF domyslny,700,3.506716426258548,-0.126421795550238
+361619,student_performance_por,regression,8,RF domyslny,1,4.068641807021866,-1.1267408623730462
+361619,student_performance_por,regression,8,RF domyslny,2,3.305007855221667,-0.4033327251718057
+361619,student_performance_por,regression,8,RF domyslny,5,2.616280389584243,0.1206045125585354
+361619,student_performance_por,regression,8,RF domyslny,10,2.492295821434217,0.2019780453688499
+361619,student_performance_por,regression,8,RF domyslny,20,2.269250977745741,0.3384225050173326
+361619,student_performance_por,regression,8,RF domyslny,50,2.303879003233126,0.3180775405947819
+361619,student_performance_por,regression,8,RF domyslny,100,2.275295754233012,0.3348932220397737
+361619,student_performance_por,regression,8,RF domyslny,200,2.2839570924165806,0.3298198777595328
+361619,student_performance_por,regression,8,RF domyslny,300,2.2770529386621834,0.3338655169035118
+361619,student_performance_por,regression,8,RF domyslny,400,2.2803742523474586,0.3319208496776743
+361619,student_performance_por,regression,8,RF domyslny,500,2.2793278766405614,0.332533820470717
+361619,student_performance_por,regression,8,RF domyslny,700,2.2564016518436385,0.3458934789569905
+361619,student_performance_por,regression,9,RF domyslny,1,4.1022097703554845,-0.595001735508504
+361619,student_performance_por,regression,9,RF domyslny,2,3.475921640371083,-0.1451579312738633
+361619,student_performance_por,regression,9,RF domyslny,5,3.07001628660175,0.1066805507346985
+361619,student_performance_por,regression,9,RF domyslny,10,3.113880216064838,0.0809709591576998
+361619,student_performance_por,regression,9,RF domyslny,20,2.972510775842537,0.1625241235682053
+361619,student_performance_por,regression,9,RF domyslny,50,2.932821806724712,0.1847387805160244
+361619,student_performance_por,regression,9,RF domyslny,100,2.903373576548496,0.2010285317598055
+361619,student_performance_por,regression,9,RF domyslny,200,2.8654686434988257,0.2217542612518801
+361619,student_performance_por,regression,9,RF domyslny,300,2.8439892451253908,0.2333779083908621
+361619,student_performance_por,regression,9,RF domyslny,400,2.843331631312992,0.2337323984727524
+361619,student_performance_por,regression,9,RF domyslny,500,2.836799528077372,0.2372491107254427
+361619,student_performance_por,regression,9,RF domyslny,700,2.821664891775704,0.2453661193793725
+361619,student_performance_por,regression,0,HDRF A_p,1,3.9845856844749967,-1.065652522017614
+361619,student_performance_por,regression,0,HDRF A_p,2,3.2628444409983515,-0.3851080864691754
+361619,student_performance_por,regression,0,HDRF A_p,5,2.4847885122905518,0.19671475820111872
+361619,student_performance_por,regression,0,HDRF A_p,10,2.3306062364356515,0.2933103424633131
+361619,student_performance_por,regression,0,HDRF A_p,20,2.3312792931746475,0.2929021131284677
+361619,student_performance_por,regression,0,HDRF A_p,50,2.2014753119124326,0.3694513997550116
+361619,student_performance_por,regression,0,HDRF A_p,100,2.1729936862856642,0.3856613261780857
+361619,student_performance_por,regression,0,HDRF A_p,200,2.1952030285198685,0.3730393077112045
+361619,student_performance_por,regression,0,HDRF A_p,300,2.2024180744661157,0.3689112302686607
+361619,student_performance_por,regression,0,HDRF A_p,400,2.196638195711598,0.3722192582349043
+361619,student_performance_por,regression,0,HDRF A_p,500,2.1937416826678158,0.37387376487625246
+361619,student_performance_por,regression,0,HDRF A_p,700,2.2168951597362954,0.36058733046028035
+361619,student_performance_por,regression,0,HDRF A_p asymetryczny,1,3.9845856844749967,-1.065652522017614
+361619,student_performance_por,regression,0,HDRF A_p asymetryczny,2,3.2628444409983515,-0.3851080864691754
+361619,student_performance_por,regression,0,HDRF A_p asymetryczny,5,2.445466763689029,0.22193755004003202
+361619,student_performance_por,regression,0,HDRF A_p asymetryczny,10,2.2898451673549345,0.31781343498835346
+361619,student_performance_por,regression,0,HDRF A_p asymetryczny,20,2.3061923761800944,0.3080384048502255
+361619,student_performance_por,regression,0,HDRF A_p asymetryczny,50,2.2035364016364563,0.3682701686010784
+361619,student_performance_por,regression,0,HDRF A_p asymetryczny,100,2.1564151746443043,0.39499956694684824
+361619,student_performance_por,regression,0,HDRF A_p asymetryczny,200,2.169694226601233,0.38752552561742004
+361619,student_performance_por,regression,0,HDRF A_p asymetryczny,300,2.1927451438267256,0.37444248944071323
+361619,student_performance_por,regression,0,HDRF A_p asymetryczny,400,2.1889234361733316,0.3766211416875975
+361619,student_performance_por,regression,0,HDRF A_p asymetryczny,500,2.1886807038892195,0.3767593884457454
+361619,student_performance_por,regression,0,HDRF A_p asymetryczny,700,2.2129372474994464,0.3628684307664577
+361619,student_performance_por,regression,0,RF ze srodka,1,2.790092361305515,-0.012810248198558805
+361619,student_performance_por,regression,0,RF ze srodka,2,3.0533714027410626,-0.21297037630104088
+361619,student_performance_por,regression,0,RF ze srodka,5,2.569735095596132,0.14085268214571667
+361619,student_performance_por,regression,0,RF ze srodka,10,2.3510595688507485,0.2808521391943487
+361619,student_performance_por,regression,0,RF ze srodka,20,2.330042817923866,0.29365198224918265
+361619,student_performance_por,regression,0,RF ze srodka,50,2.177150852127354,0.3833084885113567
+361619,student_performance_por,regression,0,RF ze srodka,100,2.148490684887039,0.3994379613730694
+361619,student_performance_por,regression,0,RF ze srodka,200,2.145818037711047,0.4009311883250686
+361619,student_performance_por,regression,0,RF ze srodka,300,2.153451372795869,0.39666146322104323
+361619,student_performance_por,regression,0,RF ze srodka,400,2.153461073274061,0.3966560275882033
+361619,student_performance_por,regression,0,RF ze srodka,500,2.154988638702048,0.3957997555228806
+361619,student_performance_por,regression,0,RF ze srodka,700,2.1627788128337286,0.39142355372145565
+361619,student_performance_por,regression,0,ET ze srodka,1,2.899529139493037,-0.09382005604483568
+361619,student_performance_por,regression,0,ET ze srodka,2,3.063402143419583,-0.22095301240992815
+361619,student_performance_por,regression,0,ET ze srodka,5,2.4465061227783615,0.22127603368398574
+361619,student_performance_por,regression,0,ET ze srodka,10,2.253105307333867,0.3395287646400269
+361619,student_performance_por,regression,0,ET ze srodka,20,2.3603117627374175,0.2751808344163733
+361619,student_performance_por,regression,0,ET ze srodka,50,2.2339719678372183,0.3506985609480343
+361619,student_performance_por,regression,0,ET ze srodka,100,2.228075162030053,0.3541218368743173
+361619,student_performance_por,regression,0,ET ze srodka,200,2.217557996051028,0.36020491337021543
+361619,student_performance_por,regression,0,ET ze srodka,300,2.2382621161606577,0.3482023127670154
+361619,student_performance_por,regression,0,ET ze srodka,400,2.2347777809048894,0.3502300591439115
+361619,student_performance_por,regression,0,ET ze srodka,500,2.2368441623019844,0.3490278874747993
+361619,student_performance_por,regression,0,ET ze srodka,700,2.2320530109423204,0.35181356717837453
+361619,student_performance_por,regression,1,HDRF A_p,1,4.675632413004519,-0.6677199191102123
+361619,student_performance_por,regression,1,HDRF A_p,2,4.106131355888863,-0.28619871546679443
+361619,student_performance_por,regression,1,HDRF A_p,5,3.680859640631316,-0.03357241274141276
+361619,student_performance_por,regression,1,HDRF A_p,10,3.547110717052425,0.04017538449924141
+361619,student_performance_por,regression,1,HDRF A_p,20,3.4139218294223688,0.1109021912909367
+361619,student_performance_por,regression,1,HDRF A_p,50,3.2935689522331124,0.17248492394633252
+361619,student_performance_por,regression,1,HDRF A_p,100,3.269322639481269,0.18462393558916546
+361619,student_performance_por,regression,1,HDRF A_p,200,3.2567228051062833,0.19089667613769856
+361619,student_performance_por,regression,1,HDRF A_p,300,3.298788347421487,0.16986008105989092
+361619,student_performance_por,regression,1,HDRF A_p,400,3.304073774572534,0.16719779502146803
+361619,student_performance_por,regression,1,HDRF A_p,500,3.3038053669141334,0.1673330955175878
+361619,student_performance_por,regression,1,HDRF A_p,700,3.3002773115093755,0.16911051646055697
+361619,student_performance_por,regression,1,HDRF A_p asymetryczny,1,4.675632413004519,-0.6677199191102123
+361619,student_performance_por,regression,1,HDRF A_p asymetryczny,2,4.335750424738756,-0.43407196347779564
+361619,student_performance_por,regression,1,HDRF A_p asymetryczny,5,3.773373419358513,-0.08618041156503198
+361619,student_performance_por,regression,1,HDRF A_p asymetryczny,10,3.5999467394646807,0.011368268335609999
+361619,student_performance_por,regression,1,HDRF A_p asymetryczny,20,3.4376351651616197,0.09850782520234957
+361619,student_performance_por,regression,1,HDRF A_p asymetryczny,50,3.3499818981740335,0.14389444453369404
+361619,student_performance_por,regression,1,HDRF A_p asymetryczny,100,3.2977977100888634,0.17035859386430086
+361619,student_performance_por,regression,1,HDRF A_p asymetryczny,200,3.2716407561916547,0.18346723911686724
+361619,student_performance_por,regression,1,HDRF A_p asymetryczny,300,3.310917609159178,0.16374420181179794
+361619,student_performance_por,regression,1,HDRF A_p asymetryczny,400,3.3110364231400453,0.1636841817962571
+361619,student_performance_por,regression,1,HDRF A_p asymetryczny,500,3.306879938718718,0.16578258927761047
+361619,student_performance_por,regression,1,HDRF A_p asymetryczny,700,3.3014383447224143,0.16852580197503475
+361619,student_performance_por,regression,1,RF ze srodka,1,4.165333119931706,-0.32355463671818563
+361619,student_performance_por,regression,1,RF ze srodka,2,4.205335438921152,-0.34909856637295955
+361619,student_performance_por,regression,1,RF ze srodka,5,3.7838196005135827,-0.09220268489094319
+361619,student_performance_por,regression,1,RF ze srodka,10,3.5673754381364438,0.02917705911967272
+361619,student_performance_por,regression,1,RF ze srodka,20,3.443185016564332,0.09559466775082293
+361619,student_performance_por,regression,1,RF ze srodka,50,3.354046020017914,0.14181596894262638
+361619,student_performance_por,regression,1,RF ze srodka,100,3.2838421339334167,0.17736546739997672
+361619,student_performance_por,regression,1,RF ze srodka,200,3.286309041585542,0.17612903422452197
+361619,student_performance_por,regression,1,RF ze srodka,300,3.334019329661187,0.15203364396590235
+361619,student_performance_por,regression,1,RF ze srodka,400,3.3433085457433767,0.14730186813209722
+361619,student_performance_por,regression,1,RF ze srodka,500,3.341395912666118,0.14827720865424532
+361619,student_performance_por,regression,1,RF ze srodka,700,3.343508851710915,0.14719969052059179
+361619,student_performance_por,regression,1,ET ze srodka,1,4.2923117716877135,-0.4054807879384603
+361619,student_performance_por,regression,1,ET ze srodka,2,3.984067859987727,-0.21086534219938735
+361619,student_performance_por,regression,1,ET ze srodka,5,3.7163172562192535,-0.053581069153336935
+361619,student_performance_por,regression,1,ET ze srodka,10,3.596636092079321,0.013185798594699927
+361619,student_performance_por,regression,1,ET ze srodka,20,3.4073817603859937,0.1143054276005323
+361619,student_performance_por,regression,1,ET ze srodka,50,3.358763674697914,0.13940010273839476
+361619,student_performance_por,regression,1,ET ze srodka,100,3.309253570457352,0.1645845805125037
+361619,student_performance_por,regression,1,ET ze srodka,200,3.3117675195842775,0.16331481405383141
+361619,student_performance_por,regression,1,ET ze srodka,300,3.3047545871519675,0.16685455775132108
+361619,student_performance_por,regression,1,ET ze srodka,400,3.3014612797668375,0.16851424945645577
+361619,student_performance_por,regression,1,ET ze srodka,500,3.297279185901653,0.170619468152867
+361619,student_performance_por,regression,1,ET ze srodka,700,3.294713485988039,0.1719096917191808
+361619,student_performance_por,regression,2,HDRF A_p,1,3.751922584079138,-0.13797260064289008
+361619,student_performance_por,regression,2,HDRF A_p,2,2.9713883846144347,0.28625527631570147
+361619,student_performance_por,regression,2,HDRF A_p,5,2.6491330827355326,0.4326753935704244
+361619,student_performance_por,regression,2,HDRF A_p,10,2.7557368116338483,0.3860973000660267
+361619,student_performance_por,regression,2,HDRF A_p,20,2.64968724152649,0.4324380171980253
+361619,student_performance_por,regression,2,HDRF A_p,50,2.715913399989366,0.40371222745825797
+361619,student_performance_por,regression,2,HDRF A_p,100,2.7310427362823972,0.39705033185809413
+361619,student_performance_por,regression,2,HDRF A_p,200,2.708120966307096,0.4071290279074977
+361619,student_performance_por,regression,2,HDRF A_p,300,2.697535052042805,0.41175497697605956
+361619,student_performance_por,regression,2,HDRF A_p,400,2.6992638791015766,0.41100073298790707
+361619,student_performance_por,regression,2,HDRF A_p,500,2.696626171539273,0.41215130499666863
+361619,student_performance_por,regression,2,HDRF A_p,700,2.6949381724817743,0.4128870224526444
+361619,student_performance_por,regression,2,HDRF A_p asymetryczny,1,3.751922584079138,-0.13797260064289008
+361619,student_performance_por,regression,2,HDRF A_p asymetryczny,2,3.3928677848300426,0.06941094486547095
+361619,student_performance_por,regression,2,HDRF A_p asymetryczny,5,2.9318888295505916,0.30510519363493127
+361619,student_performance_por,regression,2,HDRF A_p asymetryczny,10,2.8443746938525254,0.34596998391060696
+361619,student_performance_por,regression,2,HDRF A_p asymetryczny,20,2.7245934313867983,0.3998946775437304
+361619,student_performance_por,regression,2,HDRF A_p asymetryczny,50,2.7274259009147372,0.39864629783325245
+361619,student_performance_por,regression,2,HDRF A_p asymetryczny,100,2.72143967816175,0.4012831333247747
+361619,student_performance_por,regression,2,HDRF A_p asymetryczny,200,2.714834588997545,0.404185846419451
+361619,student_performance_por,regression,2,HDRF A_p asymetryczny,300,2.710233943527656,0.4062035067915962
+361619,student_performance_por,regression,2,HDRF A_p asymetryczny,400,2.7147476705280953,0.40422399712336665
+361619,student_performance_por,regression,2,HDRF A_p asymetryczny,500,2.7120214118263126,0.405420000690465
+361619,student_performance_por,regression,2,HDRF A_p asymetryczny,700,2.7079529045704844,0.40720261090816745
+361619,student_performance_por,regression,2,RF ze srodka,1,3.5647850296605976,-0.027284555334456062
+361619,student_performance_por,regression,2,RF ze srodka,2,3.2549298573192598,0.14353950350358002
+361619,student_performance_por,regression,2,RF ze srodka,5,2.7758419374197913,0.3771068804530844
+361619,student_performance_por,regression,2,RF ze srodka,10,2.750399162949908,0.3884731608330356
+361619,student_performance_por,regression,2,RF ze srodka,20,2.6949622976559366,0.41287651069665676
+361619,student_performance_por,regression,2,RF ze srodka,50,2.7246510213797586,0.39986930830797784
+361619,student_performance_por,regression,2,RF ze srodka,100,2.7115705407152646,0.4056176810330947
+361619,student_performance_por,regression,2,RF ze srodka,200,2.734512411028786,0.39551731435313564
+361619,student_performance_por,regression,2,RF ze srodka,300,2.7378794291768993,0.394027793073629
+361619,student_performance_por,regression,2,RF ze srodka,400,2.7409486011391566,0.39266843785366
+361619,student_performance_por,regression,2,RF ze srodka,500,2.7435434001913377,0.39151799723712666
+361619,student_performance_por,regression,2,RF ze srodka,700,2.7430654649634634,0.3917299783226922
+361619,student_performance_por,regression,2,ET ze srodka,1,3.8346708926191897,-0.18872189482456592
+361619,student_performance_por,regression,2,ET ze srodka,2,3.392323437308543,0.06970952603136404
+361619,student_performance_por,regression,2,ET ze srodka,5,3.0220854816387255,0.2616920292849595
+361619,student_performance_por,regression,2,ET ze srodka,10,2.974406015924551,0.28480483509728527
+361619,student_performance_por,regression,2,ET ze srodka,20,2.7951851806715577,0.36839546684737323
+361619,student_performance_por,regression,2,ET ze srodka,50,2.7138951965015505,0.4045981046928009
+361619,student_performance_por,regression,2,ET ze srodka,100,2.7097897745960027,0.40639812050199253
+361619,student_performance_por,regression,2,ET ze srodka,200,2.7172002282903276,0.4031470387719317
+361619,student_performance_por,regression,2,ET ze srodka,300,2.7131906435671165,0.40490720852332174
+361619,student_performance_por,regression,2,ET ze srodka,400,2.70874295830085,0.4068566594642533
+361619,student_performance_por,regression,2,ET ze srodka,500,2.6936708313008046,0.4134390926303336
+361619,student_performance_por,regression,2,ET ze srodka,700,2.689538557048981,0.41523736088647245
+361619,student_performance_por,regression,3,HDRF A_p,1,4.264926294129618,-0.0191905514782158
+361619,student_performance_por,regression,3,HDRF A_p,2,3.88382200081543,0.1548165901513725
+361619,student_performance_por,regression,3,HDRF A_p,5,3.2006101921803434,0.42601849809466696
+361619,student_performance_por,regression,3,HDRF A_p,10,3.1105673187716634,0.45785989186941456
+361619,student_performance_por,regression,3,HDRF A_p,20,3.092196774491257,0.4642445789422881
+361619,student_performance_por,regression,3,HDRF A_p,50,3.1393694846808193,0.4477735635154221
+361619,student_performance_por,regression,3,HDRF A_p,100,3.1543895887007367,0.4424767414645414
+361619,student_performance_por,regression,3,HDRF A_p,200,3.181930562499723,0.43269877073089724
+361619,student_performance_por,regression,3,HDRF A_p,300,3.1631431110872907,0.4393781617467215
+361619,student_performance_por,regression,3,HDRF A_p,400,3.156389670751896,0.4417695074653383
+361619,student_performance_por,regression,3,HDRF A_p,500,3.1645579182601646,0.4388765409507768
+361619,student_performance_por,regression,3,HDRF A_p,700,3.176975195570774,0.43446436347443085
+361619,student_performance_por,regression,3,HDRF A_p asymetryczny,1,4.264926294129618,-0.0191905514782158
+361619,student_performance_por,regression,3,HDRF A_p asymetryczny,2,3.88382200081543,0.1548165901513725
+361619,student_performance_por,regression,3,HDRF A_p asymetryczny,5,3.2615231972747285,0.4039629287852643
+361619,student_performance_por,regression,3,HDRF A_p asymetryczny,10,3.0544483382749874,0.4772453596456253
+361619,student_performance_por,regression,3,HDRF A_p asymetryczny,20,3.100824708116685,0.4612506484706017
+361619,student_performance_por,regression,3,HDRF A_p asymetryczny,50,3.163130004784648,0.43938280754616843
+361619,student_performance_por,regression,3,HDRF A_p asymetryczny,100,3.175918400958449,0.43484054243363957
+361619,student_performance_por,regression,3,HDRF A_p asymetryczny,200,3.2090033826558626,0.4230041649075136
+361619,student_performance_por,regression,3,HDRF A_p asymetryczny,300,3.1986726106605885,0.42671324019211576
+361619,student_performance_por,regression,3,HDRF A_p asymetryczny,400,3.1953022445995254,0.4279207212469075
+361619,student_performance_por,regression,3,HDRF A_p asymetryczny,500,3.2025294111173817,0.4253299253643237
+361619,student_performance_por,regression,3,HDRF A_p asymetryczny,700,3.201086561940612,0.4258476258158673
+361619,student_performance_por,regression,3,RF ze srodka,1,4.733405561023502,-0.2553931710077273
+361619,student_performance_por,regression,3,RF ze srodka,2,3.8457068971076747,0.17132413399819635
+361619,student_performance_por,regression,3,RF ze srodka,5,3.495398000154944,0.3154178116103479
+361619,student_performance_por,regression,3,RF ze srodka,10,3.2371346958376206,0.41284350445922047
+361619,student_performance_por,regression,3,RF ze srodka,20,3.318183962807213,0.38307375170274927
+361619,student_performance_por,regression,3,RF ze srodka,50,3.278722177989839,0.39766019330712843
+361619,student_performance_por,regression,3,RF ze srodka,100,3.215819588718445,0.42055038161294156
+361619,student_performance_por,regression,3,RF ze srodka,200,3.1924266191835153,0.42894994811638587
+361619,student_performance_por,regression,3,RF ze srodka,300,3.162511657974342,0.4396019714560263
+361619,student_performance_por,regression,3,RF ze srodka,400,3.139254183627984,0.44781412651419017
+361619,student_performance_por,regression,3,RF ze srodka,500,3.1398175288768386,0.44761592708127496
+361619,student_performance_por,regression,3,RF ze srodka,700,3.1378936364661802,0.44829265553950515
+361619,student_performance_por,regression,3,ET ze srodka,1,4.252179210101088,-0.013107307929250744
+361619,student_performance_por,regression,3,ET ze srodka,2,3.871637275174698,0.1601114638486536
+361619,student_performance_por,regression,3,ET ze srodka,5,3.5140713921616995,0.3080838153094114
+361619,student_performance_por,regression,3,ET ze srodka,10,3.6037996860782786,0.2722979225316745
+361619,student_performance_por,regression,3,ET ze srodka,20,3.3886718001827223,0.3565847567036363
+361619,student_performance_por,regression,3,ET ze srodka,50,3.324411523874682,0.38075588674607364
+361619,student_performance_por,regression,3,ET ze srodka,100,3.2747624243930358,0.3991142213209521
+361619,student_performance_por,regression,3,ET ze srodka,200,3.227365494560082,0.4163820626241246
+361619,student_performance_por,regression,3,ET ze srodka,300,3.263796653726883,0.4031316996205384
+361619,student_performance_por,regression,3,ET ze srodka,400,3.272458462475381,0.3999594313040693
+361619,student_performance_por,regression,3,ET ze srodka,500,3.26184174085237,0.40384649665137373
+361619,student_performance_por,regression,3,ET ze srodka,700,3.2316675642355945,0.4148251032674728
+361619,student_performance_por,regression,4,HDRF A_p,1,3.268765678330134,-0.7336176181942311
+361619,student_performance_por,regression,4,HDRF A_p,2,2.657490280842497,-0.14585351975664773
+361619,student_performance_por,regression,4,HDRF A_p,5,2.544142548390439,-0.050191782645613525
+361619,student_performance_por,regression,4,HDRF A_p,10,2.429790474730609,0.04209291864969278
+361619,student_performance_por,regression,4,HDRF A_p,20,2.3887004656353414,0.07421717016611196
+361619,student_performance_por,regression,4,HDRF A_p,50,2.3630573782098327,0.09398733756882127
+361619,student_performance_por,regression,4,HDRF A_p,100,2.3059720916726087,0.13723240053779961
+361619,student_performance_por,regression,4,HDRF A_p,200,2.2922418206563284,0.1474760336234383
+361619,student_performance_por,regression,4,HDRF A_p,300,2.3131591735527026,0.1318460001821402
+361619,student_performance_por,regression,4,HDRF A_p,400,2.3045368353920663,0.13830605382130312
+361619,student_performance_por,regression,4,HDRF A_p,500,2.3084218047456107,0.1353983317611155
+361619,student_performance_por,regression,4,HDRF A_p,700,2.3075521723324552,0.13604963734819175
+361619,student_performance_por,regression,4,HDRF A_p asymetryczny,1,3.268765678330134,-0.7336176181942311
+361619,student_performance_por,regression,4,HDRF A_p asymetryczny,2,2.657490280842497,-0.14585351975664773
+361619,student_performance_por,regression,4,HDRF A_p asymetryczny,5,2.544142548390439,-0.050191782645613525
+361619,student_performance_por,regression,4,HDRF A_p asymetryczny,10,2.461734455266075,0.01674052105101509
+361619,student_performance_por,regression,4,HDRF A_p asymetryczny,20,2.3929503441604494,0.07092000951864752
+361619,student_performance_por,regression,4,HDRF A_p asymetryczny,50,2.3565037787004446,0.09900576039172337
+361619,student_performance_por,regression,4,HDRF A_p asymetryczny,100,2.3329023987766435,0.116963058011894
+361619,student_performance_por,regression,4,HDRF A_p asymetryczny,200,2.306111575756109,0.13712802287601877
+361619,student_performance_por,regression,4,HDRF A_p asymetryczny,300,2.320852596680146,0.12606154467898534
+361619,student_performance_por,regression,4,HDRF A_p asymetryczny,400,2.3108875517106795,0.13355029209477443
+361619,student_performance_por,regression,4,HDRF A_p asymetryczny,500,2.313752552322666,0.1314005399374415
+361619,student_performance_por,regression,4,HDRF A_p asymetryczny,700,2.315523702287415,0.13007022592217343
+361619,student_performance_por,regression,4,RF ze srodka,1,3.6091123988720977,-1.113423579109063
+361619,student_performance_por,regression,4,RF ze srodka,2,2.7745577918239404,-0.2490311913295784
+361619,student_performance_por,regression,4,RF ze srodka,5,2.518647542620839,-0.0292491743736063
+361619,student_performance_por,regression,4,RF ze srodka,10,2.526682857792485,-0.03582693797306602
+361619,student_performance_por,regression,4,RF ze srodka,20,2.542298834418618,-0.048670207785309394
+361619,student_performance_por,regression,4,RF ze srodka,50,2.4623561966391794,0.016243789734519343
+361619,student_performance_por,regression,4,RF ze srodka,100,2.4107279058159765,0.05706420212778385
+361619,student_performance_por,regression,4,RF ze srodka,200,2.380575089138022,0.08050472292709221
+361619,student_performance_por,regression,4,RF ze srodka,300,2.3728372241298077,0.08647249694267223
+361619,student_performance_por,regression,4,RF ze srodka,400,2.366667547587209,0.09121689472387218
+361619,student_performance_por,regression,4,RF ze srodka,500,2.3694003190621515,0.08911695433636846
+361619,student_performance_por,regression,4,RF ze srodka,700,2.3704845110305492,0.088283158526267
+361619,student_performance_por,regression,4,ET ze srodka,1,3.967862129616422,-1.5544586690282869
+361619,student_performance_por,regression,4,ET ze srodka,2,3.1073575775246214,-0.5666363463588198
+361619,student_performance_por,regression,4,ET ze srodka,5,2.592071112655134,-0.09013317815605482
+361619,student_performance_por,regression,4,ET ze srodka,10,2.371331901191739,0.08763120913207834
+361619,student_performance_por,regression,4,ET ze srodka,20,2.3694207155326255,0.0891012719892682
+361619,student_performance_por,regression,4,ET ze srodka,50,2.3368635463662386,0.11396181009727191
+361619,student_performance_por,regression,4,ET ze srodka,100,2.3023513970424556,0.13993960208015988
+361619,student_performance_por,regression,4,ET ze srodka,200,2.291701572737706,0.14787784116306424
+361619,student_performance_por,regression,4,ET ze srodka,300,2.318575173275496,0.12777587272668545
+361619,student_performance_por,regression,4,ET ze srodka,400,2.3044767338287344,0.13835099862510203
+361619,student_performance_por,regression,4,ET ze srodka,500,2.301111056921875,0.1408660289240684
+361619,student_performance_por,regression,4,ET ze srodka,700,2.292073473362151,0.14760125150529613
+361619,student_performance_por,regression,5,HDRF A_p,1,4.057282152074029,-0.54370311182137
+361619,student_performance_por,regression,5,HDRF A_p,2,3.9904703225386515,-0.49328096493398643
+361619,student_performance_por,regression,5,HDRF A_p,5,3.246213635562407,0.011793846526829022
+361619,student_performance_por,regression,5,HDRF A_p,10,2.6961331988967605,0.318327071832321
+361619,student_performance_por,regression,5,HDRF A_p,20,2.5445057253219123,0.39284409471571746
+361619,student_performance_por,regression,5,HDRF A_p,50,2.548964632639536,0.39071431058420003
+361619,student_performance_por,regression,5,HDRF A_p,100,2.5333213299589694,0.39816988148697186
+361619,student_performance_por,regression,5,HDRF A_p,200,2.551963371867502,0.3892798743292959
+361619,student_performance_por,regression,5,HDRF A_p,300,2.500497880456094,0.4136642968005305
+361619,student_performance_por,regression,5,HDRF A_p,400,2.4946455916634553,0.4164056631303552
+361619,student_performance_por,regression,5,HDRF A_p,500,2.498036238116478,0.414818177668249
+361619,student_performance_por,regression,5,HDRF A_p,700,2.479331217092078,0.4235489218471217
+361619,student_performance_por,regression,5,HDRF A_p asymetryczny,1,4.057282152074029,-0.54370311182137
+361619,student_performance_por,regression,5,HDRF A_p asymetryczny,2,3.9904703225386515,-0.49328096493398643
+361619,student_performance_por,regression,5,HDRF A_p asymetryczny,5,3.246213635562407,0.011793846526829022
+361619,student_performance_por,regression,5,HDRF A_p asymetryczny,10,2.7863585000221653,0.2719397091716963
+361619,student_performance_por,regression,5,HDRF A_p asymetryczny,20,2.58615167836678,0.3728067956814244
+361619,student_performance_por,regression,5,HDRF A_p asymetryczny,50,2.567455271360792,0.381842516533451
+361619,student_performance_por,regression,5,HDRF A_p asymetryczny,100,2.563225700645775,0.38387751768753986
+361619,student_performance_por,regression,5,HDRF A_p asymetryczny,200,2.5886844072825976,0.371577719888433
+361619,student_performance_por,regression,5,HDRF A_p asymetryczny,300,2.508127739941268,0.4100806230208035
+361619,student_performance_por,regression,5,HDRF A_p asymetryczny,400,2.497253386794956,0.41518489659178415
+361619,student_performance_por,regression,5,HDRF A_p asymetryczny,500,2.5028639591405972,0.412554139667912
+361619,student_performance_por,regression,5,HDRF A_p asymetryczny,700,2.4903642333047826,0.4184070956771272
+361619,student_performance_por,regression,5,RF ze srodka,1,3.970457141757094,-0.4783401893036998
+361619,student_performance_por,regression,5,RF ze srodka,2,3.659229053360457,-0.2556614161771307
+361619,student_performance_por,regression,5,RF ze srodka,5,3.0285955093331074,0.1398466072397565
+361619,student_performance_por,regression,5,RF ze srodka,10,2.700693848335597,0.316018950952203
+361619,student_performance_por,regression,5,RF ze srodka,20,2.6416091927054293,0.3456192832708498
+361619,student_performance_por,regression,5,RF ze srodka,50,2.5880351988984622,0.37189288063511494
+361619,student_performance_por,regression,5,RF ze srodka,100,2.6268727050377194,0.3528999782306792
+361619,student_performance_por,regression,5,RF ze srodka,200,2.677502161130878,0.32771562343885763
+361619,student_performance_por,regression,5,RF ze srodka,300,2.6570355367666876,0.3379541241758024
+361619,student_performance_por,regression,5,RF ze srodka,400,2.663793101052115,0.33458231633097457
+361619,student_performance_por,regression,5,RF ze srodka,500,2.658952306651739,0.3369985876008712
+361619,student_performance_por,regression,5,RF ze srodka,700,2.657590112597294,0.3376777312163416
+361619,student_performance_por,regression,5,ET ze srodka,1,4.4111116493357985,-0.8246915429879209
+361619,student_performance_por,regression,5,ET ze srodka,2,3.7489029734408312,-0.31795857316898757
+361619,student_performance_por,regression,5,ET ze srodka,5,3.2201572295913943,0.027594261011251064
+361619,student_performance_por,regression,5,ET ze srodka,10,3.0046257598479165,0.15340805661575974
+361619,student_performance_por,regression,5,ET ze srodka,20,2.6192691140522415,0.3566406717944386
+361619,student_performance_por,regression,5,ET ze srodka,50,2.548360909504759,0.3910028954473883
+361619,student_performance_por,regression,5,ET ze srodka,100,2.525348659311654,0.40195198604245386
+361619,student_performance_por,regression,5,ET ze srodka,200,2.4783039930763113,0.42402648750690275
+361619,student_performance_por,regression,5,ET ze srodka,300,2.453951971577024,0.4352900035966045
+361619,student_performance_por,regression,5,ET ze srodka,400,2.431235875161069,0.4456965908502766
+361619,student_performance_por,regression,5,ET ze srodka,500,2.4231450620389023,0.4493797406476039
+361619,student_performance_por,regression,5,ET ze srodka,700,2.4399348450967913,0.44172289576638146
+361619,student_performance_por,regression,6,HDRF A_p,1,3.581003018859747,-1.341789271009426
+361619,student_performance_por,regression,6,HDRF A_p,2,2.6105175039015998,-0.24449070372131287
+361619,student_performance_por,regression,6,HDRF A_p,5,2.076922622671817,0.2122669420863047
+361619,student_performance_por,regression,6,HDRF A_p,10,1.8407487277781012,0.3812325558436831
+361619,student_performance_por,regression,6,HDRF A_p,20,1.788468215291683,0.4158815956179154
+361619,student_performance_por,regression,6,HDRF A_p,50,1.8664542718385035,0.36383005731538565
+361619,student_performance_por,regression,6,HDRF A_p,100,1.893966879198044,0.34493680716701136
+361619,student_performance_por,regression,6,HDRF A_p,200,1.8758972951596338,0.35737657560096614
+361619,student_performance_por,regression,6,HDRF A_p,300,1.8904232503000045,0.34738577213925614
+361619,student_performance_por,regression,6,HDRF A_p,400,1.8952811254931166,0.34402737935908667
+361619,student_performance_por,regression,6,HDRF A_p,500,1.8888938004783082,0.34844134203942956
+361619,student_performance_por,regression,6,HDRF A_p,700,1.8908245956877998,0.34710863683200377
+361619,student_performance_por,regression,6,HDRF A_p asymetryczny,1,3.251035338047061,-0.9301089211618254
+361619,student_performance_por,regression,6,HDRF A_p asymetryczny,2,2.3098118471491937,0.02570236860304298
+361619,student_performance_por,regression,6,HDRF A_p asymetryczny,5,1.9962108727339953,0.2723018495167491
+361619,student_performance_por,regression,6,HDRF A_p asymetryczny,10,1.893745431929981,0.3450899814126166
+361619,student_performance_por,regression,6,HDRF A_p asymetryczny,20,1.8034064555913603,0.40608310787561375
+361619,student_performance_por,regression,6,HDRF A_p asymetryczny,50,1.8986847037018986,0.3416692502073667
+361619,student_performance_por,regression,6,HDRF A_p asymetryczny,100,1.8985756576754962,0.3417448670706559
+361619,student_performance_por,regression,6,HDRF A_p asymetryczny,200,1.8792501740722285,0.35507734090720666
+361619,student_performance_por,regression,6,HDRF A_p asymetryczny,300,1.8965119587577077,0.3431750993676971
+361619,student_performance_por,regression,6,HDRF A_p asymetryczny,400,1.9017842405833323,0.3395180915925835
+361619,student_performance_por,regression,6,HDRF A_p asymetryczny,500,1.8945197117289394,0.3445543368085602
+361619,student_performance_por,regression,6,HDRF A_p asymetryczny,700,1.8908801819445002,0.3470702490085703
+361619,student_performance_por,regression,6,RF ze srodka,1,3.2374016171567637,-0.9139544432918394
+361619,student_performance_por,regression,6,RF ze srodka,2,2.877799640216596,-0.5123751945020745
+361619,student_performance_por,regression,6,RF ze srodka,5,2.081035902465507,0.2091436914092516
+361619,student_performance_por,regression,6,RF ze srodka,10,1.9561465063652186,0.30121882878667483
+361619,student_performance_por,regression,6,RF ze srodka,20,1.9941893793173529,0.27377493255275365
+361619,student_performance_por,regression,6,RF ze srodka,50,1.9914042108632712,0.2758020686955064
+361619,student_performance_por,regression,6,RF ze srodka,100,1.9807556435555067,0.2835263189492445
+361619,student_performance_por,regression,6,RF ze srodka,200,1.930248751313152,0.3195989141501653
+361619,student_performance_por,regression,6,RF ze srodka,300,1.9212231813914564,0.3259469564218225
+361619,student_performance_por,regression,6,RF ze srodka,400,1.9020908595431965,0.33930509939611
+361619,student_performance_por,regression,6,RF ze srodka,500,1.8941699350150358,0.3447963384781162
+361619,student_performance_por,regression,6,RF ze srodka,700,1.898967715643867,0.3414729781782192
+361619,student_performance_por,regression,6,ET ze srodka,1,3.7303330434941886,-1.5411696058091282
+361619,student_performance_por,regression,6,ET ze srodka,2,3.2155097893068536,-0.8881570298092434
+361619,student_performance_por,regression,6,ET ze srodka,5,2.482292692874607,-0.12523806536747384
+361619,student_performance_por,regression,6,ET ze srodka,10,2.204717565258197,0.11234467637847134
+361619,student_performance_por,regression,6,ET ze srodka,20,2.1575891330144015,0.1498884244182116
+361619,student_performance_por,regression,6,ET ze srodka,50,2.0416004003162045,0.23883305143224043
+361619,student_performance_por,regression,6,ET ze srodka,100,1.9482695142081619,0.3068351887763645
+361619,student_performance_por,regression,6,ET ze srodka,200,1.9319108201699935,0.3184266711097504
+361619,student_performance_por,regression,6,ET ze srodka,300,1.9481610208516047,0.3069123872158317
+361619,student_performance_por,regression,6,ET ze srodka,400,1.9457067511826336,0.30865757400803107
+361619,student_performance_por,regression,6,ET ze srodka,500,1.9432069644485475,0.310432865632406
+361619,student_performance_por,regression,6,ET ze srodka,700,1.9385628065600558,0.31372498207200683
+361619,student_performance_por,regression,7,HDRF A_p,1,4.553950102763703,-0.899661781285231
+361619,student_performance_por,regression,7,HDRF A_p,2,3.848588196339809,-0.35675876807412177
+361619,student_performance_por,regression,7,HDRF A_p,5,3.771314539928106,-0.30282253148217886
+361619,student_performance_por,regression,7,HDRF A_p,10,3.449375096890374,-0.0898848031821955
+361619,student_performance_por,regression,7,HDRF A_p,20,3.2717215748887285,0.01948910071377552
+361619,student_performance_por,regression,7,HDRF A_p,50,3.389845089187109,-0.05259051911582224
+361619,student_performance_por,regression,7,HDRF A_p,100,3.376530487291016,-0.04433804756816606
+361619,student_performance_por,regression,7,HDRF A_p,200,3.3849613320036087,-0.04955976500194059
+361619,student_performance_por,regression,7,HDRF A_p,300,3.3710570650057368,-0.040955006777242176
+361619,student_performance_por,regression,7,HDRF A_p,400,3.367803358848813,-0.03894654051827451
+361619,student_performance_por,regression,7,HDRF A_p,500,3.36864468639936,-0.039465694064870105
+361619,student_performance_por,regression,7,HDRF A_p,700,3.3695397917900283,-0.04001817439355304
+361619,student_performance_por,regression,7,HDRF A_p asymetryczny,1,4.553950102763703,-0.899661781285231
+361619,student_performance_por,regression,7,HDRF A_p asymetryczny,2,3.9530903198539593,-0.4314402480270574
+361619,student_performance_por,regression,7,HDRF A_p asymetryczny,5,3.811196070718976,-0.33052283936745264
+361619,student_performance_por,regression,7,HDRF A_p asymetryczny,10,3.5189616972276294,-0.13430234318783163
+361619,student_performance_por,regression,7,HDRF A_p asymetryczny,20,3.2869960902540454,0.010312409346886153
+361619,student_performance_por,regression,7,HDRF A_p asymetryczny,50,3.3709402949958074,-0.04088289276735835
+361619,student_performance_por,regression,7,HDRF A_p asymetryczny,100,3.3538360086889476,-0.03034672809556027
+361619,student_performance_por,regression,7,HDRF A_p asymetryczny,200,3.3647388569113925,-0.037056640908412986
+361619,student_performance_por,regression,7,HDRF A_p asymetryczny,300,3.366398788794378,-0.03808011885253171
+361619,student_performance_por,regression,7,HDRF A_p asymetryczny,400,3.368477713481177,-0.03936265065425548
+361619,student_performance_por,regression,7,HDRF A_p asymetryczny,500,3.3683527823672774,-0.0392855556951659
+361619,student_performance_por,regression,7,HDRF A_p asymetryczny,700,3.3775790682149127,-0.044986786263850886
+361619,student_performance_por,regression,7,RF ze srodka,1,4.392300956481431,-0.7671927846674182
+361619,student_performance_por,regression,7,RF ze srodka,2,3.8621981892567723,-0.36637171004987157
+361619,student_performance_por,regression,7,RF ze srodka,5,3.7588678979091066,-0.2942371925106477
+361619,student_performance_por,regression,7,RF ze srodka,10,3.605136420966903,-0.1905377112399005
+361619,student_performance_por,regression,7,RF ze srodka,20,3.421876170424649,-0.07257662651043417
+361619,student_performance_por,regression,7,RF ze srodka,50,3.4521580545836175,-0.0916441519147766
+361619,student_performance_por,regression,7,RF ze srodka,100,3.4941257222066024,-0.11834758535523915
+361619,student_performance_por,regression,7,RF ze srodka,200,3.4529629643363866,-0.09215326965912785
+361619,student_performance_por,regression,7,RF ze srodka,300,3.476567541470505,-0.107136304363596
+361619,student_performance_por,regression,7,RF ze srodka,400,3.472426041574151,-0.10450009853882625
+361619,student_performance_por,regression,7,RF ze srodka,500,3.489754941655133,-0.11555146692843477
+361619,student_performance_por,regression,7,RF ze srodka,700,3.492403404360893,-0.11724534952290178
+361619,student_performance_por,regression,7,ET ze srodka,1,3.8242506667833847,-0.3396534041087309
+361619,student_performance_por,regression,7,ET ze srodka,2,3.7896373831445267,-0.3155127497494674
+361619,student_performance_por,regression,7,ET ze srodka,5,3.678495038267013,-0.2394816425113826
+361619,student_performance_por,regression,7,ET ze srodka,10,3.5002899869120645,-0.12229699761978008
+361619,student_performance_por,regression,7,ET ze srodka,20,3.386984299490647,-0.050814644764303196
+361619,student_performance_por,regression,7,ET ze srodka,50,3.358872372474286,-0.033443538538778794
+361619,student_performance_por,regression,7,ET ze srodka,100,3.336837413421659,-0.01992876977830571
+361619,student_performance_por,regression,7,ET ze srodka,200,3.3245377319689937,-0.012423652104791572
+361619,student_performance_por,regression,7,ET ze srodka,300,3.329812953577005,-0.015639134551295397
+361619,student_performance_por,regression,7,ET ze srodka,400,3.336859047946623,-0.01994199532287322
+361619,student_performance_por,regression,7,ET ze srodka,500,3.3373463393043097,-0.020239907342745056
+361619,student_performance_por,regression,7,ET ze srodka,700,3.3256405772321425,-0.013095463896055426
+361619,student_performance_por,regression,8,HDRF A_p,1,3.3943215869198156,-0.48020420314696666
+361619,student_performance_por,regression,8,HDRF A_p,2,3.4782071482917276,-0.5542702968788211
+361619,student_performance_por,regression,8,HDRF A_p,5,2.8091847272718935,-0.013855958916761724
+361619,student_performance_por,regression,8,HDRF A_p,10,2.40777955521072,0.2551838143002082
+361619,student_performance_por,regression,8,HDRF A_p,20,2.324183713639746,0.306004638012792
+361619,student_performance_por,regression,8,HDRF A_p,50,2.2556187975919135,0.3463472822413426
+361619,student_performance_por,regression,8,HDRF A_p,100,2.223234544917808,0.3649817237958508
+361619,student_performance_por,regression,8,HDRF A_p,200,2.2060253304760358,0.374774545991743
+361619,student_performance_por,regression,8,HDRF A_p,300,2.2049830216407034,0.3753652228552298
+361619,student_performance_por,regression,8,HDRF A_p,400,2.1873600813461604,0.38530989083206457
+361619,student_performance_por,regression,8,HDRF A_p,500,2.187414689833734,0.3852791983855065
+361619,student_performance_por,regression,8,HDRF A_p,700,2.1849033974196677,0.3866898659965753
+361619,student_performance_por,regression,8,HDRF A_p asymetryczny,1,3.536216772177444,-0.6065469433125883
+361619,student_performance_por,regression,8,HDRF A_p asymetryczny,2,3.4739214645527525,-0.5504424586281227
+361619,student_performance_por,regression,8,HDRF A_p asymetryczny,5,2.91142705794847,-0.08899901920612696
+361619,student_performance_por,regression,8,HDRF A_p asymetryczny,10,2.4369351133956623,0.237036798161662
+361619,student_performance_por,regression,8,HDRF A_p asymetryczny,20,2.308286817181373,0.3154657170733064
+361619,student_performance_por,regression,8,HDRF A_p asymetryczny,50,2.2484352001713357,0.35050410239657614
+361619,student_performance_por,regression,8,HDRF A_p asymetryczny,100,2.211299645416879,0.3717813092290658
+361619,student_performance_por,regression,8,HDRF A_p asymetryczny,200,2.2157459444757808,0.3692524286262491
+361619,student_performance_por,regression,8,HDRF A_p asymetryczny,300,2.2037238876855385,0.3760784023115149
+361619,student_performance_por,regression,8,HDRF A_p asymetryczny,400,2.183931772316592,0.3872352219359093
+361619,student_performance_por,regression,8,HDRF A_p asymetryczny,500,2.1850811872629228,0.38659004945628206
+361619,student_performance_por,regression,8,HDRF A_p asymetryczny,700,2.192086534604384,0.38265057288225834
+361619,student_performance_por,regression,8,RF ze srodka,1,3.8982244478934054,-0.9523125342090859
+361619,student_performance_por,regression,8,RF ze srodka,2,3.0979038957024714,-0.2329672538804084
+361619,student_performance_por,regression,8,RF ze srodka,5,2.9579676552614043,-0.12409367038996666
+361619,student_performance_por,regression,8,RF ze srodka,10,2.6447754982034746,0.10134439680512453
+361619,student_performance_por,regression,8,RF ze srodka,20,2.413258472148763,0.2517902902266729
+361619,student_performance_por,regression,8,RF ze srodka,50,2.2938075963892617,0.32402655698186866
+361619,student_performance_por,regression,8,RF ze srodka,100,2.249868582519548,0.34967572833056637
+361619,student_performance_por,regression,8,RF ze srodka,200,2.2468299804188674,0.3514311573362302
+361619,student_performance_por,regression,8,RF ze srodka,300,2.2627101532224194,0.34223083292526124
+361619,student_performance_por,regression,8,RF ze srodka,400,2.252951970621207,0.34789200089286443
+361619,student_performance_por,regression,8,RF ze srodka,500,2.2671606428107647,0.3396407762631436
+361619,student_performance_por,regression,8,RF ze srodka,700,2.2719848662159974,0.33682746893727233
+361619,student_performance_por,regression,8,ET ze srodka,1,3.903723302926525,-0.9578243027140401
+361619,student_performance_por,regression,8,ET ze srodka,2,2.955439384588377,-0.12217289314599289
+361619,student_performance_por,regression,8,ET ze srodka,5,2.455046173191589,0.22565412378143412
+361619,student_performance_por,regression,8,ET ze srodka,10,2.4510226359987035,0.22819017088724114
+361619,student_performance_por,regression,8,ET ze srodka,20,2.2648055167948304,0.3410120257215635
+361619,student_performance_por,regression,8,ET ze srodka,50,2.233094941102015,0.3593364199812651
+361619,student_performance_por,regression,8,ET ze srodka,100,2.213808376804076,0.37035506565397514
+361619,student_performance_por,regression,8,ET ze srodka,200,2.234432201187653,0.3585688840022905
+361619,student_performance_por,regression,8,ET ze srodka,300,2.22668669734321,0.3630081291939118
+361619,student_performance_por,regression,8,ET ze srodka,400,2.2032978896129727,0.3763195974175685
+361619,student_performance_por,regression,8,ET ze srodka,500,2.2094122602116677,0.3728532441525698
+361619,student_performance_por,regression,8,ET ze srodka,700,2.224454298277872,0.36428474096390107
+361619,student_performance_por,regression,9,HDRF A_p,1,4.256739507986005,-0.717432112792439
+361619,student_performance_por,regression,9,HDRF A_p,2,3.8266432873100644,-0.38791027380999554
+361619,student_performance_por,regression,9,HDRF A_p,5,3.2747504636890135,-0.01644025211780753
+361619,student_performance_por,regression,9,HDRF A_p,10,3.110695036144132,0.08285014235972288
+361619,student_performance_por,regression,9,HDRF A_p,20,2.9715382347122166,0.1630720418479551
+361619,student_performance_por,regression,9,HDRF A_p,50,2.945217108586467,0.17783296463621634
+361619,student_performance_por,regression,9,HDRF A_p,100,2.8893994603041353,0.20870102112740763
+361619,student_performance_por,regression,9,HDRF A_p,200,2.8324212511241593,0.23960173205864432
+361619,student_performance_por,regression,9,HDRF A_p,300,2.82572657900275,0.24319201795067746
+361619,student_performance_por,regression,9,HDRF A_p,400,2.825782356695874,0.24316214002808145
+361619,student_performance_por,regression,9,HDRF A_p,500,2.8155834091958134,0.24861551104403112
+361619,student_performance_por,regression,9,HDRF A_p,700,2.8266524121477676,0.24269600909691413
+361619,student_performance_por,regression,9,HDRF A_p asymetryczny,1,4.256739507986005,-0.717432112792439
+361619,student_performance_por,regression,9,HDRF A_p asymetryczny,2,3.8266432873100644,-0.38791027380999554
+361619,student_performance_por,regression,9,HDRF A_p asymetryczny,5,3.33245850192281,-0.052579556084370704
+361619,student_performance_por,regression,9,HDRF A_p asymetryczny,10,3.1819347689323463,0.04036081113406775
+361619,student_performance_por,regression,9,HDRF A_p asymetryczny,20,3.0476326326290035,0.11965954271541313
+361619,student_performance_por,regression,9,HDRF A_p asymetryczny,50,3.0002590806213627,0.1468155168278268
+361619,student_performance_por,regression,9,HDRF A_p asymetryczny,100,2.900321632703306,0.20270736115868893
+361619,student_performance_por,regression,9,HDRF A_p asymetryczny,200,2.8296100631825283,0.24111037886884057
+361619,student_performance_por,regression,9,HDRF A_p asymetryczny,300,2.80567173983912,0.25389638175509066
+361619,student_performance_por,regression,9,HDRF A_p asymetryczny,400,2.8002015968567835,0.2568028620958256
+361619,student_performance_por,regression,9,HDRF A_p asymetryczny,500,2.7968192617688996,0.258597178332193
+361619,student_performance_por,regression,9,HDRF A_p asymetryczny,700,2.8126372460809583,0.2501871519875153
+361619,student_performance_por,regression,9,RF ze srodka,1,2.9288436284649952,0.18694897604998262
+361619,student_performance_por,regression,9,RF ze srodka,2,3.2131323085508146,0.02145083940047099
+361619,student_performance_por,regression,9,RF ze srodka,5,2.832590602541239,0.23951080040509476
+361619,student_performance_por,regression,9,RF ze srodka,10,2.951235776461416,0.17446926938662988
+361619,student_performance_por,regression,9,RF ze srodka,20,2.947675714708174,0.1764597357456188
+361619,student_performance_por,regression,9,RF ze srodka,50,2.8168553126170597,0.2479365012451964
+361619,student_performance_por,regression,9,RF ze srodka,100,2.810069232851558,0.25155572540451254
+361619,student_performance_por,regression,9,RF ze srodka,200,2.792697354537479,0.26078090307739366
+361619,student_performance_por,regression,9,RF ze srodka,300,2.787783580753169,0.2633799386183717
+361619,student_performance_por,regression,9,RF ze srodka,400,2.7904329282629248,0.26197919154134275
+361619,student_performance_por,regression,9,RF ze srodka,500,2.802043791228596,0.2558246725670411
+361619,student_performance_por,regression,9,RF ze srodka,700,2.8009875846446355,0.2563855879562754
+361619,student_performance_por,regression,9,ET ze srodka,1,4.00845447403462,-0.5229278949344403
+361619,student_performance_por,regression,9,ET ze srodka,2,3.478424885407971,-0.14680793574709394
+361619,student_performance_por,regression,9,ET ze srodka,5,3.0860396154421332,0.0973312155249697
+361619,student_performance_por,regression,9,ET ze srodka,10,2.8610127173773385,0.22417279005431068
+361619,student_performance_por,regression,9,ET ze srodka,20,2.8793427313938436,0.21419976263922302
+361619,student_performance_por,regression,9,ET ze srodka,50,2.9133231496051137,0.19554315708881986
+361619,student_performance_por,regression,9,ET ze srodka,100,2.868028622788095,0.22036308712447628
+361619,student_performance_por,regression,9,ET ze srodka,200,2.881313655766672,0.21312362613932356
+361619,student_performance_por,regression,9,ET ze srodka,300,2.855917514216378,0.22693368465948904
+361619,student_performance_por,regression,9,ET ze srodka,400,2.8650723169410495,0.22196952665017233
+361619,student_performance_por,regression,9,ET ze srodka,500,2.854692712017466,0.22759662417524196
+361619,student_performance_por,regression,9,ET ze srodka,700,2.8522901688093594,0.22889620473848438
