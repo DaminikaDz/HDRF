@@ -1,6 +1,0 @@
-
-==== E0: protokol B = 150, 10 foldow, miary przy k = 150 ===================
-zysk vs RF: dla straty wzgledny spadek w % (dodatni = lepiej niz RF), dla accuracy roznica w p.p.; ranga: srednia po zbiorach miejsca wsrod wariantow czesci (bez RF), 1 = najlepszy. Bez testow statystycznych (decyzje robocze; test tylko dla pelnego A_p).
-
-==== E0 krok 7 =============================================================
-brak kompletnych wynikow

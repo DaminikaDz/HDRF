@@ -1,4 +1,0 @@
-task_type,variant,n_sets,rank,gain_log_loss_med_%,wins_vs_RF,median_leaves,time_vs_RF,d_acc_med_pp,gain_brier_med_%
-classification,RF domyslny,8,,0.0,0,2292.8999999999996,1.0,0.0,0.0
-classification,4: kryterium losowane,8,1.75,0.4420463778379068,7,2187.625,1.1356883309885961,0.056114141022095554,0.3679140439850047
-classification,4: entropia stale,8,1.25,0.6286277844185293,6,2111.875,1.1953362395213154,0.06140224081886414,0.5458419764406421

@@ -1,7 +1,0 @@
-task_type,variant,n_sets,rank,gain_log_loss_med_%,wins_vs_RF,median_leaves,time_vs_RF,d_acc_med_pp,gain_brier_med_%,gain_rmse_med_%
-classification,RF domyslny,8,,0.0,0,2292.8999999999996,1.0,0.0,0.0,
-classification,6: A_p bez BR,8,1.75,1.9706188766437218,7,1703.375,2.1408584380524354,0.12377616319581564,0.9128507654958865,
-classification,6: A_p asymetryczny,8,1.25,1.9921214845873374,7,1541.425,2.5165857497985544,0.09278115175022639,1.0660732961202986,
-regression,RF domyslny,8,,,0,5885.700000000001,1.0,,,0.0
-regression,6: A_p bez BR,8,1.5,,7,5768.375,0.659322778161737,,,1.3988364694627782
-regression,6: A_p asymetryczny,8,1.5,,8,5893.7,0.6971752421738155,,,1.1621121798719374

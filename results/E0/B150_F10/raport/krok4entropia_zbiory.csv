@@ -1,9 +1,0 @@
-dataset,4: entropia stale,4: kryterium losowane,RF domyslny,task_type
-MagicTelescope,0.812273756703804,0.5800983692188555,-0.0,classification
-MiniBooNE,3.5729415807949048,2.3040213728696473,-0.0,classification
-albert,0.12663771825296502,0.10985317045508508,-0.0,classification
-credit,-1.5116139883205557,0.37453011624466576,-0.0,classification
-default-of-credit-card-clients,-0.3013115663854471,-0.07643703525240021,-0.0,classification
-eye_movements,0.4610462532213547,0.30590534779902034,-0.0,classification
-heloc,0.7962093156157038,0.5095626394311479,-0.0,classification
-jannis,1.3425557499128766,0.7381224090162258,-0.0,classification
