@@ -1,0 +1,106 @@
+\documentclass[a4paper,11pt,twoside]{report}
+% KOMPILOWAĆ ZA POMOCĄ pdfLaTeXa, PRZEZ XeLaTeXa MOŻE NIE BYĆ POLSKICH ZNAKÓW
+
+\input{config/preamble}
+\input{config/commands}
+
+% -------------------------- POCZĄTEK --------------------------
+
+
+% --------------------- Ustawienia użytkownika ------------------
+
+\newcommand{\tytul}{Analiza heterogeniczności hiperparametrów drzew w lesie losowym}
+\renewcommand{\title}{An analysis of tree hyperparameter heterogeneity in a random forest}
+\newcommand{\type}{inżyniers} % magisters, licencjac
+\newcommand{\supervisor}{mgr inż. Stanisław Kaźmierczak}
+
+
+
+\begin{document}
+\sloppy
+
+\includepdf[pages=-]{titlepage/titlepage-pl.pdf}
+
+\null\thispagestyle{empty}\newpage
+
+
+% Streszczenia
+\input{frontmatter/abstract-pl}
+\null\thispagestyle{empty}\newpage
+
+\input{frontmatter/abstract-en}
+\null\thispagestyle{empty}\newpage
+
+% Deklaracja wykorzystania AI
+\input{frontmatter/ai-declaration}
+\null\thispagestyle{empty}\newpage
+
+% ------------------- 4. Spis treści ---------------------
+\pagenumbering{gobble}
+\tableofcontents
+\thispagestyle{empty}
+
+\newpage % JEŻELI SPIS TREŚCI MA PARZYSTĄ LICZBĘ STRON, ZAKOMENTOWAĆ
+% ALBO JAK KTOŚ WOLI WTEDY DWIE STRONY ODSTĘPU, DODAĆ \null\newpage
+
+% -------------------- Wkład współautorów --------------------
+
+\input{frontmatter/contributions}
+\null\thispagestyle{empty}\newpage
+% Podział stron dostosujemy po dodaniu formularza.
+
+
+% -------------- 5. ZASADNICZA CZĘŚĆ PRACY --------------------
+\null\thispagestyle{empty}\newpage
+\pagestyle{fancy}
+\pagenumbering{arabic}
+\setcounter{page}{11} % JEŻELI Z POWODU DUŻEJ ILOŚCI STRON W SPISIE TREŚCI SIĘ NIE ZGADZA, TRZEBA ZMODYFIKOWAĆ RĘCZNIE
+
+\input{chapters/01-introduction}
+\input{chapters/02-background}
+
+% \input{chapters/03-related-work}
+% \input{chapters/04-hdrf}
+% \input{chapters/05-implementation}
+% \input{chapters/06-methodology}
+% \input{chapters/07-results}
+% \input{chapters/08-discussion}
+% \input{chapters/09-conclusions}
+
+
+% -------------------- Bibliografia --------------------
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\thispagestyle{empty}
+\pagenumbering{gobble}
+
+
+% -------------------- Wykaz symboli i skrótów --------------------
+
+\input{backmatter/symbols}
+\thispagestyle{empty}
+
+
+% -------------------- Spis rysunków --------------------
+
+% \listoffigures
+% \thispagestyle{empty}
+
+
+% -------------------- Spis tabel --------------------
+
+% \renewcommand{\listtablename}{Spis tabel}
+% \listoftables
+% \thispagestyle{empty}
+
+
+% -------------------- Spis załączników --------------------
+
+% \input{backmatter/appendices}
+% \thispagestyle{empty}
+
+
+
+\end{document}

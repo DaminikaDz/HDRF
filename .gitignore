@@ -1,0 +1,23 @@
+# Pliki kompilacji
+build/
+
+# Pliki pomocnicze LaTeX
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.xdv
+
+# Wygenerowane dokumenty
+/main.pdf
+/titlepage/titlepage-pl.pdf
+
+# Lokalna czcionka
+/titlepage/arial.ttf

@@ -1,0 +1,87 @@
+\documentclass[12pt,twoside,a4paper]{article}
+% ten dokument należy kompilować za pomocą XeLaTeX-a
+
+\usepackage{fontspec,newunicodechar}
+\defaultfontfeatures{Ligatures=TeX}
+
+\usepackage{graphicx}
+\usepackage[vmargin = 25mm, hmargin = 20mm, bindingoffset=10mm]{geometry}
+
+\newfontfamily\arial{arial.ttf}
+
+\setlength{\parindent}{0mm}
+\linespread{1.5}
+
+% ----------------------------Do wypełnienia ----------------------
+\newcommand{\discipline}{Inżynieria i Analiza Danych}
+% \newcommand{\spec}{Metody sztucznej inteligencji} % jak nie ma, to comment
+\renewcommand{\title}{Analiza heterogeniczności hiperparametrów drzew w lesie losowym}
+\newcommand{\supervisor}{mgr inż. Stanisław Kaźmierczak}
+\renewcommand{\year}{2027}
+
+\newcommand{\authori}{Mateusz}
+\newcommand{\albumi}{333333}
+\newcommand{\authorii}{Daminika}
+\newcommand{\albumii}{333333}
+
+
+\begin{document}
+\pagestyle{empty}
+
+\begin{center}
+
+\includegraphics[width=\textwidth]{img/politechnika} 
+\vspace{40pt}
+
+\includegraphics[scale=1.]{img/praca_inz}  % lub praca_lic lub praca_mgr
+
+{ \arial na kierunku~\discipline
+% \\ w specjalności \spec % jak nie ma, to comment
+
+\vspace{30pt}
+{\arial \large \title}
+
+\vspace{40pt}
+
+{\arial \huge \authori }
+\vspace{5pt}
+
+Numer albumu \albumi
+
+\vspace {20pt}
+{\arial \huge \authorii}
+
+\vspace{5pt}
+
+Numer albumu \albumii
+
+\vspace{40pt}
+
+promotor \\
+{\arial \supervisor}
+
+\vspace{15pt}
+ 
+konsultacje  \\
+{\arial prof. dr hab. inż. Jacek Mańdziuk}
+
+ \vfill
+WARSZAWA \year \\
+}
+\end{center}
+
+
+%\newpage
+%\null
+%
+%\vfill
+%
+%\begin{center}
+%\begin{tabular}[t]{ccc}
+%............................................. & \hspace*{100pt} & .............................................\\
+%podpis promotora & \hspace*{100pt} & podpisy autorów
+%\end{tabular}
+%\end{center}
+
+
+\end{document}

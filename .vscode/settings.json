@@ -1,0 +1,11 @@
+{
+    "latex-workshop.latex.autoBuild.run": "onSave",
+    "latex-workshop.view.pdf.viewer": "tab",
+    "latex-workshop.latex.outDir": "%DIR%/build",
+    "latex-workshop.synctex.afterBuild.enabled": true,
+
+    "[latex]": {
+        "editor.wordWrap": "on",
+        "editor.minimap.enabled": false
+    }
+}
