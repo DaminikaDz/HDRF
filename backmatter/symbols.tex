@@ -1,10 +1,64 @@
 % !TeX root = ../main.tex
 
+% --- 7. Wykaz symboli i skrótów
 \chapter*{Wykaz symboli i skrótów}
-
-\begin{tabular}{cl}
-RF & Random Forest \\
-HDRF & Hyperparameter-Diverse Random Forest \\
-\end{tabular}
-
 \thispagestyle{empty}
+
+\begin{longtable}{c p{0.75\textwidth}}
+$\Dtrain$ & część ucząca w~danym foldzie \\
+$n$, $\ntest$ & liczba obserwacji uczących i~testowych \\
+$p$ & liczba cech \\
+$\mathbf{x}_i$, $y_i$ & wektor cech i~wartość zmiennej objaśnianej obserwacji $i$ \\
+$C$, $c$ & liczba klas, indeks klasy \\
+$M$, $m$ & liczba zbiorów danych, indeks zbioru \\
+$f$ & indeks foldu \\[6pt]
+
+$B$ & liczba drzew w~lesie \\
+$k$ & liczba pierwszych drzew lasu użytych w~ocenie \\
+$b$ & indeks drzewa \\
+$T_b(\mathbf{x})$ & predykcja drzewa $b$ \\
+$\lvert T_b\rvert$ & liczba liści drzewa $b$ \\
+$\hat q_b(c\mid\mathbf{x})$, $\hat q(c\mid\mathbf{x})$ & prawdopodobieństwo klasy $c$ według drzewa $b$ i~według lasu \\
+$\hat f(\mathbf{x})$ & predykcja lasu w~regresji \\[6pt]
+
+$\theta_b$ & konfiguracja hiperparametrów drzewa $b$ \\
+$Q$ & rozkład losowania konfiguracji \\
+$\thetac$ & konfiguracja modelu ze środka \\
+$D$, $\Dfull$ & maksymalna głębokość drzewa, szacowana głębokość pełnego drzewa \\
+$\dmin$, $\gamma$ & dolna granica losowanej głębokości i~jej współczynnik \\
+$L$, $\Lmax$ & minimalna liczba obserwacji w~liściu i~jej górna granica \\
+$\alpha$ & prawdopodobieństwo trybu ograniczenia głębokością \\
+$\pi$ & prawdopodobieństwo losowego progu podziału \\
+$K$, $\wK$ & liczba cech rozważanych w~węźle, prawdopodobieństwo $K=p$ \\
+$\BR$ & względny rozmiar próbki bootstrapowej \\
+$\Unif$, $\LogU$ & rozkład jednostajny, rozkład log-jednostajny \\[6pt]
+
+$\rho$, $\sigma^2$ & korelacja par drzew, wariancja drzewa \\
+$\mr$ & margines lasu \\
+$s$, $\bar\rho$ & siła lasu i~średnia korelacja drzew w~sensie Breimana \\
+$E$, $\Ebar$, $\Abar$ & błąd zespołu, średni błąd członków, niejednoznaczność (\emph{ambiguity}) \\[6pt]
+
+$\LL$ & strata logarytmiczna (\emph{log-loss}) \\
+$\BS$ & wynik Briera (\emph{Brier score}) \\
+$\Acc$ & trafność (\emph{accuracy}) \\
+$\RMSE$ & pierwiastek błędu średniokwadratowego \\
+$R^2$ & współczynnik determinacji \\
+$e_{bi}$ & błąd drzewa $b$ na obserwacji $i$ \\
+$\Sbar$ & średnia jakość pojedynczego drzewa \\
+$\rhoe$ & średnia korelacja błędów par drzew \\[6pt]
+
+$h$, $\hzero$ & oceniany model, model odniesienia \\
+$\Psi_m(h)$ & wartość miary jakości modelu $h$ na zbiorze $m$ \\
+$\Delta_m(h,\hzero)$ & zysk modelu $h$ względem $\hzero$ na zbiorze $m$ \\
+$\pW$ & wartość $p$ testu Wilcoxona \\
+$\rS$ & współczynnik korelacji Spearmana \\
+$\Tref$, $\kappa$ & jednostka budżetu czasu w~E2, krotność budżetu \\[6pt]
+
+CART & drzewa klasyfikacyjne i~regresyjne (\emph{Classification and Regression Trees}) \\
+ET & drzewa ekstremalnie losowe (\emph{Extremely Randomized Trees}) \\
+HDRF & las losowy o~zróżnicowanych hiperparametrach drzew (\emph{Hyperparameter-Diverse Random Forest}) \\
+LHS & próbkowanie hipersześcianem łacińskim (\emph{Latin Hypercube Sampling}) \\
+OOB & obserwacje spoza próbki bootstrapowej (\emph{out-of-bag}) \\
+p.p. & punkty procentowe \\
+RF & las losowy (\emph{Random Forest}) \\
+\end{longtable}

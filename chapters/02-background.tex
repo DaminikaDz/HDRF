@@ -1,16 +1,31 @@
+
 % !TeX root = ../main.tex
 
 \chapter{Podstawy teoretyczne}
 \label{ch:background}
 
 \section{Drzewa decyzyjne}
+\subsection{Konstrukcja drzewa i~kryteria podziału}            % CART [23]: gini/entropia, MSE; predykcja w liściu
+\subsection{Hiperparametry regulujące złożoność drzewa}        % max_depth, min_samples_leaf, max_leaf_nodes
+\subsection{Losowość w~wyborze podziału}                       % losowe K cech w~węźle, losowy próg
 
-\section{Metody zespołowe}
+\section{Zespoły drzew}
+\subsection{Bagging i~próbkowanie bootstrapowe}                % [50]; rozmiar próbki
+\subsection{Las losowy}                                         % [1]
+\subsection{Drzewa ekstremalnie losowe}                         % [4]
+\subsection{Ocena na obserwacjach spoza próbki bootstrapowej}   % OOB, potrzebne w~E2
 
-\section{Bagging}
+\section{Różnorodność i~jakość zespołu}
+\subsection{Obciążenie, wariancja i~różnorodność}              % ESL [24]; Wood i~in. 2023 dla innych strat
+\subsection{Siła i~korelacja drzew}                            % rho*sigma^2 + ..., ograniczenie Breimana s, rho
+\subsection{Dekompozycja niejednoznaczności}                   % Krogh i~Vedelsby [35]: E = Ebar - Abar
+\subsection{Losowość jako regularyzacja}                       % [12], [30]
 
-\section{Random Forest}
+\section{Predykcje probabilistyczne w~klasyfikacji}
+\subsection{Uśrednianie prawdopodobieństw w~lesie}
+\subsection{Właściwe reguły oceny: log-loss i~wynik Briera}   % źródła do dodania
+\subsection{Kalibracja a~trafność}
 
-Przykładowe cytowanie \cite{breiman2001randomforests}.
-
-\section{Różnorodność modeli bazowych}
+\section{Hiperparametry i~ich strojenie}
+\subsection{Wrażliwość lasu na hiperparametry}                 % Probst i~in. [9], [10]
+\subsection{Przeszukiwanie siatki i~przeszukiwanie losowe}     % [13]; budżet obliczeniowy
