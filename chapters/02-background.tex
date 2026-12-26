@@ -5,7 +5,318 @@
 \label{ch:background}
 
 \section{Drzewa decyzyjne}
-\subsection{Konstrukcja drzewa i~kryteria podziału}            % CART [23]: gini/entropia, MSE; predykcja w liściu
+\subsection{Konstrukcja drzewa i~kryteria podziału}
+\label{sec:drzewa-konstrukcja}
+
+Model drzewa decyzyjnego jest budowany metodą zachłanną,
+która daje lokalnie najlepszy wybór według określonego kryterium
+wśród rozważanych kandydatów.
+Użycie danej metody jest motywowane trudnością znalezienia
+optymalnego drzewa z~powodu złożoności obliczeniowej danego
+problemu oraz bardzo dużej liczby potencjalnych struktur drzew
+i~konfiguracji podziałów~\cite{hastie2009esl,breiman1984cart,hyafil1976npcomplete}.
+
+Drzewo uczy się na danych wejściowych, które są złożone
+z~wektorów cech obserwacji $\mathbf{x}_i \in \mathbb{R}^p$
+i~odpowiadających im zaobserwowanych wartości zmiennej docelowej $y_i$.
+Model drzewa rekurencyjnie dzieli daną przestrzeń cech na obszary
+rozłączne, w~których przewiduje stałą wartość, wektor
+prawdopodobieństw lub etykietę klasy, w~zależności od
+problemu~\cite{hastie2009esl}.
+
+W~naszej pracy skupiamy się na drzewach CART
+(\emph{Classification and Regression Trees})~\cite{breiman1984cart}
+zaimplementowanych w~bibliotece
+scikit-learn~\cite{pedregosa2011sklearn,sklearn2026trees}.
+
+Podziały w~rozpatrywanych drzewach są binarne, tzn. każdy węzeł
+poza końcowym ma dokładnie dwóch potomków, a~węzły końcowe,
+zwane liśćmi, nie mają
+potomków~\cite{breiman1984cart,hastie2009esl}.
+
+W~lesie indeksujemy drzewa przez $b = 1, \dots, B$,
+gdzie $B$ to liczba drzew, a~$b$-te drzewo oznaczamy $T_b$.
+Każdy liść drzewa $T_b$ odpowiada obszarowi $R_\ell$,
+$\ell = 1, \dots, \lvert T_b \rvert$,
+gdzie $\lvert T_b \rvert$ to liczba liści.
+Predykcję drzewa dla obserwacji $\mathbf{x}$
+zapisujemy matematycznie:
+
+\begin{equation}
+  T_b(\mathbf{x}) =
+  \sum_{\ell=1}^{\lvert T_b \rvert}
+  v_\ell \, \mathbf{1}\{\mathbf{x} \in R_\ell\},
+  \label{eq:drzewo-predykcja}
+\end{equation}
+
+gdzie $v_\ell$ jest wartością przypisaną liściowi odpowiadającemu
+obszarowi $R_\ell$, a~$\mathbf{1}$ jest funkcją wskaźnikową,
+która przyjmuje wartość $1$ w~przypadku, gdy obserwacja
+$\mathbf{x}$ należy do obszaru $R_\ell$, oraz wartość $0$
+w~przeciwnym przypadku.
+W~regresji $v_\ell$ jest średnią wartości zmiennej docelowej
+obserwacji uczących w~liściu, jeśli zakładamy, że minimalizujemy
+błąd kwadratowy~\cite{hastie2009esl}.
+
+W~klasyfikacji drzewo zwraca oszacowany rozkład
+prawdopodobieństw klas danej obserwacji:
+
+\begin{equation}
+  \qtree(c \mid \mathbf{x}) =
+  \frac{1}{n_\ell}
+  \sum_{i:\, \mathbf{x}_i \in R_\ell}
+  \mathbf{1}\{y_i = c\},
+  \qquad c = 1, \dots, C,
+  \label{eq:drzewo-udzialy}
+\end{equation}
+
+gdzie $C$ to liczba klas, $R_\ell$ to obszar, który zawiera
+obserwację $\mathbf{x}$, a~$n_\ell$ to liczba obserwacji
+uczących w~danym liściu.
+Na podstawie tego rozkładu drzewo przypisuje danej obserwacji
+klasę o~największym oszacowanym
+prawdopodobieństwie~\cite{hastie2009esl,sklearn2026trees}.
+W~lesie prawdopodobieństwa klas są uśredniane po wszystkich
+drzewach (podrozdział~\ref{sec:background-proba}).
+
+W~powyższych wzorach zakładane są jednakowe wagi obserwacji.
+Jeśli mamy obserwacje ważone, to wyznaczamy średnie wartości
+zmiennej docelowej i~udziały klas z~uwzględnieniem tych wag.
+W~naszej implementacji, podobnie jak w~implementacji lasu
+losowego w~bibliotece scikit-learn, używamy wag obserwacji
+podczas próbkowania ze zwracaniem.
+Te wagi zliczają krotność wystąpień obserwacji w~wylosowanej
+próbce (podrozdział~\ref{sec:background-bagging}).
+
+\paragraph{Zachłanna budowa drzewa.}
+Wprowadźmy oznaczenie $Q_t$ - zbiór par $(\mathbf{x}_i, y_i)$
+odpowiadających $n_t$ obserwacjom uczącym w~węźle $t$.
+W~węźle wewnętrznym jest sprawdzany warunek $x_j \leq \tau$
+dla cechy $j \in \{1, \dots, p\}$ i~progu $\tau$.
+Obserwacje, które spełniają ten warunek, trafiają do lewego
+węzła potomnego, a~pozostałe do prawego.
+Kandydat na podział w~węźle, $(j, \tau)$, dzieli ten zbiór na:
+
+\begin{equation}
+  \begin{aligned}
+    Q_t^L(j, \tau)
+      &= \{(\mathbf{x}, y) \in Q_t : x_j \leq \tau\}, \\
+    Q_t^R(j, \tau)
+      &= Q_t \setminus Q_t^L(j, \tau).
+  \end{aligned}
+  \label{eq:drzewo-zbiory-potomne}
+\end{equation}
+
+Niech nieczystość pojedynczego węzła mierzy funkcja $H$,
+a~ważoną nieczystość węzłów potomnych, które powstały podczas
+podziału, mierzy funkcja $G$.
+Nieczystość węzła to miara niejednorodności wartości
+zmiennej docelowej wśród obserwacji w~danym węźle.
+
+\begin{equation}
+  \begin{aligned}
+    G(j, \tau)
+      &= \frac{n_t^L}{n_t}
+         H\bigl(Q_t^L(j, \tau)\bigr)
+         + \frac{n_t^R}{n_t}
+         H\bigl(Q_t^R(j, \tau)\bigr), \\
+    (j^\ast, \tau^\ast)
+      &= \operatorname*{arg\,min}_{(j, \tau)}
+         G(j, \tau),
+  \end{aligned}
+  \label{eq:drzewo-podzial}
+\end{equation}
+
+gdzie $n_t^L$ i~$n_t^R$ to liczby obserwacji w~lewym
+i~prawym węźle potomnym, przy czym $n_t = n_t^L + n_t^R$.
+Minimum jest szukane wśród dopuszczalnych kandydatów
+na podział.
+W~przypadku obserwacji ważonych w~obliczeniach nieczystości
+zamiast liczebności wykorzystuje się sumy
+wag~\cite{hastie2009esl,sklearn2026trees}.
+
+Widzimy, że $H(Q_t)$ nie zależy od $(j, \tau)$,
+więc minimalizacja $G$ jest równoważna maksymalizacji
+spadku nieczystości
+
+\[
+  \Delta H(j, \tau) = H(Q_t) - G(j, \tau).
+\]
+
+W~klasycznym drzewie decyzyjnym, w~którym nie ograniczamy
+liczby rozpatrywanych cech i~ustawiamy parametr
+\texttt{splitter="best"}, sprawdzane są wszystkie cechy
+oraz dopuszczalne progi podziału, które są średnimi między
+kolejnymi różnymi wartościami danej cechy w~węźle.
+Ten przebieg jest powtarzany rekurencyjnie w~węzłach potomnych
+do spełnienia warunku zatrzymania
+(podrozdział~\ref{sec:drzewa-zlozonosc}).
+Wybór podziału w~węźle jest optymalny lokalnie i~może
+nie prowadzić do uzyskania globalnie optymalnej struktury
+drzewa~\cite{hastie2009esl,sklearn2026trees}.
+
+W~klasyfikacji najczęściej używanymi kryteriami podziału
+są indeks Giniego i~entropia~\cite{hastie2009esl}:
+
+\begin{equation}
+  \begin{aligned}
+    H_{\mathrm{Gini}}(Q_t)
+      &= \sum_{c=1}^{C}
+         \hat{q}_t(c)\bigl(1 - \hat{q}_t(c)\bigr), \\
+    H_{\mathrm{ent}}(Q_t)
+      &= -\sum_{c=1}^{C}
+         \hat{q}_t(c) \log \hat{q}_t(c),
+  \end{aligned}
+  \label{eq:gini-entropia}
+\end{equation}
+
+gdzie $\hat{q}_t(c)$ to empiryczny udział klasy $c$
+wśród obserwacji węzła $t$, niezależnie od tego,
+czy $t$ jest węzłem wewnętrznym, czy liściem:
+
+\[
+  \hat{q}_t(c) =
+  \frac{1}{n_t}
+  \sum_{(\mathbf{x}, y) \in Q_t}
+  \mathbf{1}\{y = c\}.
+\]
+
+Zakładamy, że $0 \log 0 = 0$.
+
+Obie miary nieczystości przyjmują wartość zero
+w~całkowicie czystym węźle i~osiągają maksimum
+przy jednostajnym rozkładzie klas.
+Dzięki nim można ocenić stopień niejednorodności
+klas w~węźle.
+
+W~bibliotece scikit-learn tym kryteriom odpowiadają
+wartości parametru \texttt{criterion}:
+\texttt{gini} (indeks Giniego),
+\texttt{entropy} (entropia)~\cite{sklearn2026trees}.
+
+Indeks Giniego można interpretować matematycznie jako
+prawdopodobieństwo błędnej klasyfikacji przy niezależnym
+losowaniu przewidywanej klasy z~rozkładu klas w~danym węźle.
+Inną interpretacją indeksu Giniego jest suma wariancji
+zmiennych zero-jedynkowych, które określają przynależność
+obserwacji do poszczególnych klas~\cite{hastie2009esl}.
+Ta druga interpretacja jest podobna do kryterium błędu
+średniokwadratowego wykorzystywanego w~regresji,
+gdzie nieczystość jest mierzona wariancją wartości docelowych.
+
+Entropia mierzy niepewność dotyczącą przynależności
+obserwacji do klas i~jest wartością oczekiwaną
+ilości informacji~\cite{hastie2009esl}. Wykorzystanie entropii jako kryterium podziału odpowiada
+zachłannej minimalizacji straty logarytmicznej drzewa
+na danych uczących~\cite{sklearn2026trees}.
+Jednak to może nie dać mniejszej straty
+logarytmicznej na danych testowych.
+
+Kryteriami podziału w~regresji, które rozważamy w~naszej
+pracy, są kryterium błędu średniokwadratowego
+(\texttt{squared\_error}) oraz kryterium Friedmana
+(\texttt{friedman\_mse}), które odpowiadają wartościom
+parametru \texttt{criterion} w~bibliotece
+scikit-learn~\cite{sklearn2026trees}:
+
+\begin{equation}
+  H_{\mathrm{MSE}}(Q_t) =
+  \frac{1}{n_t}
+  \sum_{(\mathbf{x}, y) \in Q_t}
+  (y - \bar{y}_t)^2,
+  \label{eq:mse}
+\end{equation}
+
+gdzie
+
+\[
+  \bar{y}_t =
+  \frac{1}{n_t}
+  \sum_{(\mathbf{x}, y) \in Q_t} y.
+\]
+
+Kryterium błędu średniokwadratowego mierzy rozproszenie
+wartości zmiennej docelowej
+w~węźle~\cite{hastie2009esl}.
+
+Kryterium Friedmana zostało zaproponowane w~kontekście
+drzew wykorzystywanych w~boostingu
+gradientowym~\cite[wzór~(35)]{friedman2001greedy}:
+
+\begin{equation}
+  I_{\mathrm{F}}(j, \tau) =
+  \frac{w_L w_R}{w_L + w_R}
+  (\bar{y}_L - \bar{y}_R)^2,
+  \label{eq:friedman}
+\end{equation}
+
+gdzie $w_L$ i~$w_R$ oznaczają sumy wag obserwacji
+w~węzłach potomnych, a~$\bar{y}_L$ i~$\bar{y}_R$ -
+średnie ważone wartości zmiennej docelowej w~tych węzłach.
+
+Kryterium Friedmana mierzy poprawę wynikającą
+z~konkretnego podziału, więc jej wartość jest maksymalizowana podczas wyboru podziału.
+Warto zauważyć, że między tymi kryteriami istnieje
+matematyczna równoważność.
+
+Z~rozkładu sumy kwadratów na część wewnątrzgrupową
+i~międzygrupową wynika, że dla obserwacji
+o~wagach jednostkowych:
+
+\[
+  \begin{aligned}
+    n_t \Delta H_{\mathrm{MSE}}(j, \tau)
+      &= \frac{n_t^L n_t^R}{n_t^L + n_t^R}
+         (\bar{y}_L - \bar{y}_R)^2 \\
+      &= I_{\mathrm{F}}(j, \tau).
+  \end{aligned}
+\]
+
+Analogiczna zależność zachodzi dla obserwacji ważonych,
+gdy liczebności zastąpimy sumami wag.
+
+Przy tych samych wagach, danych i~kandydatach na podział
+teoretycznie te dwa kryteria wybierają ten sam zbiór
+optymalnych podziałów.
+Równoważność ich działania w~implementacji drzew wskazano
+również w~dokumentacji
+scikit-learn~1.9~\cite{sklearn2026release19}.
+W~praktyce struktury drzew jednak mogą się różnić
+ze względu na dokładność obliczeń zmiennoprzecinkowych
+i~sposób rozstrzygania remisów.
+
+Mingers w~artykule z~1989 roku badał, czy wybór kryterium
+wpływa na dokładność i~rozmiar drzewa.
+W~swoim badaniu porównał łącznie dziesięć miar
+i~ich wariantów na czterech zbiorach danych.
+Jego badanie wykazało, że w~wyniku przeprowadzonych
+eksperymentów nie stwierdzono istotnego statystycznie
+wpływu kryterium podziału na dokładność predykcji.
+Natomiast stwierdzono istotny wpływ na rozmiar
+nieprzyciętych drzew.
+Nie stwierdzono jednak istotnych różnic w~rozmiarze
+nieprzyciętych drzew między indeksem Giniego
+a~miarami opartymi na statystyce $G$ na poziomie
+istotności $0{,}01$~\cite{mingers1989selection}.
+
+Różne kryteria mogą prowadzić do wyboru innych cech
+i~podziałów, co z~kolei może zmieniać strukturę drzewa.
+Warto podkreślić, że badanie Mingersa dotyczyło
+pojedynczych drzew, dlatego jego wyników nie można
+przenosić bezpośrednio na lasy losowe.
+Różnicowanie kryteriów podziału w~drzewach klasyfikacyjnych
+może zmniejszyć korelację błędów drzew, zwiększyć różnorodność
+lasu i~poprawić jakość predykcji
+(podrozdział~\ref{sec:background-roznorodnosc}).
+Tę hipotezę między innymi sprawdzamy w~naszej pracy.
+
+
+
+
+
+
+
+
 \subsection{Hiperparametry regulujące złożoność drzewa}        % max_depth, min_samples_leaf, max_leaf_nodes
 \subsection{Losowość w~wyborze podziału}                       % losowe K cech w~węźle, losowy próg
 
