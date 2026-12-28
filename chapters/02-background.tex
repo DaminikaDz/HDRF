@@ -317,7 +317,137 @@ Tę hipotezę między innymi sprawdzamy w~naszej pracy.
 
 
 
-\subsection{Hiperparametry regulujące złożoność drzewa}        % max_depth, min_samples_leaf, max_leaf_nodes
+\subsection{Hiperparametry regulujące złożoność drzewa}        % 
+\label{sec:drzewa-zlozonosc}
+
+Złożoność drzewa określa, jak bardzo ono jest rozbudowane.
+Możemy ją opisać za pomocą różnych miar, między innymi głębokości
+drzewa i~liczby jego liści.
+Warto zauważyć, że rzeczywista głębokość drzewa może być mniejsza
+od wartości, do której ograniczamy ją parametrem maksymalnej
+głębokości (\texttt{max\_depth}) w~bibliotece scikit-learn.
+Możemy otrzymać mniejsze drzewa z~różnych powodów, np. z~powodu
+niemożliwości dalszego podziału węzła.
+Złożoność jest więc właściwością wyuczonego modelu, a~hiperparametry
+służą do regulowania tej złożoności.
+
+Złożoność drzewa ma wpływ na predykcje, dlatego że różne rozmiary
+drzew charakteryzują się różnymi właściwościami statystycznymi modelu.
+Płytkie drzewo ma ograniczoną elastyczność i~może nadmiernie upraszczać
+problem, innymi słowy może mieć duże obciążenie.
+Jednocześnie zwykle jest mniej podatne na zmiany danych uczących,
+co przekłada się na mniejszą wariancję.
+Natomiast głębokie drzewo jest bardziej elastyczne i~może lepiej
+dopasować się do danych, więc zwykle ma mniejsze obciążenie.
+Może ono jednak nadmiernie dopasowywać się do szumu, a~niewielka
+zmiana zbioru danych uczących może istotnie zmienić jego strukturę
+i~predykcje, co świadczy o~dużej wariancji~\cite[rozdz.~9.2.2]{hastie2009esl}.
+
+Ograniczając złożoność drzewa, mamy możliwość regulowania kompromisu
+między obciążeniem a~wariancją danego modelu.
+
+Są dwa podstawowe sposoby na ograniczenie złożoności drzewa.
+Pierwszy polega na zastosowaniu kryteriów zatrzymania -- ograniczamy
+maksymalną głębokość, maksymalną liczbę liści w~drzewie lub ustalamy
+minimalną liczbę obserwacji w~liściu.
+Drugi to przycinanie fragmentów wcześniej zbudowanego drzewa.
+Właśnie ten drugi sposób jest stosowany w~klasycznej metodzie
+CART~\cite{breiman1984cart}.
+Jest to motywowane tym, że jeśli za wcześnie zatrzymamy budowę drzewa
+z~powodu niewielkiego spadku nieczystości przy podziale w~węźle,
+możemy nie dojść do potencjalnie korzystniejszych podziałów
+w~węzłach potomnych~\cite[rozdz.~9.2.2]{hastie2009esl}.
+
+W~klasycznym lesie losowym zaproponowanym przez Breimana drzewa
+nie są przycinane~\cite{breiman2001rf}.
+Również w~naszej metodzie i~metodach porównawczych nie stosujemy
+przycinania.
+
+W~bibliotece scikit-learn parametrem odpowiedzialnym za przycinanie
+zbudowanego drzewa jest \texttt{ccp\_alpha}~\cite{sklearn2026trees}.
+W~niniejszej pracy nie jest on rozpatrywany i~zawsze przyjmuje
+domyślną wartość zero, która oznacza brak przycinania zbudowanego
+drzewa.
+
+Hiperparametrami w~scikit-learn, które regulują złożoność drzewa
+i~są rozpatrywane w~naszej pracy, są~\cite{sklearn2026trees}:
+\begin{itemize}
+  \item maksymalna głębokość drzewa $D$ (\texttt{max\_depth}) --
+    ogranicza maksymalną długość ścieżki od korzenia do liścia,
+    przy czym korzeń ma głębokość zero.
+    Drzewa są binarne (podrozdział~\ref{sec:drzewa-konstrukcja}),
+    więc maksymalna liczba liści w~drzewie o~maksymalnej
+    głębokości $D$ wynosi $2^{D}$;
+  \item maksymalna liczba liści $J$ (\texttt{max\_leaf\_nodes}) --
+    ogranicza całkowitą liczbę liści drzewa.
+    Pozwala niektórym gałęziom rozrastać się głębiej przy zachowaniu
+    ograniczenia liczby liści w~całym drzewie.
+    Przy ustalonym parametrze zmienia się również kolejność
+    rozwijania drzewa.
+    Zamiast rozwijania drzewa w~głąb (\emph{depth-first}) stosowana
+    jest strategia \emph{best-first}, w~której do dalszego podziału
+    wybierany jest liść, którego podział daje największy spadek
+    nieczystości ważony udziałem obserwacji w~węźle~\cite[\texttt{\_tree.pyx},
+    w.~379--380 i~456--462; \texttt{\_criterion.pyx},
+    w.~207]{sklearn2025source};
+  \item minimalna liczba obserwacji w~liściu $L$
+    (\texttt{min\_samples\_leaf}) -- określa minimalną liczbę
+    obserwacji w~każdym węźle potomnym, który powstał w~wyniku
+    podziału.
+    Działa lokalnie, bo ten warunek jest sprawdzany przy każdym
+    podziale niezależnie od pozostałych węzłów.
+    W~naszej implementacji, podobnie jak w~implementacji lasu
+    losowego w~bibliotece scikit-learn, realizujemy bootstrap
+    za pomocą wag
+    obserwacji~\cite[\texttt{\_forest.py}, w.~178--179]{sklearn2025source}.
+    Warto więc pamiętać, że w~tym ograniczeniu, podobnie jak
+    w~\texttt{min\_samples\_split}, zliczamy obserwacje o~różnych
+    indeksach, nieważne, ile mają wystąpień w~obecnym
+    węźle~\cite[\texttt{\_splitter.pyx}, w.~427--429;
+    \texttt{\_tree.pyx}, w.~232--235]{sklearn2025source}.
+\end{itemize}
+
+Należy rozumieć, że drzewo bez ustalonych ograniczeń nie musi mieć
+samych czystych liści.
+Domyślnymi parametrami w~lesie losowym z~biblioteki scikit-learn są:
+brak limitu na maksymalną głębokość i~na maksymalną liczbę liści,
+minimalna liczba obserwacji w~liściu przyjmuje wartość~$1$,
+a~minimalna liczba obserwacji w~węźle potrzebna do wykonania podziału
+(\texttt{min\_samples\_split}) to wartość~$2$~\cite{sklearn2026trees}.
+Czasem dalszy podział jest niemożliwy, np. gdy obserwacje mają
+identyczne wartości wszystkich cech, ale różne wartości zmiennej
+docelowej~\cite[\texttt{\_tree.pyx}, w.~232--253]{sklearn2025source}.
+
+W~klasycznym lesie losowym zazwyczaj są budowane głębokie drzewa.
+Mimo że są zazwyczaj niestabilne, w~zespole mogą modelować różne
+zależności i~popełniać różne błędy, które mogą się wzajemnie
+kompensować.
+Uśredniając predykcje drzew, redukujemy wariancję całego modelu,
+ale stopień tej redukcji zależy od korelacji predykcji
+drzew~\cite{breiman2001rf}\cite[rozdz.~15.2]{hastie2009esl}.
+Nie mamy jednak gwarancji, że maksymalnie rozbudowane drzewa są
+optymalne.
+W~niektórych przypadkach ograniczenie złożoności prowadzi do poprawy
+jakości predykcji całego lasu (rozdział~\ref{ch:related-work}).
+
+Dodatkowo ograniczanie złożoności może zmniejszać koszty obliczeniowe,
+skracając czas uczenia i~predykcji oraz zmniejszając rozmiar modelu
+przechowywanego w~pamięci.
+
+W~klasycznym lesie losowym wartości tych hiperparametrów są jednakowe
+dla każdego drzewa.
+W~HDRF losujemy dla każdego drzewa rodzaj ograniczenia złożoności
+(maksymalnej głębokości lub minimalnej liczby obserwacji w~liściu),
+a~następnie jego wartość z~ustalonych przez nas rozkładów
+(rozdział~\ref{ch:hdrf}).
+Parametr \texttt{max\_leaf\_nodes} nie jest losowany w~naszej metodzie
+i~jest wykorzystywany tylko w~wybranych modelach odniesienia
+(rozdział~\ref{ch:methodology}).
+
+
+
+
+
 \subsection{Losowość w~wyborze podziału}                       % losowe K cech w~węźle, losowy próg
 
 \section{Zespoły drzew}
